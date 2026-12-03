@@ -422,15 +422,32 @@
   #cagr-cards .company-logo img { max-width:100%; }
   #cagr-cards .metric dt { overflow-wrap:anywhere; }
 
-  #role-cards.square-track { display:flex; height:clamp(15rem,34vw,19rem); aspect-ratio:auto; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; gap:0; }
-  .square-slider #role-cards.square-track > .role-card {
-    flex:0 0 50%; height:100%; min-width:0; margin:0; padding:clamp(.55rem,2vw,1.4rem);
-    overflow-y:auto; overflow-wrap:anywhere; scroll-snap-align:start; scroll-snap-stop:always;
-    border-radius:0; background:linear-gradient(145deg,#f3faf8,#d4e9e4); border-top:3px solid #398579;
+  #role-cards.square-track {
+    display:flex; height:clamp(24rem,42vw,27rem); aspect-ratio:auto;
+    overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; gap:0; border-radius:1rem;
   }
-  .square-slider #role-cards.square-track > .role-card:nth-child(even) { background:linear-gradient(145deg,#f3f7fc,#dce6f3); border-top-color:#536e94; }
-  #role-cards h3 { font-size:clamp(.88rem,2vw,1.25rem); }
-  #role-cards p,#role-cards a { font-size:clamp(.75rem,1.6vw,1rem); }
+  .square-slider #role-cards.square-track > .role-card {
+    flex:0 0 100%; min-width:0; height:100%; margin:0;
+    justify-content:safe center; padding:clamp(1rem,4vw,3rem);
+    overflow-y:auto; overflow-wrap:anywhere; scroll-snap-align:start; scroll-snap-stop:always;
+    border:1px solid #343436; border-top:3px solid var(--role-accent);
+    border-radius:1rem; background:#0c0c0d; color:#fff;
+  }
+  #role-cards .role-card:nth-child(1) { --role-accent:#8bf0cc; }
+  #role-cards .role-card:nth-child(2) { --role-accent:#ffd68b; }
+  #role-cards .role-card:nth-child(3) { --role-accent:#a9d0ff; }
+  #role-cards .role-card:nth-child(4) { --role-accent:#e1c2ff; }
+  #role-cards .role-card:nth-child(5) { --role-accent:#9debf1; }
+  #role-cards .role-icon {
+    width:2.65rem; height:2.65rem; padding:.48rem; border:1px solid currentColor;
+    border-radius:.6rem; color:var(--role-accent); flex:none;
+  }
+  #role-cards h3 { color:#fff; font-size:clamp(1.2rem,3.4vw,2rem); line-height:1.15; }
+  #role-cards p { color:#fff; font-size:clamp(.9rem,1.7vw,1.05rem); }
+  #role-cards .role-actions a { color:#fff; background:#242427; border-color:#aaa; }
+  #role-cards .role-actions a:is(:hover,:focus-visible) {
+    color:#0c0c0d; background:#fff; border-color:#fff;
+  }
 
   #about .education-list { display:grid; gap:1rem; }
   #about .education-item { padding:1rem; border:1px solid #d1e1e3; border-radius:.75rem; background:#fff; }
@@ -553,7 +570,7 @@
     </article>
   </section>
 <section class="wrap about" id="roles" aria-labelledby="roles-title"><h2 id="roles-title">Explore by role</h2><div class="square-slider">
-<div id="role-cards" class="square-track" data-axis="horizontal" tabindex="0" aria-label="Role cards"><article class="role-card"><h3>FP&amp;A Analyst</h3><p>Projected cash flows and an investment decision at a 10% hurdle rate.</p><p class="role-planned">Explore a sample budget variance analysis and next-quarter forecast.</p><div class="role-actions"><a href="#fpa-sample">View work sample</a><a href="./cvs-fpa.pdf" download aria-label="Download FP&amp;A Analyst CV">Download CV</a></div></article><article class="role-card"><h3>Valuation Analyst</h3><p>Peer benchmarking across four IT services companies and discounted cash-flow analysis for an equipment investment.</p><p class="role-planned">Explore an Infosys DCF with an annual-report source and a valuation sensitivity table.</p><div class="role-actions"><a href="#dcf-sample">View work sample</a><a href="./cvs-valuation.pdf" download aria-label="Download Valuation Analyst CV">Download CV</a></div></article><article class="role-card"><h3>Financial Modelling Analyst</h3><p>Excel cash-flow projections, discounting assumptions, and NPV and IRR cross-checks.</p><div class="role-actions"><a href="#excel-model">View project</a><a href="./cvs-modelling.pdf" download aria-label="Download Financial Modelling Analyst CV">Download CV</a></div></article><article class="role-card"><h3>Corporate Financial Analyst</h3><p>Investment appraisal case with $30,733 NPV and 16% IRR at a 10% required return.</p><div class="role-actions"><a href="#excel-model">View project</a><a href="./cvs-corporate.pdf" download aria-label="Download Corporate Financial Analyst CV">Download CV</a></div></article><article class="role-card"><h3>Equity Research Analyst</h3><p>Wipro peer analysis covering growth, profitability and operating efficiency.</p><div class="role-actions"><a href="#wipro-project">View project</a><a href="./cvs-equity.pdf" download aria-label="Download Equity Research Analyst CV">Download CV</a></div></article></div>
+<div id="role-cards" class="square-track" data-axis="horizontal" tabindex="0" aria-label="Role cards"><article class="role-card"><svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/></svg><h3>FP&amp;A Analyst</h3><p>Projected cash flows and an investment decision at a 10% hurdle rate.</p><p class="role-planned">Explore a sample budget variance analysis and next-quarter forecast.</p><div class="role-actions"><a href="#fpa-sample">View work sample</a><a href="./cvs-fpa.pdf" download aria-label="Download FP&amp;A Analyst CV">Download CV</a></div></article><article class="role-card"><svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17h-5V4h11v5m-8 0h4m-4 4h2m11 7-3-3m1-3a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg><h3>Valuation Analyst</h3><p>Peer benchmarking across four IT services companies and discounted cash-flow analysis for an equipment investment.</p><p class="role-planned">Explore an Infosys DCF with an annual-report source and a valuation sensitivity table.</p><div class="role-actions"><a href="#dcf-sample">View work sample</a><a href="./cvs-valuation.pdf" download aria-label="Download Valuation Analyst CV">Download CV</a></div></article><article class="role-card"><svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M3 14h18M9 9v11m6-11v11"/></svg><h3>Financial Modelling Analyst</h3><p>Excel cash-flow projections, discounting assumptions, and NPV and IRR cross-checks.</p><div class="role-actions"><a href="#excel-model">View project</a><a href="./cvs-modelling.pdf" download aria-label="Download Financial Modelling Analyst CV">Download CV</a></div></article><article class="role-card"><svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8h14v13M3 8l9-5 9 5H3m5 3v7m4-7v7m4-7v7"/></svg><h3>Corporate Financial Analyst</h3><p>Investment appraisal case with $30,733 NPV and 16% IRR at a 10% required return.</p><div class="role-actions"><a href="#excel-model">View project</a><a href="./cvs-corporate.pdf" download aria-label="Download Corporate Financial Analyst CV">Download CV</a></div></article><article class="role-card"><svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M6 16l5-5 3 3 6-7m-5 0h5v5"/></svg><h3>Equity Research Analyst</h3><p>Wipro peer analysis covering growth, profitability and operating efficiency.</p><div class="role-actions"><a href="#wipro-project">View project</a><a href="./cvs-equity.pdf" download aria-label="Download Equity Research Analyst CV">Download CV</a></div></article></div>
 <div class="square-controls semester-controls" hidden>
   <button type="button" data-step="-1" aria-label="Previous role" aria-controls="role-cards">‹</button>
   <span class="square-position" aria-live="polite"></span>
@@ -963,17 +980,17 @@ for (const slider of document.querySelectorAll('.square-slider')) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const horizontal = track.dataset.axis === 'horizontal';
   const cardSize = () => horizontal ? cards[0].getBoundingClientRect().width : cards[0].offsetHeight;
-  const lastIndex = cards.length - (horizontal ? 2 : 1);
-  const current = () => Math.min(lastIndex, Math.round((horizontal ? track.scrollLeft : track.scrollTop) / cardSize()));
+  const lastIndex = () => horizontal ? Math.round((track.scrollWidth - track.clientWidth) / cardSize()) : cards.length - 1;
+  const current = () => Math.min(lastIndex(), Math.round((horizontal ? track.scrollLeft : track.scrollTop) / cardSize()));
   function update() {
     const index = current();
     const label = (index + 1) + ' / ' + cards.length;
     if (status.textContent !== label) status.textContent = label;
     previous.disabled = index === 0;
-    next.disabled = index === lastIndex;
+    next.disabled = index === lastIndex();
   }
   function go(step) {
-    const index = Math.max(0, Math.min(lastIndex, current() + step));
+    const index = Math.max(0, Math.min(lastIndex(), current() + step));
     track.scrollTo({[horizontal ? 'left' : 'top']: index * cardSize(), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
   }
   previous.addEventListener('click', () => go(-1));
