@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=4b63d4cb-f43d-4d9f-825e-f6bcf42e6bfa
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="RAJESH GAUTOM’s finance portfolio, featuring financial modelling and a comparative analysis of Wipro and its IT services peers.">
+<title>RAJESH GAUTOM | Finance Analyst Portfolio</title>
+<link rel="icon" type="image/png" href="./rajesh-gautom-logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&amp;display=swap">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAJESH GAUTOM Equity Research">
+<meta property="og:title" content="RAJESH GAUTOM Equity Research">
+<meta property="og:description" content="RAJESH GAUTOM Equity Research is the finance portfolio of RAJESH GAUTOM, including Wipro peer analysis, an Excel NPV and IRR case study, and his CV. MBA student in International Finance.">
+<style>
+  :root {
+    color-scheme: light;
+    --canvas: #f7f8ff;
+    --surface: #fff;
+    --text: #1b1940;
+    --muted: #49486b;
+    --line: #d9daf0;
+    --brand: #5341b7;
+    --button-bg: #4d39ad;
+    --button-text: #fff;
+    --link: #4934a6;
+    --gold: #775408;
+    --glow: #6149c822;
+    --display: system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--text); font: 1rem/1.65 var(--display); }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+  a { color: var(--link); text-underline-offset: .25em; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+  .wrap { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; }
+  .skip { position: fixed; z-index: 11; top: .75rem; left: 1rem; padding: .5rem 1rem; background: var(--surface); transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  html { scroll-padding-top: 5rem; }
+  .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); }
+  .header-row, .actions, .footer-row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; }
+  .header-row, .footer-row { justify-content: space-between; padding-block: .85rem; }
+  .brand { color: var(--text); font-weight: 750; text-decoration: none; }
+  .desktop-nav { display: flex; gap: 1.25rem; }
+  .mobile-nav { display: none; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .eyebrow { color: var(--link); font: 700 .875rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+  h1 { max-width: 15ch; margin-block: .65rem 1.2rem; font-size: clamp(2.55rem, 7.4vw, 6.25rem); letter-spacing: -.065em; }
+  h2 { margin-block: .55rem .9rem; font-size: clamp(2rem, 5vw, 3.95rem); letter-spacing: -.05em; }
+  h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+  .lede, .case-step p, .metric dt, .field-note, .site-footer { color: var(--muted); }
+  .lede { max-width: 60ch; font-size: clamp(1.05rem, 2vw, 1.22rem); }
+  .actions { margin-top: 1.65rem; }
+  .button { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem 1rem; border: 1px solid transparent; border-radius: .55rem; font-weight: 750; text-decoration: none; }
+  .button-primary { background: var(--button-bg); color: var(--button-text); }
+  .button-secondary { border-color: var(--line); color: var(--link); }
+  .button:hover { box-shadow: 0 0 0 .22rem var(--glow); }
+  .case-study { border-top: 1px solid var(--line); padding-block: clamp(2rem, 6vw, 5rem); }
+  .field-note { margin-block: .65rem 1.15rem; }
+  .metrics-section, .narrative-section { margin-top: clamp(1.75rem, 4vw, 3.25rem); }
+  .metrics, .narrative { display: grid; gap: .85rem; }
+  .metrics { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .metric, .case-step { min-width: 0; padding: clamp(1rem, 2.7vw, 1.7rem); background: var(--surface); border: 1px solid var(--line); border-radius: .85rem; }
+  .metric { grid-column: span 5; display: flex; flex-direction: column; gap: .55rem; }
+  .metric:nth-child(4n + 1), .metric:nth-child(4n + 4) { grid-column: span 7; }
+  .metric dd { order: -1; color: var(--gold); font: 700 clamp(1.65rem, 4.5vw, 3.5rem)/1.05 var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .narrative { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: .85rem 0; padding: 0; list-style: none; }
+  .case-step { transition: box-shadow 180ms ease, border-color 180ms ease; }
+  .case-step h4 { margin: 0 0 .55rem; font-size: 1.075rem; }
+  .case-step:hover { border-color: var(--brand); box-shadow: 0 0 1rem var(--glow); }
+  .site-footer { border-top: 1px solid var(--line); }
+  @media (max-width: 42rem) {
+    #top { scroll-margin-top: 0; }
+    .desktop-nav { display: none; }
+    .mobile-nav { display: block; margin-inline-start: auto; position: relative; }
+    .mobile-nav.is-scrolling { visibility: hidden; }
+    .mobile-nav summary { display: grid; align-items: center; justify-items: center; align-content: center; gap: 4px; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: .55rem; cursor: pointer; list-style: none; }
+    .mobile-nav summary::-webkit-details-marker { display: none; }
+    .mobile-nav summary span { width: 18px; height: 2px; background: var(--text); }
+    .mobile-nav nav { position: absolute; inset: 3rem 0 auto auto; z-index: 1; min-width: 11rem; display: grid; padding: .55rem .85rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--surface); }
+    .metrics, .narrative { grid-template-columns: 1fr; }
+    .metrics .metric { grid-column: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .case-step { transition: none; }
+  }
+  .site-header { background: var(--surface); }
+  .brand { letter-spacing: .055em; }
+  .desktop-nav a, .mobile-nav a { color: var(--text); text-decoration: none; font-weight: 650; }
+  nav a:hover { color: var(--link); text-decoration: underline; }
+  .peer-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap: .6rem; list-style: none; padding: 0; margin-block: 1.3rem; }
+  .peer-list li { padding: .55rem .65rem; border: 1px solid #7770a2; border-radius: .6rem; background: #393461; font-size: .9rem; }
+  .button { border-radius: .7rem; }
+  .case-study { padding: clamp(1.2rem,4vw,3rem); border: 1px solid var(--line); border-radius: 1.25rem; background: #eeedff; }
+  .case-study h2 { font-size: clamp(1.85rem,4vw,3rem); }
+  .project, .profile-grid article { box-shadow: 0 8px 22px #24204c0b; }
+  .site-footer { background: var(--surface); }
+  .icon-linkedin { color: #0a66c2; }
+  .site-footer { padding: 1.5rem 0 0; background: #f2faf6; border-top: 0; }
+  .portfolio-footer { width:min(92rem,calc(100% - 2rem)); padding:clamp(1.25rem,5vw,5rem); background:#deefe8; color:#17372f; border-radius:1.4rem 1.4rem 0 0; }
+  .footer-identity { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1.5rem 3rem; align-items:center; padding-bottom:clamp(1.25rem,3vw,2.5rem); }
+  .footer-name { font-size: clamp(1.45rem, 4vw, 2.3rem); line-height: 1.1; font-weight: 800; letter-spacing: -.035em; margin-bottom: .4rem; }
+  .footer-social { scroll-margin-top: 5rem; }
+  .portfolio-footer h2 { font-size: 1rem; letter-spacing: 0; margin: 0 0 .5rem; }
+  .portfolio-footer a { color: #17443a; }
+  .footer-links { border-top: 1px solid #b6cfc4; padding-block: clamp(1.5rem,4vw,3.25rem); display:grid; grid-template-columns:repeat(2,minmax(0,19rem)); gap:1rem clamp(1rem,6vw,6rem); }
+  .footer-links ul { list-style: none; margin: 0; padding: 0; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .footer-links a:hover { text-decoration: underline; }
+  .footer-social { width: min(100%,23rem); }
+  .social-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; }
+  .social-link { min-width: 0; min-height: 108px; display: grid; justify-items: center; align-content: center; gap: .25rem; padding: .6rem .3rem; border: 1px solid #a6c5b8; border-radius: .9rem; background: #fff; text-align: center; text-decoration: none; font-weight: 750; }
+  a.social-link { cursor: pointer; }
+  a.social-link:hover { border-color: #17443a; text-decoration: underline; }
+  .social-glyph { display: grid; place-items: center; width: 52px; height: 52px; color: #fff; border-radius: 15px; }
+  .social-glyph svg { width: 36px; height: 36px; color: #fff; }
+  .social-linkedin .social-glyph { background: #0a66c2; }
+  .social-instagram .social-glyph { background: linear-gradient(145deg,#6238aa 12%,#ba286b 58%,#c45a23); }
+  .social-email .social-glyph { background: #4d39ad; }
+  @media (max-width: 23rem) { .social-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  .metric meter { width: 100%; accent-color: var(--brand); }
+  .request-files { margin-top: 1rem; }
+  .request-files .button { margin-top: .9rem; }
+  :is(#more-title,#notes-title,#about-title,#certifications-title,#bba-results-title) { font-size:clamp(1.4rem,2.5vw,1.95rem); }
+  .semester-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; list-style:none; padding:0; margin:1.2rem 0 0; }
+  :is(.semester-grid, #certificate-cards) > li { min-height:9rem; display:flex; flex-direction:column; justify-content:center; gap:.45rem; padding:clamp(1rem,3vw,1.7rem); border:1px solid #bfd8ce; border-radius:1.15rem; background:linear-gradient(135deg,#f7fcfa,#daeee5); color:#17372f; font-weight:750; }
+  :is(.semester-grid, #certificate-cards) > li:nth-child(even) { background:linear-gradient(135deg,#fbfaff,#ece8fc); border-color:#d6cdec; }
+  .semester-grid span { color:#38564d; font-weight:500; }
+  .semester-grid strong { color:#154a39; font-size:clamp(1.6rem,3.7vw,2.5rem); line-height:1; font-variant-numeric:tabular-nums; }
+  @media(max-width:42rem) { .semester-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; } }
+  .slide-track { display:flex; gap:.85rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; margin-block:.6rem; }
+  .slide-track > * { flex:0 0 calc((100% - 1.7rem) / 2.65); scroll-snap-align:start; min-width:0; }
+  .slide-controls:not([hidden]) { display:flex; gap:.45rem; align-items:center; flex-wrap:wrap; margin-top:.75rem; }
+  .slide-controls button { min-height:44px; min-width:44px; font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:.55rem; cursor:pointer; }
+  .slide-controls button[aria-disabled="true"] { opacity:.5; cursor:default; }
+  .slide-count { text-align:center; min-width:4rem; }
+  .slide-track > * { border-radius:1.6rem; }
+  .slide-controls button { border-radius:999px; padding-inline:.65rem; }
+  .footer-links h2 { color:#1b1940; }
+  .footer-end { border-top:1px solid #b6cfc4; padding-top:1rem; }
+  .footer-bottom { background:#24204c; color:#fff; padding:.85rem 0; }
+  .footer-bottom .wrap { width:min(92rem,calc(100% - 2rem)); }
+  .footer-bottom a { color:inherit; }
+  @media(max-width:32rem) {
+    .portfolio-footer { width:calc(100% - 1rem); }
+    .footer-links { gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .footer-links a { overflow-wrap:anywhere; }
+  }
+  .hero { position:relative; isolation:isolate; padding:clamp(3.5rem,9vw,8rem) 0 clamp(2.5rem,6vw,5rem); }
+  .hero::before {
+    content:""; position:absolute; z-index:-1; inset:0; background-color:#071625;
+    background-image:linear-gradient(180deg,#071625d9 0%,#071625ad 37%,#07162525 70%,#071625e8 100%),url("global-markets.webp");
+    background-size:cover; background-position:center 58%;
+  }
+  .hero-copy { text-align:center; }
+  .hero-copy .eyebrow { color:#aeeae5; }
+  .hero h1 { margin:.75rem auto 1rem; max-width:22ch; font-size:clamp(2rem,5vw,4.75rem); font-weight:850; letter-spacing:-.055em; color:#f6fbff; }
+  .hero h1 span { color:#b4f4e7; }
+  .hero .lede { margin-inline:auto; color:#edf6ff; }
+  .hero-feature { max-width:59rem; display:grid; grid-template-columns:1.35fr 1fr; align-items:center; gap:2rem; margin-top:clamp(1.75rem,4vw,3rem); padding:clamp(1.4rem,5vw,3.5rem); border-radius:1.4rem; background:#102638; color:white; border:1px solid #456679; box-shadow:0 18px 42px #040f228c; }
+  .hero-feature .eyebrow { color:#b8e7cd; }
+  .hero-feature h2 { font-size:clamp(1.7rem,4vw,3.1rem); }
+  .hero-feature p { color:#e4edf4; }
+  .hero-feature .button { margin-top:1.15rem; background:#c5f0da; color:#143a2d; }
+  .hero-feature a:focus-visible { outline-color:#c5f0da; }
+  .feature-peers { padding:1rem; border:1px solid #78958f; border-radius:1rem; }
+  .feature-peers > p { font-weight:700; }
+  .feature-peers .peer-list { margin:.75rem 0 0; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .feature-peers .peer-list li { background:#2e4958; border-color:#78958f; overflow-wrap:anywhere; }
+  @media(max-width:42rem) { .hero-feature { grid-template-columns:1fr; gap:1.25rem; } }
+  @media (max-width: 48rem) { .slide-track > * { flex-basis: 72%; } }
+  .slide-track > * { display:flex; flex-direction:column; justify-content:center; min-height:9rem; }
+  .slide-track > :nth-child(odd) { background:#eef7f2; }
+  .carousel-frame { display:flex; flex-direction:column; position:relative; }
+  .carousel-frame .slide-track { order:-1; scrollbar-width:none; }
+  .carousel-frame .slide-track::-webkit-scrollbar { display:none; }
+  .carousel-frame .slide-controls:not([hidden]) { justify-content:center; gap:.75rem; margin:.65rem 0 1.2rem; }
+  .slide-position { width:min(11rem,48%); height:44px; cursor:pointer; accent-color:#168253; }
+  .carousel-frame .edge { position:absolute; top:calc((100% - 5rem)/2); transform:translateY(-50%); z-index:1; font-size:1.5rem; box-shadow:0 2px 8px #17372f2b; }
+  .carousel-frame .prev { left:.35rem; }
+  .carousel-frame .next { right:.35rem; }
+  #cagr-cards .metric { position:relative; isolation:isolate; overflow:hidden; }
+  #cagr-cards .metric::before { content:attr(data-company); position:absolute; z-index:-1; inset:auto .5rem .08rem auto; font-size:clamp(2.5rem,6vw,5rem); line-height:1; font-weight:850; letter-spacing:-.06em; text-transform:uppercase; color:#205642; opacity:.09; pointer-events:none; }
+  #cagr-cards .metric:nth-child(even)::before { color:#4d39ad; }
+  .university-label { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; margin-block:.55rem; }
+  .semester-logo,.university-label img { display:block; max-width:100%; height:auto; padding:.35rem; background:#fff; border-radius:.45rem; }
+  .semester-grid .semester-logo { margin-bottom:.25rem; }
+
+  body {
+    background-image: url("finance-pattern.svg");
+    background-size: 620px 400px;
+    background-attachment: fixed;
+  }
+  #cagr-cards .metric {
+    background-image: linear-gradient(145deg, oklch(79% .11 165 / .19), transparent 68%);
+    border-block-start: 3px solid oklch(64% .13 165);
+  }
+  #cagr-cards .metric:nth-child(even) {
+    background-image: linear-gradient(145deg, oklch(75% .13 270 / .17), transparent 68%);
+    border-block-start-color: oklch(63% .16 270);
+  }
+  #cagr-cards .metric dt { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem .8rem; font-weight:700; }
+  #cagr-cards .metric dd { order:0; }
+  .company-logo {
+    display:grid; place-items:center; width:7rem; height:3.2rem;
+    background:white; border:1px solid oklch(89% .02 250); border-radius:.65rem;
+  }
+  .company-logo img { display:block; width:6rem; height:2.25rem; object-fit:contain; }
+
+  .feature-peers .peer-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .feature-peers .peer-list li { display:grid; justify-items:center; gap:.3rem; min-width:0; }
+  .feature-peers .company-logo { width:min(100%,7rem); min-width:0; box-sizing:border-box; }
+  .feature-peers .company-logo img { width:100%; max-width:6rem; padding-inline:.35rem; box-sizing:border-box; }
+
+  #certificate-cards { gap:1rem; padding:0; list-style:none; margin:1.2rem 0 0; }
+  #certificate-cards .credential-card { flex-basis:calc((100% - 2rem) / 3); }
+  .credential-mark { display:grid; place-items:center; align-self:flex-start; width:min(100%,6.25rem); height:2.5rem; background:#fff; border-radius:.45rem; }
+  .credential-mark img { display:block; width:90%; height:2rem; object-fit:contain; }
+  .credential-card p, .credential-card h3 { margin:0; overflow-wrap:anywhere; }
+  .credential-card p { color:#38564d; font-size:.85rem; font-weight:500; }
+  .credential-card h3 { font-size:1rem; line-height:1.3; }
+  @media(max-width:42rem) {
+    #certificate-cards { gap:.65rem; }
+    #certificate-cards .credential-card { flex-basis:calc((100% - .65rem) / 2); }
+  }
+
+  .site-header {
+    background:#fff;
+    border-bottom-color:#d1e1e5;
+    box-shadow:0 4px 18px #0c293312;
+  }
+  .site-header .brand { display:inline-flex; align-items:center; gap:.65rem; color:#153344; font-weight:850; }
+  .brand-mark { display:block; width:2.5rem; height:2.5rem; object-fit:contain; flex:none; }
+  .site-header nav a { color:#214252; border-radius:.55rem; padding-inline:.65rem; }
+  .site-header nav a:hover, .site-header nav a:focus-visible { background:#ecf6f5; color:#105954; }
+  .desktop-nav { gap:.35rem; }
+  .hero::before { background-image:linear-gradient(180deg,#071625d9 0%,#071625ad 37%,#0c343b24 73%,#0a2735d9 100%),url("global-markets.webp"); }
+  .feature-peers { background:#f1f8f8; border-color:#c9dee1; }
+  .hero-feature .feature-peers > p { color:#163747; }
+  .feature-peers .peer-list li { background:#fff; border-color:#d2e2e5; color:#17404d; }
+  .feature-peers .company-logo { border:0; }
+  .case-study { background:linear-gradient(145deg,#f4f9fa,#edf4f7); border-color:#d0e2e7; }
+  .case-study .case-step, #cagr-cards .metric {
+    background-color:#fff;
+    border-inline-color:#d0e2e7;
+    border-bottom-color:#d0e2e7;
+  }
+  .request-files { background:#fff; border-color:#cadddf; border-inline-start:3px solid #147e75; box-shadow:0 6px 18px #1338490a; }
+  :is(.semester-grid, #certificate-cards) > li {
+    background:linear-gradient(145deg,#fff 55%,#eff8f5);
+  }
+  :is(.semester-grid, #certificate-cards) > li:nth-child(even) {
+    background:linear-gradient(145deg,#fff 55%,#f1f4fa);
+  }
+
+  .research-preview { margin:1rem 0 0; padding:1rem; border:1px solid #466577; border-radius:.85rem; background:#0c2030; }
+  .research-preview figcaption p { font-size:.85rem; margin:.25rem 0 .6rem; }
+  .peer-chart { display:grid; gap:.18rem; }
+  .peer-chart-row { display:grid; grid-template-columns:4.5rem minmax(0,1fr) 3.1rem; align-items:center; gap:.45rem; min-height:44px; border:1px solid transparent; padding:.28rem .4rem; border-radius:.45rem; background:transparent; color:#f0fbff; font:inherit; font-size:.85rem; text-align:left; cursor:pointer; }
+  .peer-chart-row:hover, .peer-chart-row[aria-pressed="true"] { background:#1a3a4a; border-color:#537e89; }
+  .peer-chart-row:focus-visible { outline:2px solid #b4f4e7; outline-offset:2px; }
+  .peer-chart-row strong { text-align:right; font-variant-numeric:tabular-nums; }
+  .peer-chart-bar { height:.6rem; border-radius:1rem; background:#2e5061; overflow:hidden; }
+  .peer-chart-bar::before { content:""; display:block; width:var(--bar); height:100%; border-radius:inherit; background:#6ec8cc; }
+  .peer-chart-row[aria-pressed="true"] .peer-chart-bar::before { background:#ffd084; }
+  .hero-feature .peer-chart-insight { font-size:.8rem; min-height:3em; margin-top:.55rem; }
+
+  .footer-social .profile-photo { display:block; width:min(10rem,100%); height:auto; margin:1rem auto 0; border:4px solid #fff; border-radius:1rem; box-shadow:0 8px 24px #15334426; }
+  .editorial-accent { font-style:italic; }
+
+  #roles-title { font-size:clamp(1.55rem,3vw,2.2rem); }
+  .role-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1rem; }
+  .role-card { display:flex; flex-direction:column; gap:.65rem; padding:1.2rem; background:#fff; border:1px solid #d0e2e7; border-top:3px solid #147e75; border-radius:.85rem; }
+  .role-card p { color:#385064; }
+  .role-card .role-planned { font-size:.875rem; }
+  .role-actions { display:flex; flex-wrap:wrap; gap:.5rem 1rem; margin-top:auto; }
+  .role-actions a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
+
+  .hero-actions { justify-content:center; margin-top:1rem; }
+  .hero-secondary { color:#fff; border:1px solid #a9d9dd; background:#122c3e; }
+  .hero-actions a:focus-visible { outline-color:#b4f4e7; }
+  .research-takeaways { padding-left:1.2rem; margin:1rem 0 0; color:#edf6ff; }
+  .sample-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr)); gap:1rem; }
+  .sample-grid .case-step { background:#fff; }
+  .sample-grid table { width:100%; border-collapse:collapse; font-size:clamp(.75rem,2vw,.9rem); margin:.8rem 0; }
+  .sample-grid caption { text-align:left; font-weight:700; margin-bottom:.35rem; }
+  .sample-grid :is(td,th) { padding:.4rem .2rem; text-align:left; border-bottom:1px solid #d0e2e7; }
+  .sample-grid thead { background:#edf6f5; }
+  #samples-title { font-size:clamp(1.55rem,3vw,2.2rem); }
+  .table-scroll { overflow-x:auto; }
+  .sample-grid .button { margin-top:.8rem; }
+
+  :root { --canvas:#f7f8f7; }
+  body { background-image:none; }
+  .hero::before { background:#f0f3f2; }
+  .hero h1 { color:#172d39; }
+  .hero .eyebrow,.hero-copy .lede { color:#35545c; }
+  .site-footer,.portfolio-footer { background:#edf2f1; }
+  .brand-mark.name-portrait,.section-portrait { border-radius:50%; object-fit:cover; object-position:center 30%; }
+  .certification-heading { display:flex; align-items:center; gap:1rem; }
+  .section-portrait { width:4rem; height:4rem; }
+  .footer-identity { align-items:flex-start; }
+  .footer-social { width:min(100%,30rem); }
+  .speaking-portrait { margin:1.15rem 0 0; }
+  .speaking-portrait img { display:block; width:100%; height:auto; border-radius:1.1rem; }
+  .speaking-portrait figcaption { font-size:.8rem; margin-top:.4rem; }
+
+  .professional-summary {
+    display:grid; grid-template-columns:clamp(10rem,28vw,16rem) minmax(0,1fr);
+    align-items:center; gap:clamp(1rem,3vw,2rem);
+    max-width:54rem; margin:1.5rem auto; padding:clamp(1rem,3vw,1.75rem);
+    text-align:left; border:1px solid #d4e1e2; border-radius:1rem; background:#fff;
+  }
+  .summary-portrait { margin:0; }
+  .summary-portrait img { display:block; width:100%; height:auto; border-radius:.65rem; }
+  .summary-portrait figcaption { margin-top:.35rem; color:#48616a; font-size:.75rem; }
+  .summary-arrow { position:relative; width:100%; height:1px; background:#587a79; }
+  .summary-arrow::after { content:""; position:absolute; right:0; top:-3px; width:7px; height:7px; border-top:1px solid #587a79; border-right:1px solid #587a79; transform:rotate(45deg); }
+  .summary-copy h2 { margin:0 0 .6rem; font-size:clamp(1.35rem,3vw,1.85rem); }
+  @media (max-width:36rem) {
+    .professional-summary { grid-template-columns:minmax(0,1fr); }
+    .summary-portrait { width:min(100%,14rem); justify-self:center; }
+    .summary-arrow { width:1.4rem; justify-self:center; transform:rotate(90deg); margin-block:.35rem; }
+  }
+
+  #role-cards.vertical-cards,#certificate-cards.vertical-cards,#semester-cards.vertical-cards {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; margin-top:1rem;
+  }
+  .vertical-cards > :is(.role-card,.credential-card,li) {
+    min-height:10rem; padding:clamp(1.25rem,4vw,2.4rem);
+    border:1px solid #cedfe1; border-radius:1rem;
+    background:linear-gradient(145deg,#fff 55%,#edf5f4);
+    box-shadow:0 6px 18px #1533440a;
+  }
+  .vertical-cards > :nth-child(even) {
+    background:linear-gradient(145deg,#fff 55%,#eef2f8);
+  }
+  #certificate-cards.vertical-cards > li,#semester-cards.vertical-cards > li {
+    min-height:10rem; padding:clamp(1.25rem,4vw,2.4rem);
+    background:linear-gradient(145deg,#fff 55%,#edf5f4);
+  }
+  #certificate-cards.vertical-cards > li:nth-child(even),#semester-cards.vertical-cards > li:nth-child(even) {
+    background:linear-gradient(145deg,#fff 55%,#eef2f8);
+  }
+  .transcript-request { display:flex; flex-direction:column; align-items:flex-start; gap:.75rem; }
+  .transcript-request > *,.transcript-request .button { margin:0; }
+
+  .footer-speaking { flex:1 0 100%; display:grid; grid-template-columns:minmax(0, 26rem) minmax(0, 19rem); justify-content:end; align-items:center; gap:1.5rem; }
+  .footer-speaking .speaking-portrait { margin:0; }
+  .speaking-callout { --callout-border:#a6babb; --callout-fill:#f7faf9; position:relative; padding:clamp(1.1rem,3vw,1.65rem); border:1px solid var(--callout-border); border-radius:.9rem; background:var(--callout-fill); color:#223c44; }
+  .speaking-callout::before { content:""; position:absolute; top:calc(50% - .5rem); right:-.55rem; width:1rem; height:1rem; background:var(--callout-fill); border-right:1px solid var(--callout-border); border-top:1px solid var(--callout-border); transform:rotate(45deg); }
+  @media(max-width:42rem) {
+    .footer-speaking { grid-template-columns:minmax(0,1fr); justify-items:center; }
+    .footer-speaking .speaking-portrait { width:min(100%,19rem); }
+    .speaking-callout::before { top:auto; bottom:-.55rem; right:auto; left:calc(50% - .5rem); transform:rotate(135deg); }
+  }
+
+  .square-slider { width:min(100%,28rem); margin:1rem auto; }
+  .square-slider .square-track {
+    display:block; aspect-ratio:1; overflow-y:auto; overflow-x:hidden;
+    scroll-snap-type:y mandatory; scrollbar-width:none; margin:0; padding:0;
+    border:1px solid #cedfe1; border-radius:1.1rem; background:#f4f8f7;
+  }
+  .square-track::-webkit-scrollbar { display:none; }
+  .square-slider :is(#cagr-cards,#certificate-cards,#semester-cards).square-track > :is(div,li) {
+    display:flex; flex-direction:column; justify-content:center; gap:.65rem;
+    height:100%; min-height:0; margin:0; padding:clamp(1rem,5vw,2.4rem);
+    border:0; border-radius:0; scroll-snap-align:start; scroll-snap-stop:always;
+    background:linear-gradient(145deg,#fff 45%,#eaf4f2);
+  }
+  .square-slider :is(#cagr-cards,#certificate-cards,#semester-cards).square-track > :nth-child(even) { background:linear-gradient(145deg,#fff 45%,#edf2f8); }
+  .square-controls:not([hidden]) { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.4rem; margin-top:.75rem; }
+  .square-controls button { min-height:44px; padding:.4rem .75rem; border:1px solid #a6babb; border-radius:.65rem; background:#fff; color:#173549; font:inherit; cursor:pointer; }
+  .square-controls button:disabled { opacity:.55; cursor:default; }
+  .square-position { font-size:.85rem; color:#35545c; }
+
+  #bba-results .square-slider { width:100%; }
+  #semester-cards.square-track { display:flex; height:clamp(10.5rem,32vw,16rem); aspect-ratio:auto; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; gap:0; }
+  .square-slider #semester-cards.square-track > li {
+    flex:0 0 50%; min-width:0; align-items:center; text-align:center; gap:.45rem; padding:clamp(.45rem,2vw,1rem);
+    background:radial-gradient(ellipse at top,#fff 8%,transparent 65%),linear-gradient(145deg,#edf7f5,#dcece9);
+  }
+  .square-slider #semester-cards.square-track > li:nth-child(even) {
+    background:radial-gradient(ellipse at top,#fff 8%,transparent 65%),linear-gradient(145deg,#edf4fa,#dfe9f2);
+  }
+  #semester-cards .semester-logo { width:clamp(4.5rem,14vw,9rem); max-height:34%; object-fit:contain; padding:.65rem; border-radius:.8rem; }
+  #semester-cards .semester-title { margin:0; color:#163448; font-size:clamp(1rem,3vw,2rem); font-weight:800; }
+  #semester-cards li span { font-size:clamp(.72rem,1.7vw,1rem); font-weight:750; }
+  #semester-cards li strong { display:inline-block; margin-inline:.18em; color:#14564b; font-size:clamp(1.4rem,5vw,3.4rem); font-weight:850; }
+
+  :is(#bba-results,#certifications,#roles,.metrics-section) .square-slider { width:100%; position:relative; padding-inline:clamp(2.65rem,6vw,3.5rem); }
+  .semester-controls:not([hidden]) { position:absolute; inset:0; margin:0; pointer-events:none; }
+  .semester-controls button { pointer-events:auto; width:42px; padding:0; border-radius:50%; font-size:1.6rem; }
+  .semester-controls .square-position { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+  :is(#certificate-cards,#cagr-cards).square-track { display:flex; height:clamp(12rem,32vw,16rem); aspect-ratio:auto; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; gap:0; }
+  .square-slider #certificate-cards.square-track > li { flex:0 0 50%; min-width:0; padding:clamp(.5rem,2vw,1.4rem); gap:.35rem; overflow-wrap:anywhere; }
+  #certificate-cards .credential-mark { max-width:100%; }
+  #certificate-cards h3 { font-size:clamp(.8rem,2vw,1.25rem); margin:0; }
+  #certificate-cards p { font-size:clamp(.72rem,1.6vw,.95rem); margin:0; }
+
+  .portfolio-card-grid,:is(#notes,#about) .profile-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr)); gap:1rem;
+    align-items:stretch;
+  }
+  .portfolio-card-grid > .project,:is(#notes,#about) .profile-grid > article,#about .about-intro {
+    min-width:0; margin:0; padding:clamp(1.25rem,3vw,2rem); border:1px solid #d1e1e3;
+    border-radius:1rem; background:linear-gradient(145deg,#fff 52%,#edf5f3); box-shadow:0 6px 20px #1735490b;
+  }
+  .portfolio-card-grid > .project:nth-child(even),:is(#notes,#about) .profile-grid > article:nth-child(even) {
+    background:linear-gradient(145deg,#fff 52%,#edf2f8);
+  }
+  #about .about-intro { margin-bottom:1rem; border-inline-start:3px solid #147e75; }
+  .project-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; margin:1rem 0; }
+  .project-metrics > div { padding:.55rem; border:1px solid #d1e1e3; border-radius:.65rem; background:#fff; }
+  .project-metrics dt { font-size:.78rem; color:#35545c; }
+  .project-metrics dd { font-weight:800; color:#14564b; font-size:clamp(1rem,2.5vw,1.45rem); overflow-wrap:anywhere; }
+  #about dt { margin-top:.8rem; color:#163448; }
+  #about dd { padding-bottom:.6rem; border-bottom:1px solid #d5e2e5; }
+  #about dd:last-child { border-bottom:0; padding-bottom:0; }
+
+  .square-slider #cagr-cards.square-track > .metric { flex:0 0 50%; min-width:0; padding:clamp(.45rem,2vw,1.4rem); }
+  #cagr-cards .company-logo { max-width:100%; }
+  #cagr-cards .company-logo img { max-width:100%; }
+  #cagr-cards .metric dt { overflow-wrap:anywhere; }
+
+  #role-cards.square-track { display:flex; height:clamp(15rem,34vw,19rem); aspect-ratio:auto; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; gap:0; }
+  .square-slider #role-cards.square-track > .role-card {
+    flex:0 0 50%; height:100%; min-width:0; margin:0; padding:clamp(.55rem,2vw,1.4rem);
+    overflow-y:auto; overflow-wrap:anywhere; scroll-snap-align:start; scroll-snap-stop:always;
+    border-radius:0; background:linear-gradient(145deg,#f3faf8,#d4e9e4); border-top:3px solid #398579;
+  }
+  .square-slider #role-cards.square-track > .role-card:nth-child(even) { background:linear-gradient(145deg,#f3f7fc,#dce6f3); border-top-color:#536e94; }
+  #role-cards h3 { font-size:clamp(.88rem,2vw,1.25rem); }
+  #role-cards p,#role-cards a { font-size:clamp(.75rem,1.6vw,1rem); }
+
+  #about .education-list { display:grid; gap:1rem; }
+  #about .education-item { padding:1rem; border:1px solid #d1e1e3; border-radius:.75rem; background:#fff; }
+  #about .education-item dt { display:grid; gap:.7rem; margin:0; }
+  #about .education-item img { display:block; width:min(100%,10rem); height:3.25rem; object-fit:contain; object-position:left center; }
+  #about .education-item dd { margin:.2rem 0 0; }
+
+  .acca-card { display:flex; flex-wrap:wrap; align-items:center; gap:clamp(1rem,4vw,2.5rem); padding:clamp(1.2rem,4vw,2.5rem); border:1px solid #e8d2d0; border-inline-start:4px solid #b82920; border-radius:1rem; background:linear-gradient(145deg,#fff 45%,#f9efed); }
+  .acca-card img { width:clamp(4.5rem,12vw,7rem); height:auto; }
+  .acca-card > div { flex:1 1 19rem; min-width:0; }
+  .acca-card h2 { margin:0 0 .55rem; font-size:clamp(1.5rem,3vw,2rem); }
+  .acca-card p { margin:.45rem 0; }
+  .acca-card strong { color:#a62820; font-size:1.25em; }
+
+  #reading-title { font-size:clamp(1.4rem,2.5vw,1.95rem); }
+  .reading-intro { max-width:68ch; color:#35545c; margin-bottom:1rem; }
+  .reading-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,27rem),1fr)); gap:1rem; }
+  .reading-card { display:grid; grid-template-columns:clamp(4rem,14vw,7.5rem) minmax(0,1fr); align-items:start; gap:clamp(.75rem,2vw,1.4rem); padding:clamp(.9rem,3vw,1.5rem); border:1px solid #d1e1e3; border-radius:1rem; background:linear-gradient(145deg,#fff 45%,#edf5f3); }
+  .reading-card:nth-child(even) { background:linear-gradient(145deg,#fff 45%,#edf2f8); }
+  .reading-card img { width:100%; height:auto; border-radius:.3rem; box-shadow:0 6px 14px #17354930; }
+  .reading-card h3 { font-size:clamp(1rem,2.2vw,1.3rem); margin:0 0 .35rem; }
+  .book-author { font-weight:700; color:#14564b; margin:.3rem 0 .6rem; }
+  @media (max-width:36rem) { .hero-actions { gap:.5rem; } .hero-actions .button { padding-inline:.65rem; font-size:.85rem; } }
+
+  .quick-samples { margin:1.25rem auto 0; max-width:58rem; }
+  .quick-samples h2 { font-size:1.2rem; margin:0 0 .65rem; }
+  .quick-sample-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.65rem; text-align:left; }
+  .quick-sample-grid article { display:flex; flex-direction:column; gap:.3rem; padding:.75rem 1rem; border:1px solid #d1e1e3; border-radius:.75rem; background:#f7fbfa; }
+  .quick-sample-grid h3 { font-size:1rem; margin:0; }
+  .quick-sample-grid p { font-size:.88rem; }
+  .quick-sample-grid a { margin-top:auto; font-weight:700; }
+  .recruiter-phone { margin:.65rem 0 1rem; font-weight:700; }
+  @media (max-width:36rem) {
+    .professional-summary { grid-template-columns:minmax(0,1fr); }
+    .quick-sample-grid article { padding:.55rem .75rem; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top"><img class="brand-mark name-portrait" src="./rajesh-gautom-headshot.webp" alt="" width="40" height="40">RAJESH GAUTOM</a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#wipro-project">Wipro case study</a>
+      <a href="#roles">Explore roles</a>
+        <a href="#notes">Finance Notes</a>
+      <a href="#about">About</a>
+      <a href="#contact">CV &amp; Contact</a>
+    </nav>
+    <details class="mobile-nav">
+      <summary aria-label="Navigation menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Mobile navigation">
+        <a href="#wipro-project">Wipro case study</a>
+        <a href="#roles">Explore roles</a>
+        <a href="#notes">Finance Notes</a>
+      <a href="#about">About</a>
+      <a href="#contact">CV &amp; Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Rajesh Gautom · Finance Student Portfolio</p>
+      <h1 id="hero-title">Finance Analyst Portfolio</h1>
+      <p class="lede editorial-accent">Financial Analysis · Modelling · Valuation</p>
+      <div class="actions hero-actions">
+        <a class="button button-primary" href="./Rajesh-Gautom-CV.pdf" download>Download CV</a>
+        <a class="button hero-secondary" href="mailto:goutamrajesh12345@gmail.com">Email Rajesh</a>
+        <a class="button hero-secondary" href="#roles">Explore by Role</a>
+      </div>
+      <section class="quick-samples" aria-labelledby="quick-samples-title">
+        <h2 id="quick-samples-title">Featured work samples</h2>
+        <div class="quick-sample-grid">
+          <article><h3>FP&amp;A</h3><p>Explained a ₹7 lakh operating profit shortfall and built a next-quarter forecast.</p><a href="#fpa-sample">View FP&amp;A case</a></article>
+          <article><h3>Valuation</h3><p>Modeled Infosys cash flows and tested how discount-rate and growth assumptions affect the result.</p><a href="#dcf-sample">View Infosys DCF</a></article>
+          <article><h3>Equity Research</h3><p>Wipro had the lowest sales CAGR among four peers but collected receivables fastest.</p><a href="./wipro-brief.html">Read Wipro research brief</a></article>
+        </div>
+      </section>
+      <section class="professional-summary" id="professional-summary" aria-labelledby="summary-title">
+        <figure class="summary-portrait">
+          <img src="./rajesh-gautom-summary-full-length.png" alt="Full-length portrait of Rajesh Gautom holding a microphone against financial charts" width="1024" height="1536">
+        </figure>
+        <div class="summary-copy">
+          <h2 id="summary-title">Professional Summary</h2>
+          <p>I’m pursuing an MBA in International Finance (Integrated with ACCA) at Vivekananda Global University, with a BBA in Finance from GLA University. I use Excel modelling, financial statement analysis and peer benchmarking to evaluate business performance and investment decisions. I’m seeking entry-level FP&amp;A and valuation roles, with interests in equity research and corporate finance.</p>
+        </div>
+      </section>
+      <p class="lede">I use financial statements, peer comparisons and Excel models to understand how businesses perform.</p>
+    </div>
+    <article class="wrap hero-feature" aria-labelledby="hero-feature-title">
+      <div class="feature-copy">
+        <p class="eyebrow">Featured BBA research project</p>
+        <h2 id="hero-feature-title">Wipro Peer Analysis</h2>
+        <p>Ten years of financial analysis across four Indian IT services companies.</p>
+        <figure class="research-preview" aria-labelledby="preview-title">
+<figcaption><h3 id="preview-title">Sales growth at a glance</h3><p class="editorial-accent">Sales CAGR · FY2017–FY2026</p></figcaption>
+<div class="peer-chart">
+<button type="button" class="peer-chart-row" data-company="Wipro" data-value="5.9" style="--bar:49.17%" aria-pressed="true"><span>Wipro</span><span class="peer-chart-bar" aria-hidden="true"></span><strong>5.9%</strong></button>
+<button type="button" class="peer-chart-row" data-company="TCS" data-value="9.5" style="--bar:79.17%" aria-pressed="false"><span>TCS</span><span class="peer-chart-bar" aria-hidden="true"></span><strong>9.5%</strong></button>
+<button type="button" class="peer-chart-row" data-company="Infosys" data-value="11.2" style="--bar:93.33%" aria-pressed="false"><span>Infosys</span><span class="peer-chart-bar" aria-hidden="true"></span><strong>11.2%</strong></button>
+<button type="button" class="peer-chart-row" data-company="HCLTech" data-value="11.8" style="--bar:98.33%" aria-pressed="false"><span>HCLTech</span><span class="peer-chart-bar" aria-hidden="true"></span><strong>11.8%</strong></button>
+</div>
+<p class="peer-chart-insight" aria-live="polite">Wipro grew 5.9% annually, the lowest sales CAGR among the four companies studied.</p>
+</figure>
+        <ul class="research-takeaways">
+<li><strong>Scope.</strong> Four IT services companies across ten fiscal years.</li>
+<li><strong>Finding.</strong> Wipro had the lowest sales CAGR (5.9%) and collected receivables fastest.</li>
+<li><strong>Implication.</strong> Faster collections can support working capital even when sales growth trails peers.</li>
+</ul>
+      </div>
+      <div class="feature-peers">
+        <p>Companies compared</p>
+        <ul class="peer-list">
+          <li><span class="company-logo"><img src="wipro.svg" alt="" width="96" height="36"></span><span>Wipro</span></li><li><span class="company-logo"><img src="infosys.svg" alt="" width="96" height="36"></span><span>Infosys</span></li><li><span class="company-logo"><img src="tcs.svg" alt="" width="96" height="36"></span><span>TCS</span></li><li><span class="company-logo"><img src="hcltech.svg" alt="" width="96" height="36"></span><span>HCLTech</span></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+<section class="wrap about" id="roles" aria-labelledby="roles-title"><h2 id="roles-title">Explore by role</h2><div class="square-slider">
+<div id="role-cards" class="square-track" data-axis="horizontal" tabindex="0" aria-label="Role cards"><article class="role-card"><h3>FP&amp;A Analyst</h3><p>Projected cash flows and an investment decision at a 10% hurdle rate.</p><p class="role-planned">Explore a sample budget variance analysis and next-quarter forecast.</p><div class="role-actions"><a href="#fpa-sample">View work sample</a><a href="./cvs-fpa.pdf" download aria-label="Download FP&amp;A Analyst CV">Download CV</a></div></article><article class="role-card"><h3>Valuation Analyst</h3><p>Peer benchmarking across four IT services companies and discounted cash-flow analysis for an equipment investment.</p><p class="role-planned">Explore an Infosys DCF with an annual-report source and a valuation sensitivity table.</p><div class="role-actions"><a href="#dcf-sample">View work sample</a><a href="./cvs-valuation.pdf" download aria-label="Download Valuation Analyst CV">Download CV</a></div></article><article class="role-card"><h3>Financial Modelling Analyst</h3><p>Excel cash-flow projections, discounting assumptions, and NPV and IRR cross-checks.</p><div class="role-actions"><a href="#excel-model">View project</a><a href="./cvs-modelling.pdf" download aria-label="Download Financial Modelling Analyst CV">Download CV</a></div></article><article class="role-card"><h3>Corporate Financial Analyst</h3><p>Investment appraisal case with $30,733 NPV and 16% IRR at a 10% required return.</p><div class="role-actions"><a href="#excel-model">View project</a><a href="./cvs-corporate.pdf" download aria-label="Download Corporate Financial Analyst CV">Download CV</a></div></article><article class="role-card"><h3>Equity Research Analyst</h3><p>Wipro peer analysis covering growth, profitability and operating efficiency.</p><div class="role-actions"><a href="#wipro-project">View project</a><a href="./cvs-equity.pdf" download aria-label="Download Equity Research Analyst CV">Download CV</a></div></article></div>
+<div class="square-controls semester-controls" hidden>
+  <button type="button" data-step="-1" aria-label="Previous role" aria-controls="role-cards">‹</button>
+  <span class="square-position" aria-live="polite"></span>
+  <button type="button" data-step="1" aria-label="Next role" aria-controls="role-cards">›</button>
+</div>
+</div>
+</section>
+<section class="wrap about" aria-labelledby="samples-title">
+<h2 id="samples-title">Finance work samples</h2>
+<div class="sample-grid">
+<article class="case-step" id="fpa-sample">
+<h3>FP&amp;A · Budget vs. actual</h3>
+<p>Illustrative scenario. All figures in ₹ lakh.</p>
+<table><caption>Quarterly operating performance</caption><thead><tr><th scope="col">Metric</th><th scope="col">Budget</th><th scope="col">Actual</th><th scope="col">Variance</th></tr></thead><tbody>
+<tr><th scope="row">Revenue</th><td>100</td><td>96</td><td>−4</td></tr>
+<tr><th scope="row">Operating costs</th><td>70</td><td>73</td><td>+3</td></tr>
+<tr><th scope="row">Operating profit</th><td>30</td><td>23</td><td>−7</td></tr>
+</tbody></table>
+<p><strong>Variance bridge.</strong> Lower revenue contributed ₹4 lakh and higher costs contributed ₹3 lakh to the profit shortfall. Next quarter, I would track sales volume, pricing and expense categories to determine whether the shortfall is recurring.</p>
+<p><strong>Next-quarter forecast.</strong> If revenue grows 5% and costs grow 2% from actuals, forecast revenue is ₹100.80 lakh, costs are ₹74.46 lakh and operating profit is ₹26.34 lakh.</p>
+<a class="button button-primary" href="./Rajesh-Gautom-FPA.xlsx" download>Download FP&amp;A workbook</a>
+</article>
+<article class="case-step" id="dcf-sample">
+<h3>Infosys · Discounted cash flow</h3>
+<p>Educational valuation as of the end of FY2026. Infosys reported FY2026 free cash flow of ₹33,097 crore. <a href="https://www.infosys.com/investors/reports-filings/annual-report/annual/documents/infosys-ar-26.pdf">Infosys FY2026 annual report</a></p>
+<p><strong>Model assumptions.</strong> Reported free cash flow is used as a simplified cash-flow proxy. The model assumes 6% annual growth for five years, year-end discounting, and a perpetual-growth terminal value.</p>
+<div class="table-scroll" role="region" aria-label="Infosys sensitivity table" tabindex="0"><table><caption>Present value of modeled cash flows (₹ crore)</caption><thead><tr><th scope="col">Discount rate</th><th scope="col">2.0% growth</th><th scope="col">2.5% growth</th><th scope="col">3.0% growth</th></tr></thead><tbody><tr><th scope="row">10%</th><td>498,926</td><td>524,136</td><td>552,947</td></tr><tr><th scope="row">11%</th><td>442,314</td><td>461,383</td><td>482,836</td></tr><tr><th scope="row">12%</th><td>397,061</td><td>411,876</td><td>428,336</td></tr></tbody></table></div>
+<p><strong>Base case.</strong> An 11% discount rate and 2.5% perpetual growth give ₹461,383 crore. The model does not adjust for net debt or non-operating assets and does not calculate a per-share target.</p>
+<a class="button button-primary" href="./Infosys-DCF.xlsx" download>Download Infosys DCF workbook</a>
+</article>
+</div>
+</section>
+  <div id="research"></div>
+  <article class="wrap case-study" id="wipro-project" aria-labelledby="wipro-title">
+    <header>
+      <p class="eyebrow">Featured case study · GLA University BBA project</p>
+      <h2 id="wipro-title">Wipro Financial Statement &amp; Peer Analysis</h2>
+      <p class="lede">A comparative study of Wipro, Infosys, TCS, and HCL Technologies.</p>
+    </header>
+    <section class="metrics-section" aria-labelledby="metrics-title">
+      <h3 id="metrics-title">Sales CAGR by company</h3>
+      <p class="field-note editorial-accent">FY2017–FY2026 · Source: project report, using consolidated figures from Screener.in.</p>
+      <div class="square-slider">
+<dl data-axis="horizontal" id="cagr-cards" class="square-track" tabindex="0" aria-label="Sales CAGR by Company cards"><div class="metric" data-company="Wipro"><dt><span class="company-logo"><img src="wipro.svg" alt="" width="96" height="36"></span><span>Wipro</span></dt><dd>5.9%</dd><meter min="0" max="12" value="5.9" aria-label="Wipro sales CAGR"></meter></div>
+<div class="metric" data-company="TCS"><dt><span class="company-logo"><img src="tcs.svg" alt="" width="96" height="36"></span><span>TCS</span></dt><dd>9.5%</dd><meter min="0" max="12" value="9.5" aria-label="TCS sales CAGR"></meter></div>
+<div class="metric" data-company="Infosys"><dt><span class="company-logo"><img src="infosys.svg" alt="" width="96" height="36"></span><span>Infosys</span></dt><dd>11.2%</dd><meter min="0" max="12" value="11.2" aria-label="Infosys sales CAGR"></meter></div>
+<div class="metric" data-company="HCLTech"><dt><span class="company-logo"><img src="hcltech.svg" alt="" width="96" height="36"></span><span>HCLTech</span></dt><dd>11.8%</dd><meter min="0" max="12" value="11.8" aria-label="HCLTech sales CAGR"></meter></div></dl>
+<div class="square-controls semester-controls" hidden>
+  <button type="button" data-step="-1" aria-label="Previous company" aria-controls="cagr-cards">‹</button>
+  <span class="square-position" aria-live="polite"></span>
+  <button type="button" data-step="1" aria-label="Next company" aria-controls="cagr-cards">›</button>
+</div>
+</div>
+    </section>
+    <section class="narrative-section" aria-labelledby="narrative-title">
+      <h3 id="narrative-title">Case study findings</h3>
+      <div class="carousel-frame"><div class="slide-controls" hidden aria-label="Card navigation">
+ <button class="edge prev" type="button" data-go="previous" aria-label="Previous card">‹</button>
+ <button class="edge next" type="button" data-go="next" aria-label="Next card">›</button>
+ <input class="slide-position" type="range" min="0" max="1" value="0" aria-label="Choose slide position" aria-controls="findings-cards">
+</div>
+<ol id="findings-cards" tabindex="0" class="narrative slide-track" role="list">
+        <li class="case-step"><h4>Research question</h4><p>How did Wipro compare with TCS, Infosys and HCLTech on growth, profitability and operating efficiency?</p></li>
+        <li class="case-step"><h4>Methodology</h4><p>The study used 40 company-year observations, spreadsheet ratio analysis, Python statistical tests, DuPont analysis and a cost-structure comparison.</p></li>
+        <li class="case-step"><h4>Key finding</h4><p>Wipro had the lowest sales CAGR, operating margin and asset turnover in the study. It collected receivables faster than all three peers.</p></li>
+      </ol></div>
+      <div class="narrative">
+        <div class="case-step"><h4>Data sources</h4><p>I used consolidated financial data from <a href="https://www.screener.in/">Screener.in</a> as the secondary dataset. I also consulted the investor relations sections of Wipro, TCS, Infosys and HCLTech, checking the latest-year figures against company results announcements.</p></div>
+        <div class="case-step"><h4>What drove the differences</h4><p>Higher selling, administrative and other expenses accounted for much of Wipro’s operating margin gap with TCS and Infosys. Lower asset turnover explained more of its return-on-assets gap than margin did. Operating cash flow exceeded net profit in nine of ten years.</p></div>
+        <div class="case-step"><h4>Scope and limitations</h4><p>The study covers four companies and ten fiscal years. Earlier figures were sourced from the secondary dataset without a year-by-year reconciliation to annual reports. The study evaluates financial performance and leaves share prices and valuation outside its scope.</p></div>
+      </div>
+      <p class="field-note"><strong>Project and AI disclosure.</strong> An individual BBA project at GLA University, completed with substantial AI assistance under the guidance of Dr. Sabara Ahmed. The accompanying Excel workbook was generated entirely with AI. I personally reviewed and checked the work, including the workbook calculations and how they support the reported findings. My mentor reviewed the project, and I passed the university’s mock assessment. I am prepared to explain and defend the project’s methodology, calculations, and conclusions in an interview.</p>
+      <div class="case-step request-files">
+        <h4>Request the report and workbook</h4>
+        <p><a href="./wipro-brief.html">Read the one-page Wipro research brief</a></p>
+        <p>Email me from your work address. If I approve your request, I’ll grant view-only access to that address. Access can be removed after your review.</p>
+        <a class="button button-primary" href="mailto:goutamrajesh12345@gmail.com?subject=Access%20request%3A%20Wipro%20peer%20analysis%20report%20and%20workbook&amp;body=Hello%20Rajesh%2C%0A%0AI%20would%20like%20to%20request%20access%20to%20your%20Wipro%20peer%20analysis%20report%20and%20Excel%20workbook.%0A%0AName%3A%0AOrganization%3A%0AWork%20email%20for%20access%3A%0AReason%20for%20review%3A%0A%0AThank%20you.">Inquire for Portfolio Access</a>
+      </div>
+    </section>
+</article>
+<section class="wrap more-projects" aria-labelledby="more-title"><h2 id="more-title">More projects</h2>
+<div class="portfolio-card-grid">
+<article class="project secondary-project" id="excel-model">
+<div class="label">Excel modelling case study</div>
+<h3>Capital Budgeting &amp; Investment Appraisal</h3>
+<dl class="project-metrics">
+  <div><dt>Required return</dt><dd>10%</dd></div>
+  <div><dt>Net present value</dt><dd>$30,733</dd></div>
+  <div><dt>Internal rate of return</dt><dd>16%</dd></div>
+</dl>
+<div class="contribution">
+<h4>What I did</h4>
+<ul class="methods">
+<li>Built an Excel model for a hypothetical equipment purchase using projected cash flows and a present-value schedule.</li>
+<li>Treated the initial investment as a Year 0 cash flow and cross-checked the model using Excel’s NPV and IRR functions.</li>
+</ul>
+</div>
+</article>
+<article class="project secondary-project" id="fx-case-study">
+<div class="label">International finance · Planned case study</div>
+<h3>USD/INR Exposure &amp; Hedging</h3>
+<p>Planned scope: compare an Indian exporter’s rupee receipts across USD/INR scenarios, with and without a forward contract.</p>
+</article>
+</div>
+</section>
+
+
+<section class="wrap about" id="reading-list" aria-labelledby="reading-title">
+  <h2 id="reading-title">Finance books I recommend</h2>
+  <p class="reading-intro">I’ve read these books and recommend them to finance students who want to build practical knowledge. These are personal recommendations, shared for learning.</p>
+  <div class="reading-grid">
+    <article class="reading-card">
+      <img src="./book-covers-9780857197689.jpg" alt="" loading="lazy" width="160" height="240">
+      <div><h3>The Psychology of Money</h3><p class="book-author">Morgan Housel</p><p>For understanding how behavior shapes saving, investing, and long-term decisions.</p></div>
+    </article>
+    <article class="reading-card">
+      <img src="./book-covers-9781612681139.jpg" alt="" loading="lazy" width="160" height="240">
+      <div><h3>Rich Dad Poor Dad</h3><p class="book-author">Robert T. Kiyosaki</p><p>For starting conversations about cash flow, assets, and financial literacy.</p></div>
+    </article>
+    <article class="reading-card">
+      <img src="./book-covers-9781265074159.jpg" alt="" loading="lazy" width="160" height="240">
+      <div><h3>Principles of Corporate Finance</h3><p class="book-author">Richard A. Brealey, Stewart C. Myers, Franklin Allen, and Alex Edmans</p><p>For studying capital budgeting, risk, financing decisions, and valuation.</p></div>
+    </article>
+    <article class="reading-card">
+      <img src="./book-covers-9781632652072.jpg" alt="" loading="lazy" width="160" height="240">
+      <div><h3>Financial Statements: A Step-by-Step Guide to Understanding and Creating Financial Reports</h3><p class="book-author">Thomas R. Ittelson</p><p>For learning how to build and read the income statement, balance sheet, and cash flow statement.</p></div>
+    </article>
+  </div>
+</section>
+<section class="wrap about" id="about" aria-labelledby="about-title">
+<h2 id="about-title">About me</h2>
+<p class="about-intro">I’m pursuing an MBA in International Finance at Vivekananda Global University with interests in financial planning, modelling, valuation, corporate finance and equity research. My academic work includes benchmarking listed companies and using Excel to evaluate investment decisions.</p>
+<p class="recruiter-phone"><a href="tel:+919101308276">Call Rajesh: +91 91013 08276</a></p>
+<div class="profile-grid">
+<article>
+<h3>Education</h3>
+<dl class="education-list">
+  <div class="education-item">
+    <dt><img src="./vgu-logo.jpg" alt="" width="655" height="207">MBA in International Finance (Integrated with ACCA)</dt>
+    <dd>Vivekananda Global University · Expected 2028</dd>
+  </div>
+  <div class="education-item">
+    <dt><img src="./gla-logo.webp" alt="" width="156">BBA in Finance</dt>
+    <dd>GLA University, Mathura · 2026</dd>
+  </div>
+</dl>
+</article>
+<article>
+<h3>Skills</h3>
+<dl>
+<dt>Financial analysis</dt><dd>Financial statements, peer benchmarking, ratio analysis and trend analysis</dd>
+<dt>Valuation &amp; modelling</dt><dd>Comparable company valuation, DCF, three-statement modelling and capital budgeting</dd>
+<dt>Tools</dt><dd>Excel (PivotTables, XLOOKUP, SUMIFS) and Power BI</dd>
+</dl>
+</article>
+</div>
+</section>
+<section class="wrap about" id="acca-exemptions" aria-labelledby="acca-title">
+  <div class="acca-card">
+    <img src="./acca-logo.svg" alt="ACCA" width="160" height="160">
+    <div>
+      <h2 id="acca-title">ACCA Exam Exemptions</h2>
+      <p><strong>Up to 9 exams</strong> across Applied Knowledge and Applied Skills</p>
+      <p>My MBA in International Finance (Integrated with ACCA) at Vivekananda Global University is expected to be completed in 2028. Exemptions depend on completing the eligible programme and ACCA confirming the applicable exams.</p>
+      <p><a href="https://www.accaglobal.com/gb/en/help/exemptions.html">Check ACCA exemption eligibility</a></p>
+    </div>
+  </div>
+</section>
+<section class="wrap about" id="certifications" aria-labelledby="certifications-title">
+<div class="certification-heading"><img class="section-portrait" src="./rajesh-gautom-headshot.webp" alt="Rajesh Gautom" width="64" height="64"><h2 id="certifications-title">Certifications</h2></div>
+<div class="square-slider">
+<ul data-axis="horizontal" id="certificate-cards" class="square-track" role="list" aria-labelledby="certifications-title" tabindex="0" aria-label="Certifications cards">
+<li class="case-step credential-card"><div class="credential-mark"><img src="./credential-logos-stp.webp" alt="" width="220" height="88"></div><p class="credential-type">Course certificate</p><h3>Advance Excel Course</h3><p>STP Computer Education</p></li>
+<li class="case-step credential-card"><div class="credential-mark"><span aria-hidden="true">✦</span></div><p class="credential-type">Course certificate</p><h3>Power BI Crash Course</h3><p>Skill Course · Learn More Pro</p></li>
+<li class="case-step credential-card"><div class="credential-mark"><span aria-hidden="true">✦</span></div><p class="credential-type">Course certificate</p><h3>30 Days Power BI Micro Course</h3><p>Skill Course · CT Pro Micro Course</p></li>
+<li class="case-step credential-card"><div class="credential-mark"><img src="./credential-logos-accounts.webp" alt="" width="220" height="88"></div><p class="credential-type">Course certificate</p><h3>Accounting &amp; Taxation Course (Tally Prime)</h3><p>The Accounts</p></li>
+<li class="case-step credential-card"><div class="credential-mark"><img src="./credential-logos-stp.webp" alt="" width="220" height="88"></div><p class="credential-type">Course certificate</p><h3>Tally Prime Course</h3><p>STP Computer Education</p></li>
+<li class="case-step credential-card"><div class="credential-mark"><img src="./credential-logos-accounts.webp" alt="" width="220" height="88"></div><p class="credential-type">Certification</p><h3>TDS Accounting and Taxation Certification</h3><p>The Accounts · MD Shafi Ahamed</p></li>
+<li class="case-step credential-card"><div class="credential-mark"><img src="./credential-logos-ca-monk.webp" alt="" width="220" height="88"></div><p class="credential-type">Course certificate</p><h3>Industrial Training Masterclass</h3><p>CA Monk</p></li>
+<li class="case-step credential-card"><div class="credential-mark"><img src="./credential-logos-nism-sebi.webp" alt="" width="220" height="88"></div><p class="credential-type">College round participation</p><h3>National Financial Literacy Quiz 2026</h3><p>NISM &amp; SEBI</p></li>
+<li class="case-step credential-card"><div class="credential-mark"><img src="./gla-logo.webp" alt="" width="220" height="88"></div><p class="credential-type">Participation certificate</p><h3>Job Readiness Diagnostic Lab – 2026</h3><p>GLA University · Centre for Distance and Online Education</p></li>
+<li class="case-step credential-card"><div class="credential-mark"><img src="./credential-logos-simplilearn.webp" alt="" width="220" height="88"></div><p class="credential-type">Course certificate</p><h3>Digital Marketing Strategy</h3><p>Simplilearn SkillUp</p></li>
+<li class="case-step credential-card"><div class="credential-mark"><img src="./credential-logos-stp.webp" alt="" width="220" height="88"></div><p class="credential-type">12-month diploma</p><h3>Web Development Course</h3><p>STP Computer Education</p></li>
+<li class="case-step credential-card"><div class="credential-mark"><img src="./credential-logos-stp.webp" alt="" width="220" height="88"></div><p class="credential-type">Course certificate</p><h3>Photoshop Course</h3><p>STP Computer Education</p></li>
+</ul>
+<div class="square-controls semester-controls" hidden>
+  <button type="button" data-step="-1" aria-label="Previous certificate" aria-controls="certificate-cards">‹</button>
+  <span class="square-position" aria-live="polite"></span>
+  <button type="button" data-step="1" aria-label="Next certificate" aria-controls="certificate-cards">›</button>
+</div>
+</div>
+</section>
+<section class="wrap about" id="bba-results" aria-labelledby="bba-results-title">
+  <h2 id="bba-results-title">BBA Semester Results</h2>
+  <p class="university-label"><img src="./gla-logo.webp" alt="" width="126"><strong>GLA University · BBA in Finance</strong></p>
+  <p><strong>Cumulative Performance Index: 8.49 / 10</strong> through Semester 5.</p>
+  <p class="editorial-accent">SPI means Semester Performance Index. Figures are from the GLA University Result Corner.</p>
+  <div class="square-slider">
+<ul data-axis="horizontal" id="semester-cards" class="square-track semester-grid" role="list" tabindex="0" aria-label="BBA Semester Results cards">
+    <li><img class="semester-logo" src="./gla-logo.webp" alt="" width="100"><h3 class="semester-title">Semester 1</h3><span>SPI <strong>7.50</strong> / 10</span></li>
+    <li><img class="semester-logo" src="./gla-logo.webp" alt="" width="100"><h3 class="semester-title">Semester 2</h3><span>SPI <strong>8.18</strong> / 10</span></li>
+    <li><img class="semester-logo" src="./gla-logo.webp" alt="" width="100"><h3 class="semester-title">Semester 3</h3><span>SPI <strong>8.60</strong> / 10</span></li>
+    <li><img class="semester-logo" src="./gla-logo.webp" alt="" width="100"><h3 class="semester-title">Semester 4</h3><span>SPI <strong>8.60</strong> / 10</span></li>
+    <li><img class="semester-logo" src="./gla-logo.webp" alt="" width="100"><h3 class="semester-title">Semester 5</h3><span>SPI <strong>9.60</strong> / 10</span></li>
+    <li><img class="semester-logo" src="./gla-logo.webp" alt="" width="100"><h3 class="semester-title">Semester 6</h3><span>Result not yet available here</span></li>
+  </ul>
+<div class="square-controls semester-controls" hidden>
+  <button type="button" data-step="-1" aria-label="Previous semester" aria-controls="semester-cards">‹</button>
+  <span class="square-position" aria-live="polite"></span>
+  <button type="button" data-step="1" aria-label="Next semester" aria-controls="semester-cards">›</button>
+</div>
+</div>
+  <section class="case-step request-files transcript-request" aria-labelledby="transcript-title">
+    <h3 id="transcript-title">Academic Transcripts Request</h3>
+    <p>If you need copies for verification, email me from your work address and specify the semesters you need. I review each request before sharing any documents.</p>
+    <a class="button button-primary" href="mailto:goutamrajesh12345@gmail.com?subject=Request%20for%20BBA%20semester%20marksheets&amp;body=Hello%20Rajesh%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20BBA%20semester%20results.%0A%0AName%3A%0AOrganization%3A%0AWork%20email%3A%0ASemesters%20requested%3A%0AReason%20for%20review%3A%0A%0AThank%20you.">Request marksheets by email</a>
+  </section>
+</section>
+
+<section class="wrap about" id="notes" aria-labelledby="notes-title">
+<h2 id="notes-title">Finance notes</h2>
+<div class="profile-grid">
+<article>
+<h3>DCF Valuation</h3>
+<p>Planned write-up on discounting future cash flows and the assumptions that drive a valuation.</p>
+</article>
+<article>
+<h3>Financial Statement Connections</h3>
+<p>Planned write-up on how changes in profit and working capital flow through the financial statements.</p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer" id="contact">
+  <div class="wrap portfolio-footer">
+    <div class="footer-identity">
+      <div>
+        <p class="footer-name">RAJESH GAUTOM</p>
+        <p>Equity research and financial modelling portfolio</p>
+      </div>
+      <div class="footer-social" aria-labelledby="social-title">
+        <h2 id="social-title">Find me online</h2>
+        <p class="recruiter-phone"><a href="tel:+919101308276">Call Rajesh: +91 91013 08276</a></p>
+        <div class="social-grid">
+          <a class="social-link social-email" href="mailto:goutamrajesh12345@gmail.com"><span class="social-glyph"><svg class="icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span>Email</span></a>
+          <a class="social-link social-linkedin" href="https://in.linkedin.com/in/rajesh-gautom"><span class="social-glyph"><svg class="icon-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3v10ZM6.5 7.8a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5.1c0-1.2-.4-2-1.5-2-1.2 0-1.7.8-1.7 2V19h-3V9h2.9v1.4c.5-.8 1.4-1.6 2.9-1.6 2.2 0 3.4 1.3 3.4 4V19Z"/></svg></span><span>LinkedIn</span></a>
+          <a class="social-link social-instagram" href="https://www.instagram.com/rajesh_atry/"><span class="social-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.75" r="1" fill="currentColor" stroke="none"/></svg></span><span>Instagram</span></a>
+        </div>
+      </div>
+      <div class="footer-speaking">
+        <aside class="speaking-callout" aria-label="My approach to financial communication">
+          <p><strong><em>As a Finance Analyst, I believe clear communication is just as important as the numbers. This portrait represents my commitment to effectively presenting financial insights and driving strategic discussions.</em></strong></p>
+        </aside>
+        <figure class="speaking-portrait"><img src="./rajesh-gautom-speaking.webp" alt="AI-generated portrait of Rajesh Gautom holding a microphone" loading="lazy" width="720" height="1080"><figcaption>AI-generated speaking portrait</figcaption></figure>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Portfolio footer">
+      <div>
+        <h2>Research &amp; learning</h2>
+        <ul>
+          <li><a href="#wipro-project">Wipro peer analysis</a></li>
+          <li><a href="#excel-model">Excel investment appraisal</a></li>
+          <li><a href="#notes">Finance notes</a></li>
+          <li><a href="#reading-list">Finance books</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Profile</h2>
+        <ul>
+          <li><a href="#about">About, education &amp; skills</a></li>
+          <li><a href="#certifications">Selected certifications</a></li>
+          <li><a href="#bba-results">BBA semester results</a></li>
+          <li><a href='/cv'>View CV</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom"><div class="wrap">© 2026 Rajesh Gautom</div></div>
+</footer>
+<script>
+const mobileMenu = document.querySelector('.mobile-nav');
+const mobileViewport = window.matchMedia('(max-width: 42rem)');
+const menuButton = mobileMenu.querySelector('summary');
+let scrollIdleTimer;
+
+window.addEventListener('scroll', () => {
+  if (!mobileViewport.matches) return;
+
+  // Keep keyboard focus visible when the menu was opened with a keyboard.
+  const keepVisible = mobileMenu.contains(document.activeElement)
+    && document.activeElement.matches(':focus-visible');
+  if (mobileMenu.open && keepVisible) menuButton.focus();
+  mobileMenu.open = false;
+  mobileMenu.classList.toggle('is-scrolling', !keepVisible);
+
+  window.clearTimeout(scrollIdleTimer);
+  scrollIdleTimer = window.setTimeout(() => {
+    mobileMenu.classList.remove('is-scrolling');
+  }, 160);
+}, { passive: true });
+
+mobileViewport.addEventListener('change', () => {
+  window.clearTimeout(scrollIdleTimer);
+  mobileMenu.classList.remove('is-scrolling');
+  mobileMenu.open = false;
+});
+
+mobileMenu.addEventListener('click', (event) => {
+  if (event.target.closest('a')) mobileMenu.open = false;
+});
+mobileMenu.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && mobileMenu.open) {
+    mobileMenu.open = false;
+    menuButton.focus();
+  }
+});
+</script>
+<script>
+for (const track of document.querySelectorAll('.slide-track')) {
+  const controls = track.previousElementSibling;
+  const cards = [...track.children];
+  const buttons = [...controls.querySelectorAll('[data-go]')];
+  const position = controls.querySelector('.slide-position');
+  const stops = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    return [...new Set(cards.map(card => Math.min(max, card.offsetLeft - cards[0].offsetLeft)))];
+  };
+  const current = () => stops().reduce((best, x, i, points) =>
+    Math.abs(x - track.scrollLeft) < Math.abs(points[best] - track.scrollLeft) ? i : best, 0);
+  function update() {
+    const i = current(), length = stops().length;
+    position.max = String(length - 1);
+    position.value = String(i);
+    position.setAttribute('aria-valuetext', 'Position ' + (i + 1) + ' of ' + length);
+    buttons.forEach(button => button.setAttribute('aria-disabled',
+      String(button.dataset.go === 'previous' ? i === 0 : i === length - 1)));
+  }
+  function go(index) {
+    const points = stops();
+    track.scrollTo({left: points[Math.max(0, Math.min(points.length - 1, index))],
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
+  controls.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
+    go({first: 0, previous: current() - 1, next: current() + 1, last: stops().length - 1}[button.dataset.go]);
+  });
+  track.addEventListener('keydown', (event) => {
+    const targets = {Home: 0, End: stops().length - 1, ArrowLeft: current() - 1, ArrowRight: current() + 1};
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    go(targets[event.key]);
+  });
+  track.addEventListener('scroll', update, {passive: true});
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let direction = 1;
+  let resumeAt = 0;
+  let visible = false;
+  const defer = () => { resumeAt = Date.now() + 6500; };
+  position.addEventListener('input', () => {
+    defer();
+    track.scrollTo({left: stops()[Number(position.value)], behavior: 'instant'});
+  });
+  track.addEventListener('pointerdown', defer);
+  track.addEventListener('keydown', defer);
+  controls.addEventListener('click', (event) => {
+    if (event.target.closest('[data-go]')) defer();
+  });
+  new ResizeObserver(update).observe(track);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; },
+    {threshold:.5}).observe(track);
+  setInterval(() => {
+    if (!motion.matches && visible && !document.hidden && Date.now() >= resumeAt && !track.closest('.carousel-frame').matches(':hover, :focus-within')) {
+      const i = current(), last = stops().length - 1;
+      if (i === last) direction = -1;
+      else if (i === 0) direction = 1;
+      go(i + direction);
+    }
+  }, 5000);
+  controls.hidden = false;
+  update();
+}
+</script>
+<script>
+const peerPreview = document.querySelector('.research-preview');
+const peerRows = [...peerPreview.querySelectorAll('.peer-chart-row')];
+const peerInsight = peerPreview.querySelector('.peer-chart-insight');
+const wiproGrowth = Number(peerRows[0].dataset.value);
+peerPreview.addEventListener('click', (event) => {
+  const selected = event.target.closest('.peer-chart-row');
+  if (!selected) return;
+  peerRows.forEach((row) => row.setAttribute('aria-pressed', String(row === selected)));
+  const {company, value} = selected.dataset;
+  const gap = (Number(value) - wiproGrowth).toFixed(1);
+  peerInsight.textContent = company === 'Wipro'
+    ? 'Wipro grew 5.9% annually, the lowest sales CAGR among the four companies studied.'
+    : company + ' grew ' + value + '% annually, ' + gap + ' percentage points above Wipro.';
+});
+</script>
+<script>
+for (const slider of document.querySelectorAll('.square-slider')) {
+  const track = slider.querySelector('.square-track');
+  const cards = [...track.children];
+  const controls = slider.querySelector('.square-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const status = controls.querySelector('.square-position');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const horizontal = track.dataset.axis === 'horizontal';
+  const cardSize = () => horizontal ? cards[0].getBoundingClientRect().width : cards[0].offsetHeight;
+  const lastIndex = cards.length - (horizontal ? 2 : 1);
+  const current = () => Math.min(lastIndex, Math.round((horizontal ? track.scrollLeft : track.scrollTop) / cardSize()));
+  function update() {
+    const index = current();
+    const label = (index + 1) + ' / ' + cards.length;
+    if (status.textContent !== label) status.textContent = label;
+    previous.disabled = index === 0;
+    next.disabled = index === lastIndex;
+  }
+  function go(step) {
+    const index = Math.max(0, Math.min(lastIndex, current() + step));
+    track.scrollTo({[horizontal ? 'left' : 'top']: index * cardSize(), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+  }
+  previous.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  track.addEventListener('scroll', update, {passive:true});
+  new ResizeObserver(update).observe(track);
+  controls.hidden = false;
+  update();
+}
+</script>
+</body>
+</html>
