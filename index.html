@@ -417,7 +417,15 @@
   #about dd { padding-bottom:.6rem; border-bottom:1px solid #d5e2e5; }
   #about dd:last-child { border-bottom:0; padding-bottom:0; }
 
-  .square-slider #cagr-cards.square-track > .metric { flex:0 0 50%; min-width:0; padding:clamp(.45rem,2vw,1.4rem); }
+  #cagr-cards.square-track { border-radius:1rem; }
+  .square-slider #cagr-cards.square-track > .metric,
+  .square-slider #cagr-cards.square-track > .metric:nth-child(even) {
+    flex:0 0 100%; min-width:0; padding:clamp(.8rem,3vw,2rem);
+    border:1px solid #416499; border-radius:1rem;
+    background:linear-gradient(145deg,#081b39,#102b57); color:#fff;
+  }
+  #cagr-cards .metric dt, #cagr-cards .metric dd { color:#fff; }
+  #cagr-cards .metric[data-company]::before { color:#fff; opacity:.085; }
   #cagr-cards .company-logo { max-width:100%; }
   #cagr-cards .company-logo img { max-width:100%; }
   #cagr-cards .metric dt { overflow-wrap:anywhere; }
