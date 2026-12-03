@@ -305,11 +305,8 @@
   .section-portrait { width:4rem; height:4rem; }
   .footer-identity { align-items:flex-start; }
   .footer-social { width:min(100%,30rem); }
-  .speaking-portrait { margin:1.15rem 0 0; }
-  .speaking-portrait img { display:block; width:100%; height:auto; border-radius:1.1rem; }
-  .speaking-portrait figcaption { font-size:.8rem; margin-top:.4rem; }
 
-  .professional-summary {
+  .professional-summary, .footer-speaking {
     display:grid; grid-template-columns:clamp(10rem,28vw,16rem) minmax(0,1fr);
     align-items:center; gap:clamp(1rem,3vw,2rem);
     max-width:54rem; margin:1.5rem auto; padding:clamp(1rem,3vw,1.75rem);
@@ -322,7 +319,7 @@
   .summary-arrow::after { content:""; position:absolute; right:0; top:-3px; width:7px; height:7px; border-top:1px solid #587a79; border-right:1px solid #587a79; transform:rotate(45deg); }
   .summary-copy h2 { margin:0 0 .6rem; font-size:clamp(1.35rem,3vw,1.85rem); }
   @media (max-width:36rem) {
-    .professional-summary { grid-template-columns:minmax(0,1fr); }
+    .professional-summary, .footer-speaking { grid-template-columns:minmax(0,1fr); }
     .summary-portrait { width:min(100%,14rem); justify-self:center; }
     .summary-arrow { width:1.4rem; justify-self:center; transform:rotate(90deg); margin-block:.35rem; }
   }
@@ -349,14 +346,11 @@
   .transcript-request { display:flex; flex-direction:column; align-items:flex-start; gap:.75rem; }
   .transcript-request > *,.transcript-request .button { margin:0; }
 
-  .footer-speaking { flex:1 0 100%; display:grid; grid-template-columns:minmax(0, 26rem) minmax(0, 19rem); justify-content:end; align-items:center; gap:1.5rem; }
-  .footer-speaking .speaking-portrait { margin:0; }
+  .footer-speaking { flex:1 0 100%; }
   .speaking-callout { --callout-border:#a6babb; --callout-fill:#f7faf9; position:relative; padding:clamp(1.1rem,3vw,1.65rem); border:1px solid var(--callout-border); border-radius:.9rem; background:var(--callout-fill); color:#223c44; }
-  .speaking-callout::before { content:""; position:absolute; top:calc(50% - .5rem); right:-.55rem; width:1rem; height:1rem; background:var(--callout-fill); border-right:1px solid var(--callout-border); border-top:1px solid var(--callout-border); transform:rotate(45deg); }
-  @media(max-width:42rem) {
-    .footer-speaking { grid-template-columns:minmax(0,1fr); justify-items:center; }
-    .footer-speaking .speaking-portrait { width:min(100%,19rem); }
-    .speaking-callout::before { top:auto; bottom:-.55rem; right:auto; left:calc(50% - .5rem); transform:rotate(135deg); }
+  .speaking-callout::before { content:""; position:absolute; top:calc(50% - .5rem); left:-.55rem; width:1rem; height:1rem; background:var(--callout-fill); border-left:1px solid var(--callout-border); border-bottom:1px solid var(--callout-border); transform:rotate(45deg); }
+  @media (max-width:36rem) {
+    .speaking-callout::before { top:-.55rem; left:calc(50% - .5rem); transform:rotate(90deg); }
   }
 
   .square-slider { width:min(100%,28rem); margin:1rem auto; }
@@ -810,10 +804,10 @@
         </div>
       </div>
       <div class="footer-speaking">
+        <figure class="summary-portrait"><img src="./rajesh-gautom-summary-full-length.png" alt="Full-length AI-generated portrait of Rajesh Gautom holding a microphone against financial charts" loading="lazy" width="1024" height="1536"><figcaption>AI-generated speaking portrait</figcaption></figure>
         <aside class="speaking-callout" aria-label="My approach to financial communication">
           <p><strong><em>As a Finance Analyst, I believe clear communication is just as important as the numbers. This portrait represents my commitment to effectively presenting financial insights and driving strategic discussions.</em></strong></p>
         </aside>
-        <figure class="speaking-portrait"><img src="./rajesh-gautom-speaking.webp" alt="AI-generated portrait of Rajesh Gautom holding a microphone" loading="lazy" width="720" height="1080"><figcaption>AI-generated speaking portrait</figcaption></figure>
       </div>
     </div>
     <nav class="footer-links" aria-label="Portfolio footer">
