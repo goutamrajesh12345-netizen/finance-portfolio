@@ -372,10 +372,10 @@
   .square-controls button:disabled { opacity:.55; cursor:default; }
   .square-position { font-size:.85rem; color:#35545c; }
 
-  #bba-results .square-slider { width:100%; }
-  #semester-cards.square-track { display:flex; height:clamp(10.5rem,32vw,16rem); aspect-ratio:auto; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; gap:0; }
+  #bba-results .square-slider { max-width:25rem; }
+  #semester-cards.square-track { display:flex; height:clamp(10.5rem,36vw,13.5rem); aspect-ratio:auto; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; gap:0; }
   .square-slider #semester-cards.square-track > li {
-    flex:0 0 100%; min-width:0; align-items:center; text-align:center; gap:.45rem; padding:clamp(.45rem,2vw,1rem);
+    flex:0 0 100%; min-width:0; align-items:center; text-align:center; gap:.45rem; padding:clamp(.45rem,2vw,1rem); border-radius:1rem;
     background:radial-gradient(ellipse at top,#fff 8%,transparent 65%),linear-gradient(145deg,#edf7f5,#dcece9);
   }
   .square-slider #semester-cards.square-track > li:nth-child(even) {
