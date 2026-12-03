@@ -500,6 +500,19 @@
   #wipro-project .narrative > .case-step h4 { color:#fff; }
   #wipro-project .narrative > .case-step p { color:#c5deff; }
   #wipro-project .narrative > .case-step a { color:#9bd1ff; text-decoration:underline; }
+
+  #notes .profile-grid {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem;
+  }
+  #notes .profile-grid > article {
+    padding:clamp(1rem,3vw,1.6rem); background:#edf4fc;
+    border:1px solid #c9d9ed; border-top:3px solid #326394; border-radius:.85rem;
+  }
+  #notes .profile-grid h3 { margin:0 0 .55rem; color:#102b50; }
+  #notes .profile-grid p { margin:0; color:#344b65; }
+  @media (max-width:36rem) {
+    #notes .profile-grid { grid-template-columns:minmax(0,1fr); }
+  }
 </style>
 </head>
 <body id="top">
