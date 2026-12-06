@@ -515,6 +515,18 @@
   @media (max-width:36rem) {
     #notes .profile-grid { grid-template-columns:minmax(0,1fr); }
   }
+
+  .worked-table { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.88rem; }
+  .worked-table caption { text-align:left; font-weight:700; margin-bottom:.55rem; }
+  .worked-table th,.worked-table td {
+    padding:.5rem .45rem; border-bottom:1px solid #c9d9ed; text-align:right; white-space:nowrap;
+  }
+  .worked-table thead { background:#e4edf8; color:#102b50; }
+  .worked-table th:first-child { text-align:left; }
+  .statement-bridge { display:grid; gap:.65rem; margin:.85rem 0; }
+  .statement-bridge > div { border-left:3px solid #326394; padding-left:.75rem; }
+  #notes .statement-bridge dt { font-weight:700; color:#102b50; }
+  #notes .statement-bridge dd { margin:0; color:#344b65; }
 </style>
 </head>
 <body id="top">
@@ -701,9 +713,21 @@
 </div>
 </article>
 <article class="project secondary-project" id="fx-case-study">
-<div class="label">International finance · Planned case study</div>
+<div class="label">International finance · Worked example</div>
 <h3>USD/INR Exposure &amp; Hedging</h3>
-<p>Planned scope: compare an Indian exporter’s rupee receipts across USD/INR scenarios, with and without a forward contract.</p>
+<p>An Indian exporter expects to receive <strong>USD 100,000 in 90 days</strong>. It can sell those dollars forward at an assumed rate of <strong>₹85.20 per USD</strong>.</p>
+<div class="table-scroll" role="region" aria-label="USD to INR hedging scenarios" tabindex="0">
+<table class="worked-table">
+<caption>Rupee receipts at settlement (₹ lakh)</caption>
+<thead><tr><th scope="col">Spot (₹/USD)</th><th scope="col">Unhedged</th><th scope="col">With forward</th><th scope="col">Hedge effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">83.00</th><td>83.00</td><td>85.20</td><td>+2.20</td></tr>
+<tr><th scope="row">85.00</th><td>85.00</td><td>85.20</td><td>+0.20</td></tr>
+<tr><th scope="row">87.00</th><td>87.00</td><td>85.20</td><td>−1.80</td></tr>
+</tbody></table>
+</div>
+<p><strong>Calculation.</strong> Unhedged receipts equal USD 100,000 × settlement spot. Hedged receipts equal USD 100,000 × ₹85.20. The hedge effect is the difference between hedged and unhedged receipts.</p>
+<p><strong>Takeaway.</strong> The forward locks in ₹85.20 lakh and gives up the benefit of a stronger dollar above ₹85.20. The example assumes the full invoice is collected on time and excludes transaction fees.</p>
 </article>
 </div>
 </section>
@@ -830,7 +854,13 @@
 </article>
 <article>
 <h3>Financial Statement Connections</h3>
-<p>Planned write-up on how changes in profit and working capital flow through the financial statements.</p>
+<p>A company makes a <strong>₹100,000 credit sale</strong> and pays <strong>₹60,000 in operating expenses</strong> in cash. Assume no taxes, inventory movements or other transactions.</p>
+<dl class="statement-bridge">
+  <div><dt>Income statement</dt><dd>₹100,000 revenue less ₹60,000 expenses gives <strong>₹40,000 net profit</strong>.</dd></div>
+  <div><dt>Balance sheet</dt><dd>Receivables rise ₹100,000 and cash falls ₹60,000. Net assets rise ₹40,000, matched by a ₹40,000 increase in retained earnings.</dd></div>
+  <div><dt>Cash flow statement</dt><dd>Under the indirect method, ₹40,000 profit less the ₹100,000 increase in receivables gives <strong>−₹60,000 operating cash flow</strong>.</dd></div>
+</dl>
+<p><strong>When the customer pays:</strong> Cash rises ₹100,000 and receivables fall ₹100,000. The collection adds ₹100,000 to operating cash flow in that period. Revenue was already recognised at the sale.</p>
 </article>
 </div>
 </section>
