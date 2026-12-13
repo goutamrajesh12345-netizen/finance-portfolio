@@ -538,34 +538,7 @@
   .site-header .desktop-nav a { padding-inline:.42rem; }
 }
 </style>
-<style>
-#research-watchlist{scroll-margin-top:9rem;padding:2rem 0 3rem;color:#153344}
-#research-watchlist .wl-panel{border:1px solid #c8dddf;background:#f4f9fa;border-radius:1rem;padding:clamp(.85rem,3vw,2rem)}
-#research-watchlist .wl-label{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#11645e}
-#research-watchlist h2{margin:.35rem 0;font-size:clamp(1.55rem,4vw,2.2rem);line-height:1.2}
-#research-watchlist p{margin:.35rem 0;color:#425e6b}
-#research-watchlist .wl-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.3rem}
-#research-watchlist .wl-layout>div{min-width:0}
-#research-watchlist .filters,.wl-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
-#research-watchlist button{cursor:pointer;min-height:44px;background:transparent;border:0;font:inherit;font-weight:700;color:#0b625e;padding:0}
-#research-watchlist .filters button{background:white;border:1px solid #bed8da;border-radius:.7rem;font-size:.85rem;padding:.55rem 0}
-#research-watchlist .filters strong{display:block;font-size:1.5rem}
-#research-watchlist .filters button:is(:hover,[aria-pressed=true]){background:#105954;color:white}
-#research-watchlist article{background:#123444;color:white;border-radius:.9rem;padding:1rem;margin-top:1rem}
-#research-watchlist h3{margin:0;font-size:1.12rem;color:inherit}
-#research-watchlist article p{color:#cde4ea;font-size:.92rem}
-.wl-links{grid-template-columns:1fr 1fr;margin-top:1rem}
-.wl-links a{display:grid;place-items:center;border:1px solid #bed8da;color:white;text-decoration:none;min-height:44px;font-weight:700;border-radius:.5rem}
-.wl-links a:first-child{background:#e2faf3;color:#103647}
-.wl-links a:hover{text-decoration:underline}
-#research-watchlist .line,#companies li{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
-#companies{padding:0;margin:0;max-height:19rem;overflow:auto}
-#companies li{padding:.55rem 0;border-top:1px solid #c9ddde;font-weight:600;overflow-wrap:anywhere}
-#companies li span:last-child{font-size:.85rem;color:#42616b;flex:none}
-#research-watchlist input{width:100%;padding:.7rem;font:inherit;background:white;color:#153344;border:1px solid #78999d;border-radius:.5rem}
-#research-watchlist small{display:block;margin-top:1rem;color:#456471}
-@media(max-width:52rem){#research-watchlist .wl-layout{grid-template-columns:1fr;gap:.7rem}}
-</style>
+<link rel="stylesheet" href="explorer.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -576,7 +549,7 @@
       <a href="#wipro-project">Wipro case study</a>
       <a href="#roles">Explore roles</a>
         <a href="#notes">Finance Notes</a>
-        <a href="#research-watchlist">Learning Resources</a>
+        <a href="#research-watchlist">Equity Research Explorer</a>
       <a href="#about">About</a>
       <a href="#contact">CV &amp; Contact</a>
     </nav>
@@ -586,7 +559,7 @@
         <a href="#wipro-project">Wipro case study</a>
         <a href="#roles">Explore roles</a>
         <a href="#notes">Finance Notes</a>
-        <a href="#research-watchlist">Learning Resources</a>
+        <a href="#research-watchlist">Equity Research Explorer</a>
       <a href="#about">About</a>
       <a href="#contact">CV &amp; Contact</a>
       </nav>
@@ -913,27 +886,61 @@
 </article>
 </div>
 </section>
-<section class="wrap" id="research-watchlist" aria-labelledby="wl-title">
-<div class="wl-panel">
-<div class="wl-label">Learning Resources</div>
-<h2 id="wl-title">Research Watchlist</h2>
-<p>100 Indian companies saved for future study. Research for this list has not started.</p>
-<div class="wl-layout"><div>
-<div class="filters" role="group" aria-label="Filter companies by business model"></div>
-<article>
-<h3>Company List &amp; Questions</h3>
-<p>PDF · 19 pages · 156 questions</p>
-<div class="wl-links">
-<a target="_blank" rel="noopener" href="India-100-Companies-Analysis-Workbook.pdf">View PDF</a>
-<a download href="India-100-Companies-Analysis-Workbook.pdf">Download</a>
-</div></article>
-</div><div><div class="line"><h3>Companies</h3><button id="toggle">View all 100</button></div>
-<input type="search" id="search" aria-label="Search companies" placeholder="Search by company name" hidden>
-<p id="result" role="status"></p>
-<ul id="companies" tabindex="0" aria-label="Company list"></ul>
-</div></div><small>Categories reflect selected business activities. A company may serve more than one customer group.</small>
+<section class="wrap" id="research-watchlist" aria-labelledby="ex-title">
+<div class="ex-head">
+<div class="ex-label">Learning resources &nbsp; / &nbsp; India</div>
+<h2 id="ex-title">Equity Research Explorer</h2>
+<p>100 companies saved for future study. Choose a company, ask a question and check the evidence.</p>
+<div class="ex-counts"><span><b>12</b> Macro sectors</span><span><b>22</b> Sectors</span><span><b>59</b> Industries</span><span><b>197</b> Basic industries</span></div>
 </div>
-</section>
+<div class="ex-tabs" aria-label="Explorer sections">
+<button data-view="watch">Watchlist</button><button data-view="sectors">Sectors</button><button data-view="progress">Progress</button><button data-view="learn">Study library</button>
+</div>
+<div class="ex-body">
+<div id="ex-watch">
+<div class="ex-daily"><div><div class="ex-label" id="daily-label">Question of the day</div><p id="daily-question"></p></div><button id="ex-random">Random company</button></div>
+<div class="ex-tools">
+<label>Find a company<input type="search" id="ex-query" placeholder="Name, NSE symbol or product"></label>
+<label>Sector<select id="ex-sector"></select></label>
+<label>Business model<select id="ex-model"></select></label>
+<label>Market cap<select id="ex-cap"></select></label>
+<label>Public status<select id="ex-status"></select></label>
+</div>
+<div class="ex-row"><span id="ex-summary" role="status"></span><button id="ex-clear">Reset filters</button></div>
+<div class="ex-grid"><div id="ex-results" tabindex="0" aria-label="Matching companies"></div><article id="ex-company" tabindex="-1"></article></div>
+<p class="ex-note">Business models describe the study focus. Sector matches are study labels. Market caps use <a href="https://www.amfiindia.com/otherdata/categorisation-of-stocks" target="_blank" rel="noopener">AMFI, January–June 2026</a>. “Find” links open a search. No investment recommendations.</p>
+</div>
+<div id="ex-sectors" hidden>
+<h3>Explore the NSE classification</h3>
+<p>Numbers beside sectors count saved companies. A zero means this watchlist has no example yet.</p>
+<div class="ex-tools" id="ex-levels"></div><div id="ex-branches"></div>
+<p class="ex-note"><a href="https://www.niftyindices.com/docs/default-source/default-document-library/industry-classification/nse-indices_industry-classification-structure-2023-07.pdf" target="_blank" rel="noopener">NSE Indices classification structure · July 2023</a> · The classification covers the wider market. Only the saved companies appear here.</p>
+</div>
+<div id="ex-progress" hidden>
+<h3>Published research progress</h3><p>Only work recorded for this watchlist counts here. My separate portfolio projects are tracked independently.</p>
+<div id="ex-totals"></div>
+<details><summary>Personal study checklist</summary><p>Practice on this device. Your ticks are local to this browser and do not change the published counts. Avoid entering private information on a shared device.</p><select id="ex-study" aria-label="Practice company"></select><p id="ex-score"></p><div id="ex-check"></div></details>
+<details><summary>Portfolio owner · Update public progress</summary>
+<p>Select a company and its new status. Copy the updated record, then replace the file contents in GitHub and commit. GitHub requires sign-in and repository write access. Review the record before saving. All published statuses are public.</p>
+<div class="ex-tools"><label>Company<select id="ex-owner"></select></label><label>New status<select id="ex-change"></select></label></div>
+<textarea readonly id="ex-record" aria-label="Updated progress file"></textarea>
+<div class="ex-row"><button id="ex-copy">Copy record</button><a target="_blank" rel="noopener" href="https://github.com/goutamrajesh12345-netizen/finance-portfolio/edit/main/research-progress.json">Edit in GitHub ↗</a></div></details>
+</div>
+<div id="ex-learn" hidden><h3>Study library</h3>
+<p>Start with one company and write down what would change your mind.</p>
+<div class="ex-book"><b>100 Indian companies · 156 questions</b><p>19 pages with a worked example and a reusable analysis sheet.</p><div class="ex-row"><a target="_blank" rel="noopener" href="India-100-Companies-Analysis-Workbook.pdf">View PDF ↗</a><a download href="India-100-Companies-Analysis-Workbook.pdf">Download PDF ↓</a></div></div>
+<details><summary>Financial terms and formulas</summary>
+<p><b>Revenue growth</b> measures the change in sales. Divide the increase by last year’s sales and multiply by 100. Sales rising from ₹80 to ₹100 mean 25% growth.</p>
+<p><b>Operating margin</b> shows operating profit per ₹100 of sales. Divide operating profit by revenue and multiply by 100.</p>
+<p><b>Collection days</b> estimate how long customers take to pay. Divide average trade receivables by annual credit sales and multiply by 365.</p>
+<p><b>Free cash flow</b> is often estimated as operating cash flow minus capital expenditure. For lenders, study margins, asset quality and funding separately.</p></details>
+<details><summary>Annual report reading checklist</summary><ol><li>Identify customers and revenue streams in the business overview.</li><li>Compare three years of segment sales and margins.</li><li>Reconcile profit to cash flow and read the auditor’s opinion.</li><li>Check related parties, debt maturities and commitments. Record page numbers.</li></ol></details>
+<details><summary>Economic moat and red flags</summary><p>Find one reason customers stay. Test it against a cheaper competitor. Compare prices, retention and margins over a difficult year.</p><p>Investigate overdue invoices, inventory rising faster than sales, repeated exceptional gains and unexpected changes in accounting estimates. Ask for a second explanation before drawing conclusions.</p></details>
+<details><summary>Interview practice and valuation</summary><p>Explain the company in 60 seconds. Who pays? What drives revenue? What would break the business model?</p><p>Choose two peers. Explain whether their margins, growth and debt justify different valuation multiples. Test how a lower growth rate changes your estimate.</p><a href="#wipro-project">View my Wipro case study</a></details>
+<details><summary>ACCA study resources</summary><p>Practise investment appraisal, working capital and cost of capital with official learning materials.</p><a target="_blank" rel="noopener" href="https://www.accaglobal.com/gb/en/student/exam-support-resources/fundamentals-exams-study-resources/f9.html">Financial Management (FM) ↗</a></details>
+</div>
+<div class="ex-foot"><a href="India-100-Companies-Analysis-Workbook.pdf" target="_blank" rel="noopener">View workbook ↗</a><a download href="India-100-Companies-Analysis-Workbook.pdf">Download PDF ↓</a></div>
+</div></section>
 </main>
 <footer class="site-footer" id="contact">
   <div class="wrap portfolio-footer">
@@ -965,6 +972,7 @@
           <li><a href="#wipro-project">Wipro peer analysis</a></li>
           <li><a href="#excel-model">Excel investment appraisal</a></li>
           <li><a href="#notes">Finance notes</a></li>
+          <li><a href="#research-watchlist">Equity Research Explorer</a></li>
           <li><a href="#reading-list">Finance books</a></li>
         </ul>
       </div>
@@ -1132,148 +1140,6 @@ for (const slider of document.querySelectorAll('.square-slider')) {
   update();
 }
 </script>
-<script>
-(() => {
-const root=document.getElementById('research-watchlist');
-
-const groups={
-  "B2B": [
-    "Tata Consultancy Services (TCS)",
-    "Infosys",
-    "Wipro",
-    "HCL Technologies (HCLTech)",
-    "Tech Mahindra",
-    "Persistent Systems",
-    "Coforge",
-    "IndiaMART InterMESH",
-    "Tata Elxsi",
-    "KPIT Technologies",
-    "L&T Technology Services",
-    "Bharat Forge",
-    "Sona BLW Precision Forgings",
-    "Samvardhana Motherson International",
-    "Uno Minda",
-    "Aarti Industries",
-    "Deepak Nitrite",
-    "SRF",
-    "PI Industries",
-    "Navin Fluorine International",
-    "Divi\u2019s Laboratories",
-    "Syngene International",
-    "Dixon Technologies (India)",
-    "Kaynes Technology India",
-    "Amber Enterprises India",
-    "AIA Engineering",
-    "Thermax",
-    "Cummins India",
-    "SKF India",
-    "Schaeffler India"
-  ],
-  "B2C": [
-    "Hindustan Unilever",
-    "Nestl\u00e9 India",
-    "Britannia Industries",
-    "Dabur India",
-    "Marico",
-    "Colgate-Palmolive (India)",
-    "Godrej Consumer Products",
-    "Emami",
-    "Tata Consumer Products",
-    "Varun Beverages",
-    "Titan Company",
-    "Kalyan Jewellers India",
-    "Avenue Supermarts (DMart)",
-    "Trent",
-    "Vedant Fashions",
-    "Page Industries",
-    "Bata India",
-    "Relaxo Footwears",
-    "Campus Activewear",
-    "Jubilant FoodWorks",
-    "Devyani International",
-    "Eternal (Zomato)",
-    "Swiggy",
-    "FSN E-Commerce Ventures (Nykaa)",
-    "Honasa Consumer (Mamaearth)",
-    "Eicher Motors (Royal Enfield)",
-    "Hero MotoCorp",
-    "TVS Motor Company",
-    "Maruti Suzuki India",
-    "Whirlpool of India"
-  ],
-  "Hybrid": [
-    "Asian Paints",
-    "Berger Paints India",
-    "Pidilite Industries",
-    "Reliance Industries",
-    "ITC",
-    "Tata Steel",
-    "JSW Steel",
-    "UltraTech Cement",
-    "Ambuja Cements",
-    "Havells India",
-    "Polycab India",
-    "KEI Industries",
-    "Voltas",
-    "Blue Star",
-    "Bosch",
-    "Bharti Airtel",
-    "HDFC Bank",
-    "ICICI Bank",
-    "State Bank of India",
-    "Axis Bank",
-    "Bajaj Finance",
-    "Delhivery",
-    "Blue Dart Express",
-    "Apollo Hospitals Enterprise",
-    "Dr. Lal PathLabs"
-  ],
-  "B2G": [
-    "Dilip Buildcon",
-    "VA Tech WABAG",
-    "Protean eGov Technologies",
-    "Larsen & Toubro",
-    "IRCON International",
-    "Rail Vikas Nigam (RVNL)",
-    "RITES",
-    "NBCC (India)",
-    "NCC",
-    "KNR Constructions",
-    "PNC Infratech",
-    "H.G. Infra Engineering",
-    "RailTel Corporation of India",
-    "Bharat Heavy Electricals (BHEL)",
-    "Engineers India"
-  ]
-};
-const all=Object.entries(groups).flatMap(([type,names])=>names.map(name=>({name,type})));
-const featured=[60,2,40,86,85].map(i=>all[i]);
-const filterBar=root.querySelector('.filters'),list=root.querySelector('#companies'),toggle=root.querySelector('#toggle'),search=root.querySelector('#search'),result=root.querySelector('#result');
-let selected='',expanded=false;
-function show(){
-  const q=search.value.trim().toLowerCase();
-  const rows=expanded?all.filter(({name,type})=>(!selected||type===selected)&&name.toLowerCase().includes(q)):featured;
-  for(const btn of filterBar.children) btn.setAttribute('aria-pressed',String(btn.value===selected));
-  toggle.textContent=expanded&&!selected&&!q?'Show fewer':'View all 100';
-  search.hidden=!expanded;
-  result.textContent=expanded?(rows.length?rows.length+' '+selected+' '+(rows.length===1?'company':'companies'):'No matches. Try another name or clear the filter.'):'';
-  list.scrollTop=0;
-  list.replaceChildren(...rows.map(({name,type})=>{
-    const li=document.createElement('li');
-    for(const text of [name,type]){const span=document.createElement('span');span.textContent=text;li.append(span)}
-    return li;
-  }));
-}
-for(const [type,names] of Object.entries(groups)){
- const btn=document.createElement('button'),num=document.createElement('strong');
- num.textContent=names.length;btn.append(num,type);btn.value=type;
- btn.onclick=()=>{selected=selected===type?'':type;expanded=true;search.value='';show()};
- filterBar.append(btn);
-}
-toggle.onclick=()=>{expanded=Boolean(!expanded||selected||search.value.trim());selected='';search.value='';show()};
-search.oninput=show;
-show();
-})();
-</script>
-</body>
-</html>
+<script src="explorer-data.js"></script>
+<script src="explorer.js"></script>
+</body></html>
