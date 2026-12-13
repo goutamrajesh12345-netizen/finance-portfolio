@@ -538,6 +538,34 @@
   .site-header .desktop-nav a { padding-inline:.42rem; }
 }
 </style>
+<style>
+#research-watchlist{scroll-margin-top:9rem;padding:2rem 0 3rem;color:#153344}
+#research-watchlist .wl-panel{border:1px solid #c8dddf;background:#f4f9fa;border-radius:1rem;padding:clamp(.85rem,3vw,2rem)}
+#research-watchlist .wl-label{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#11645e}
+#research-watchlist h2{margin:.35rem 0;font-size:clamp(1.55rem,4vw,2.2rem);line-height:1.2}
+#research-watchlist p{margin:.35rem 0;color:#425e6b}
+#research-watchlist .wl-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.3rem}
+#research-watchlist .wl-layout>div{min-width:0}
+#research-watchlist .filters,.wl-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+#research-watchlist button{cursor:pointer;min-height:44px;background:transparent;border:0;font:inherit;font-weight:700;color:#0b625e;padding:0}
+#research-watchlist .filters button{background:white;border:1px solid #bed8da;border-radius:.7rem;font-size:.85rem;padding:.55rem 0}
+#research-watchlist .filters strong{display:block;font-size:1.5rem}
+#research-watchlist .filters button:is(:hover,[aria-pressed=true]){background:#105954;color:white}
+#research-watchlist article{background:#123444;color:white;border-radius:.9rem;padding:1rem;margin-top:1rem}
+#research-watchlist h3{margin:0;font-size:1.12rem;color:inherit}
+#research-watchlist article p{color:#cde4ea;font-size:.92rem}
+.wl-links{grid-template-columns:1fr 1fr;margin-top:1rem}
+.wl-links a{display:grid;place-items:center;border:1px solid #bed8da;color:white;text-decoration:none;min-height:44px;font-weight:700;border-radius:.5rem}
+.wl-links a:first-child{background:#e2faf3;color:#103647}
+.wl-links a:hover{text-decoration:underline}
+#research-watchlist .line,#companies li{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+#companies{padding:0;margin:0;max-height:19rem;overflow:auto}
+#companies li{padding:.55rem 0;border-top:1px solid #c9ddde;font-weight:600;overflow-wrap:anywhere}
+#companies li span:last-child{font-size:.85rem;color:#42616b;flex:none}
+#research-watchlist input{width:100%;padding:.7rem;font:inherit;background:white;color:#153344;border:1px solid #78999d;border-radius:.5rem}
+#research-watchlist small{display:block;margin-top:1rem;color:#456471}
+@media(max-width:52rem){#research-watchlist .wl-layout{grid-template-columns:1fr;gap:.7rem}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -548,7 +576,7 @@
       <a href="#wipro-project">Wipro case study</a>
       <a href="#roles">Explore roles</a>
         <a href="#notes">Finance Notes</a>
-        <a href="research-watchlist.html">Learning Resources</a>
+        <a href="#research-watchlist">Learning Resources</a>
       <a href="#about">About</a>
       <a href="#contact">CV &amp; Contact</a>
     </nav>
@@ -558,7 +586,7 @@
         <a href="#wipro-project">Wipro case study</a>
         <a href="#roles">Explore roles</a>
         <a href="#notes">Finance Notes</a>
-        <a href="research-watchlist.html">Learning Resources</a>
+        <a href="#research-watchlist">Learning Resources</a>
       <a href="#about">About</a>
       <a href="#contact">CV &amp; Contact</a>
       </nav>
@@ -885,6 +913,27 @@
 </article>
 </div>
 </section>
+<section class="wrap" id="research-watchlist" aria-labelledby="wl-title">
+<div class="wl-panel">
+<div class="wl-label">Learning Resources</div>
+<h2 id="wl-title">Research Watchlist</h2>
+<p>100 Indian companies saved for future study. Research for this list has not started.</p>
+<div class="wl-layout"><div>
+<div class="filters" role="group" aria-label="Filter companies by business model"></div>
+<article>
+<h3>Company List &amp; Questions</h3>
+<p>PDF · 19 pages · 156 questions</p>
+<div class="wl-links">
+<a target="_blank" rel="noopener" href="India-100-Companies-Analysis-Workbook.pdf">View PDF</a>
+<a download href="India-100-Companies-Analysis-Workbook.pdf">Download</a>
+</div></article>
+</div><div><div class="line"><h3>Companies</h3><button id="toggle">View all 100</button></div>
+<input type="search" id="search" aria-label="Search companies" placeholder="Search by company name" hidden>
+<p id="result" role="status"></p>
+<ul id="companies" tabindex="0" aria-label="Company list"></ul>
+</div></div><small>Categories reflect selected business activities. A company may serve more than one customer group.</small>
+</div>
+</section>
 </main>
 <footer class="site-footer" id="contact">
   <div class="wrap portfolio-footer">
@@ -1082,6 +1131,149 @@ for (const slider of document.querySelectorAll('.square-slider')) {
   controls.hidden = false;
   update();
 }
+</script>
+<script>
+(() => {
+const root=document.getElementById('research-watchlist');
+
+const groups={
+  "B2B": [
+    "Tata Consultancy Services (TCS)",
+    "Infosys",
+    "Wipro",
+    "HCL Technologies (HCLTech)",
+    "Tech Mahindra",
+    "Persistent Systems",
+    "Coforge",
+    "IndiaMART InterMESH",
+    "Tata Elxsi",
+    "KPIT Technologies",
+    "L&T Technology Services",
+    "Bharat Forge",
+    "Sona BLW Precision Forgings",
+    "Samvardhana Motherson International",
+    "Uno Minda",
+    "Aarti Industries",
+    "Deepak Nitrite",
+    "SRF",
+    "PI Industries",
+    "Navin Fluorine International",
+    "Divi\u2019s Laboratories",
+    "Syngene International",
+    "Dixon Technologies (India)",
+    "Kaynes Technology India",
+    "Amber Enterprises India",
+    "AIA Engineering",
+    "Thermax",
+    "Cummins India",
+    "SKF India",
+    "Schaeffler India"
+  ],
+  "B2C": [
+    "Hindustan Unilever",
+    "Nestl\u00e9 India",
+    "Britannia Industries",
+    "Dabur India",
+    "Marico",
+    "Colgate-Palmolive (India)",
+    "Godrej Consumer Products",
+    "Emami",
+    "Tata Consumer Products",
+    "Varun Beverages",
+    "Titan Company",
+    "Kalyan Jewellers India",
+    "Avenue Supermarts (DMart)",
+    "Trent",
+    "Vedant Fashions",
+    "Page Industries",
+    "Bata India",
+    "Relaxo Footwears",
+    "Campus Activewear",
+    "Jubilant FoodWorks",
+    "Devyani International",
+    "Eternal (Zomato)",
+    "Swiggy",
+    "FSN E-Commerce Ventures (Nykaa)",
+    "Honasa Consumer (Mamaearth)",
+    "Eicher Motors (Royal Enfield)",
+    "Hero MotoCorp",
+    "TVS Motor Company",
+    "Maruti Suzuki India",
+    "Whirlpool of India"
+  ],
+  "Hybrid": [
+    "Asian Paints",
+    "Berger Paints India",
+    "Pidilite Industries",
+    "Reliance Industries",
+    "ITC",
+    "Tata Steel",
+    "JSW Steel",
+    "UltraTech Cement",
+    "Ambuja Cements",
+    "Havells India",
+    "Polycab India",
+    "KEI Industries",
+    "Voltas",
+    "Blue Star",
+    "Bosch",
+    "Bharti Airtel",
+    "HDFC Bank",
+    "ICICI Bank",
+    "State Bank of India",
+    "Axis Bank",
+    "Bajaj Finance",
+    "Delhivery",
+    "Blue Dart Express",
+    "Apollo Hospitals Enterprise",
+    "Dr. Lal PathLabs"
+  ],
+  "B2G": [
+    "Dilip Buildcon",
+    "VA Tech WABAG",
+    "Protean eGov Technologies",
+    "Larsen & Toubro",
+    "IRCON International",
+    "Rail Vikas Nigam (RVNL)",
+    "RITES",
+    "NBCC (India)",
+    "NCC",
+    "KNR Constructions",
+    "PNC Infratech",
+    "H.G. Infra Engineering",
+    "RailTel Corporation of India",
+    "Bharat Heavy Electricals (BHEL)",
+    "Engineers India"
+  ]
+};
+const all=Object.entries(groups).flatMap(([type,names])=>names.map(name=>({name,type})));
+const featured=[60,2,40,86,85].map(i=>all[i]);
+const filterBar=root.querySelector('.filters'),list=root.querySelector('#companies'),toggle=root.querySelector('#toggle'),search=root.querySelector('#search'),result=root.querySelector('#result');
+let selected='',expanded=false;
+function show(){
+  const q=search.value.trim().toLowerCase();
+  const rows=expanded?all.filter(({name,type})=>(!selected||type===selected)&&name.toLowerCase().includes(q)):featured;
+  for(const btn of filterBar.children) btn.setAttribute('aria-pressed',String(btn.value===selected));
+  toggle.textContent=expanded&&!selected&&!q?'Show fewer':'View all 100';
+  search.hidden=!expanded;
+  result.textContent=expanded?(rows.length?rows.length+' '+selected+' '+(rows.length===1?'company':'companies'):'No matches. Try another name or clear the filter.'):'';
+  list.scrollTop=0;
+  list.replaceChildren(...rows.map(({name,type})=>{
+    const li=document.createElement('li');
+    for(const text of [name,type]){const span=document.createElement('span');span.textContent=text;li.append(span)}
+    return li;
+  }));
+}
+for(const [type,names] of Object.entries(groups)){
+ const btn=document.createElement('button'),num=document.createElement('strong');
+ num.textContent=names.length;btn.append(num,type);btn.value=type;
+ btn.onclick=()=>{selected=selected===type?'':type;expanded=true;search.value='';show()};
+ filterBar.append(btn);
+}
+toggle.onclick=()=>{expanded=Boolean(!expanded||selected||search.value.trim());selected='';search.value='';show()};
+search.oninput=show;
+show();
+})();
 </script>
 </body>
 </html>
