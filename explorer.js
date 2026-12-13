@@ -1,6 +1,148 @@
 (() => {
  const {stocks,tax}=window.explorerData;
  const root=document.getElementById('research-watchlist'), $=id=>document.getElementById(id);
+ const directory=window.marketDirectory;
+ const tracked=new Map(stocks.map(x=>[x.s,x]));
+ const universe=new Map(directory.map(([s,n,t,c,b])=>[s,{s,n,t,c,b}]));
+ for(const x of stocks)if(!universe.has(x.s))universe.set(x.s,{s:x.s,n:x.n,t:x.t,c:x.c});
+ function mark(x){
+  const node=el('span',''),i=stocks.indexOf(x);
+  node.className='brand-tile';node.setAttribute('aria-hidden','true');
+  node.style.backgroundPosition=(i%10)*100/9+'% '+Math.floor(i/10)*100/9+'%';
+  return node;
+ }
+ function guide(x){
+  const [kind,question,metrics]=[8,6,4].map(n=>window.studyGuide[x.k.slice(2,2+n)]).find(Boolean);
+  const box=el('div','');box.className='metric-box';
+  box.append(el('strong','Metrics to check'),el('p',metrics),el('strong','Moat to test · '+kind),el('p',question));
+  return box
+ }
+ function source(s){
+  const a=el('a',s+' on NSE ↗');a.target='_blank';a.rel='noopener noreferrer';
+  a.href='https://www.nseindia.com/get-quotes/equity?symbol='+encodeURIComponent(s);return a
+ }
+ function launch(name){tab(name);root.querySelector('.ex-tabs').scrollIntoView({block:'start'})}
+ function browse(){
+  const q=$('dir-search').value.trim().toLowerCase(),size=$('dir-cap').value;
+  const matches=directory.filter(([s,n,t,c])=>(!size||size===c)&&[s,n,t].join(' ').toLowerCase().includes(q));
+  const out=$('dir-results'),box=$('dir-card');
+  $('dir-count').textContent=matches.length+' of 500 companies';
+  out.replaceChildren();box.replaceChildren();out.scrollTop=0;
+  function pick(s,focus){
+   const v=universe.get(s),x=tracked.get(s);
+   for(const b of out.children)b.setAttribute('aria-pressed',b.value===s);
+   box.replaceChildren(el('h3',v.n),el('p',v.s+' · '+v.c),el('p',v.t),source(s));
+   if(x)box.append(el('p',x.q),btn('Open saved profile',()=>{reset();current=x;launch('watch');render();detail(x,true)}));
+   else box.append(el('p','Index directory only. This company has no saved research profile.'));
+   box.append(btn('Compare peers',()=>compare(s)));
+   if(focus&&matchMedia('(max-width:44rem)').matches)box.scrollIntoView({block:'center'})
+  }
+  for(const [s,n] of matches){
+   const b=btn(n,()=>pick(s,true));b.value=s;b.append(el('small',s));out.append(b)
+  }
+  if(matches.length)pick(matches[0][0]);else out.textContent='No matches. Try another name or clear the filters.'
+ }
+ const peerA=$('peer-a'),peerB=$('peer-b');
+ const byName=(a,b)=>a.n.localeCompare(b.n);
+ const option=x=>[x.s,x.n+' ('+x.s+')'];
+ function related(a,b){
+  const x=tracked.get(a.s),y=tracked.get(b.s);
+  if(x&&y&&x.k===y.k)return 3;
+  if(a.t===b.t&&a.t!=='Unclassified')return 2;
+  return x&&y&&x.k.slice(0,6)===y.k.slice(0,6)?1:0
+ }
+ function compare(s){peerA.value=s;pickPeer();launch('peers')}
+ function pickPeer(){
+  const a=universe.get(peerA.value),other=[...universe.values()].filter(b=>b!==a);
+  other.sort((b,c)=>related(a,c)-related(a,b)||byName(b,c));
+  options(peerB,other.map(option));renderPair()
+ }
+ function renderPair(){
+  const a=universe.get(peerA.value),b=universe.get(peerB.value);
+  $('peer-match').textContent=['Different activities. Treat this as a cross-sector comparison.','Same broad sector. Check whether the products are comparable.','Same directory industry. Check business mix before comparing.','Same saved basic industry. Check reporting periods and segments.'][related(a,b)];
+  const pair=$('peer-cards');pair.replaceChildren();
+  for(const v of [a,b]){
+   const box=el('article',''),x=tracked.get(v.s);
+   if(x)box.append(mark(x));
+   box.append(el('h3',v.n),el('p',v.t+' · '+v.c),source(v.s));
+   if(x)box.append(el('p',x.m+' · '+x.r),guide(x));
+   else box.append(el('p','What is the main revenue driver? Check segment reporting and how sales convert to cash.'));
+   pair.append(box)
+  }
+  for(const side of ['a','b']){$('peer-name-'+side).textContent=$( 'peer-'+side).value;$('peer-v'+side).value=''}
+  difference()
+ }
+ function difference(){
+  const a=$('peer-va').valueAsNumber,b=$('peer-vb').valueAsNumber,unit=$('peer-unit').value.trim();
+  $('peer-diff').textContent=Number.isFinite(a-b)?[unit,$('peer-period').value.trim(),'A − B = '+(a-b).toLocaleString('en-IN',{maximumFractionDigits:6})+(/%|percent/i.test(unit)?' percentage points':'')].filter(Boolean).join(' · '):'Enter both figures to calculate A − B.'
+ }
+ function startTools(){
+  options($('dir-cap'),['Large Cap','Mid Cap','Small Cap','Not matched'],'All sizes');
+  $('dir-search').oninput=$('dir-cap').onchange=browse;
+  $('dir-reset').onclick=()=>{$('dir-search').value=$('dir-cap').value='';browse()};
+  options(peerA,[...universe.values()].sort(byName).map(option));
+  peerA.onchange=pickPeer;peerB.onchange=renderPair;
+  for(const f of ['unit','period','va','vb'])$('peer-'+f).oninput=difference;
+  peerA.value='ASIANPAINT';pickPeer();browse();initNotes()
+ }
+ const ns=$('note-stock'),pass=$('note-pass'),editor=$('note-editor'),body=$('note-text'),msg=$('note-message'),file=$('note-import');
+ const keyName=()=> 'rg-v1-notes-'+ns.value;
+ const enc=new TextEncoder(),rand=n=>crypto.getRandomValues(new Uint8Array(n));
+ const pack=bytes=>btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''));
+ const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ let secret,salt,version=0,dirty=false;
+ function closeNote(){
+  version++;secret=null;pass.value=body.value=file.value='';editor.hidden=true;dirty=false;
+  msg.textContent='Locked. Enter your passphrase to create or read a note.';
+  try{$('note-open').textContent=localStorage.getItem(keyName())?'Unlock notes':'Create note'}catch{msg.textContent='Enable browser storage to save notes.'}
+ }
+ function openNotes(symbol){
+  if(dirty&&!confirm('Discard unsaved changes?'))return;
+  closeNote();ns.value=symbol;closeNote();tab('progress');$('my-notes').open=true;ns.scrollIntoView({block:'center'})
+ }
+ async function unlock(backup){
+  if(!crypto.subtle){msg.textContent='Use a secure HTTPS connection.';return}
+  if(pass.value.length<12){msg.textContent='Use at least 12 characters.';return}
+  const token=++version,sym=ns.value;
+  try{
+   const saved=backup||localStorage.getItem(keyName()),data=saved?JSON.parse(saved):null;
+   if(data&&data.symbol!==sym)throw Error();
+   const raw=enc.encode(pass.value);pass.value='';
+   const base=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']);
+   const seed=data?unpack(data.salt):rand(16);
+   const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:seed,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+   const plain=data?new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(data.iv),additionalData:enc.encode(sym)},k,unpack(data.cipher))):'';
+   if(token!==version)return;
+   secret=k;salt=seed;body.value=plain;editor.hidden=false;dirty=Boolean(backup);msg.textContent=backup?'Backup opened. Save to replace this device’s note.':'Unlocked. Save before locking or leaving.'
+  }catch{if(token===version)msg.textContent='Check the company, passphrase and backup file.'}
+ }
+ async function save(){
+  const token=version,iv=rand(12),symbol=ns.value,plain=body.value;
+  try{
+   const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(symbol)},secret,enc.encode(plain));
+   if(token!==version)return;
+   localStorage.setItem(keyName(),JSON.stringify({symbol,salt:pack(salt),iv:pack(iv),cipher:pack(new Uint8Array(cipher))}));
+   dirty=plain!==body.value;msg.textContent=dirty?'New changes need saving.':'Encrypted note saved in this browser.'
+  }catch{msg.textContent='Could not save. Check browser storage.'}
+ }
+ function initNotes(){
+  options(ns,names);closeNote();let prev=ns.value;
+  ns.onfocus=()=>{prev=ns.value};
+  ns.onchange=()=>{if(dirty&&!confirm('Discard unsaved changes?')){ns.value=prev;return}prev=ns.value;closeNote()};
+  body.oninput=()=>dirty=true;
+  $('note-lock').onclick=()=>{if(!dirty||confirm('Discard unsaved changes?'))closeNote()};
+  $('note-open').onclick=()=>{if(!dirty||confirm('Discard unsaved changes?'))unlock()};
+  $('note-save').onclick=save;
+  $('note-backup').onclick=()=>{
+   const saved=localStorage.getItem(keyName());
+   if(!saved||dirty){msg.textContent='Save the note before exporting.';return}
+   const a=el('a','');a.href=URL.createObjectURL(new Blob([saved],{type:'application/json'}));a.download=ns.value+'-encrypted.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+  };
+  file.onchange=async()=>{const f=file.files[0];if(!f)return;if(f.size>5000000){msg.textContent='Backup too large.';return}if(!dirty||confirm('Discard unsaved changes?'))unlock(await f.text());file.value=''};
+  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+  window.addEventListener('pagehide',closeNote)
+ }
+
  const statuses=['Not started','In progress','Under review','Completed'];
  const tasks=['Business model','Industry analysis','Competition','Economic moat','Financial statements','Ratios','Management','Valuation','Risk analysis','Final conclusion'];
  const codes=n=>Object.keys(tax).filter(k=>k.length===n).sort((a,b)=>tax[a].localeCompare(tax[b]));
@@ -40,7 +182,7 @@
    if(!url||!url.startsWith('https://'))continue;
    const a=el('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)
   }
-  card.append(head,el('h3',x.n),trail,el('p','Revenue model · '+x.r),el('p','Watchlist status · '+state(x)),ask,el('p',x.q),links,btn('Study checklist →',()=>{tab('progress');study.value=x.s;practice();study.closest('details').open=true;study.focus()}));
+  card.append(mark(x),head,el('h3',x.n),trail,el('p','Revenue model · '+x.r),el('p','Watchlist status · '+state(x)),ask,el('p',x.q),guide(x),links,btn("Compare peers",()=>compare(x.s)),btn("My notes",()=>openNotes(x.s)),btn('Study checklist →',()=>{tab('progress');study.value=x.s;practice();study.closest('details').open=true;study.focus()}));
   if(focus&&matchMedia('(max-width:44rem)').matches){card.focus({preventScroll:true});card.scrollIntoView({block:'start'})}
  }
  function render(){
@@ -49,7 +191,7 @@
   $('ex-summary').textContent=rows.length+' of 100 companies'+(branch?' · '+tax[branch]:'');
   results.replaceChildren();results.scrollTop=0;
   for(const x of rows){
-   const b=btn(x.n,()=>detail(x,true));b.value=x.s;b.append(el('span',x.s+' · '+x.m+' · '+x.c));results.append(b)
+   const b=btn(x.n,()=>detail(x,true));b.value=x.s;b.prepend(mark(x));b.append(el('span',x.s+' · '+x.m+' · '+x.c));results.append(b)
   }
   if(!rows.length)results.append(el('p','No saved company matches. Reset filters to see all 100.'));
   detail(rows.includes(current)?current:rows[0]);
@@ -111,7 +253,7 @@
    const b=btn(s,()=>{reset();status.value=s;tab('watch');render();root.scrollIntoView()});b.prepend(el('b',stocks.filter(x=>state(x)===s).length));return b
   }));owner.onchange()
  }
- tab('watch');choose('');practice();question(false);counts();render();
+ startTools();tab('watch');choose('');practice();question(false);counts();render();
  fetch('research-progress.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
   if(!data||Array.isArray(data)||typeof data!=='object'||Object.entries(data).some(([k,v])=>!statuses.includes(v)||!stocks.some(x=>x.s===k)))throw Error();
   progress=data;counts();render()

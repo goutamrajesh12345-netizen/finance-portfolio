@@ -428,7 +428,7 @@ window.explorerData={
    "k": "IN080101001",
    "r": "Automotive software contracts",
    "w": "https://www.kpit.com/",
-   "ir": "",
+   "ir": "https://www.kpit.com/investor-gov/",
    "b": "https://www.bseindia.com/stock-share-price/kpit-technologies-ltd/KPITTECH/542651/",
    "a": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4d2467e3-e28a-472b-8492-7fd9e46e63c4.pdf"
   },
@@ -442,7 +442,7 @@ window.explorerData={
    "k": "IN080101001",
    "r": "Engineering project fees",
    "w": "https://www.ltts.com/",
-   "ir": "",
+   "ir": "https://www.ltts.com/investors/financial-information",
    "b": "",
    "a": ""
   },
@@ -610,7 +610,7 @@ window.explorerData={
    "k": "IN020201003",
    "r": "Electronics assembly contracts",
    "w": "https://www.dixoninfo.com/",
-   "ir": "",
+   "ir": "https://www.dixoninfo.com/investor-relations",
    "b": "",
    "a": ""
   },
@@ -624,7 +624,7 @@ window.explorerData={
    "k": "IN070204008",
    "r": "Electronics design and manufacturing",
    "w": "https://www.kaynestechnology.co.in/",
-   "ir": "",
+   "ir": "https://www.kaynestechnology.co.in/investors.html",
    "b": "",
    "a": ""
   },
@@ -792,7 +792,7 @@ window.explorerData={
    "k": "IN040105001",
    "r": "Oral care product sales",
    "w": "https://www.colgateinvestors.co.in/",
-   "ir": "",
+   "ir": "https://www.colgateinvestors.co.in",
    "b": "https://www.bseindia.com/stock-share-price/colgate-palmolive-india-ltd/COLPAL/500830/",
    "a": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4eee912e-967a-462c-a9fd-a99ef4b6dab1.pdf"
   },
@@ -848,7 +848,7 @@ window.explorerData={
    "k": "IN040102002",
    "r": "Bottled beverage distribution",
    "w": "https://www.varunbeverages.com/",
-   "ir": "",
+   "ir": "https://www.varunbeverages.com/investor-contacts/",
    "b": "https://www.bseindia.com/stock-share-price/varun-beverages-ltd/VBL/540180/",
    "a": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/19bcfd65-6d8a-401d-97c1-77a9636f7946.pdf"
   },
@@ -876,7 +876,7 @@ window.explorerData={
    "k": "IN020201005",
    "r": "Jewellery retail and franchise supply",
    "w": "https://www.kalyanjewellers.net/",
-   "ir": "",
+   "ir": "https://www.kalyanjewellers.net/investors.php",
    "b": "",
    "a": ""
   },
@@ -904,7 +904,7 @@ window.explorerData={
    "k": "IN020603001",
    "r": "Fashion retail",
    "w": "https://trentlimited.com/",
-   "ir": "",
+   "ir": "https://trentlimited.com/pages/investor-s-information-centre",
    "b": "https://www.bseindia.com/stock-share-price/trent-ltd/TRENT/500251/",
    "a": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/c3f6fa4a-3c51-453e-b634-3c3ef98f7361.pdf"
   },
@@ -1002,7 +1002,7 @@ window.explorerData={
    "k": "IN020601002",
    "r": "Restaurant orders",
    "w": "https://dil-rjcorp.com/",
-   "ir": "",
+   "ir": "https://dil-rjcorp.com/shareholder-information/",
    "b": "https://www.bseindia.com/stock-share-price/devyani-international-ltd/DEVYANI/543330/",
    "a": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/a2c17e31-9af0-45ed-9f62-15c378f80737.pdf"
   },
@@ -1142,7 +1142,7 @@ window.explorerData={
    "k": "IN020201015",
    "r": "Paint sales and painting services",
    "w": "https://www.asianpaints.com/",
-   "ir": "",
+   "ir": "https://www.asianpaints.com/AnnualReports.html",
    "b": "https://www.bseindia.com/stock-share-price/asian-paints-ltd/ASIANPAINT/500820/",
    "a": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/aeefecce-2626-4370-9455-c7c6dd94d670.pdf"
   },
@@ -1240,7 +1240,7 @@ window.explorerData={
    "k": "IN010203001",
    "r": "Bulk and packaged cement sales",
    "w": "https://www.ultratechcement.com/",
-   "ir": "",
+   "ir": "https://www.ultratechcement.com/corporate/investors-/investor-center",
    "b": "",
    "a": ""
   },
@@ -1268,7 +1268,7 @@ window.explorerData={
    "k": "IN020201007",
    "r": "Electrical products and appliances",
    "w": "https://www.havells.com/",
-   "ir": "",
+   "ir": "https://www.havells.com/corporate/investors/investors-overview",
    "b": "",
    "a": ""
   },
@@ -1296,7 +1296,7 @@ window.explorerData={
    "k": "IN070205003",
    "r": "Cable and wire sales",
    "w": "https://www.kei-ind.com/",
-   "ir": "",
+   "ir": "https://www.kei-ind.com/investor-relations/whats-new/",
    "b": "",
    "a": ""
   },
@@ -1338,7 +1338,7 @@ window.explorerData={
    "k": "IN020102001",
    "r": "Automotive parts and technology",
    "w": "https://www.bosch.in/",
-   "ir": "",
+   "ir": "https://www.bosch.in/our-company/shareholder-information/",
    "b": "https://www.bseindia.com/stock-share-price/bosch-ltd/BOSCHLTD/500530/",
    "a": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/598294fb-7fe8-4147-84e7-f9e0e0bd4da6.pdf"
   },
@@ -1506,7 +1506,7 @@ window.explorerData={
    "k": "IN110201001",
    "r": "Water projects and operating contracts",
    "w": "https://www.wabag.com/",
-   "ir": "https://www.wabag.com/investors/",
+   "ir": "https://www.wabag.com/investor/company-factsheet/",
    "b": "",
    "a": ""
   },
@@ -1548,7 +1548,7 @@ window.explorerData={
    "k": "IN070101001",
    "r": "Transport infrastructure contracts",
    "w": "https://www.ircon.org/",
-   "ir": "",
+   "ir": "https://www.ircon.org/investors-contact",
    "b": "https://www.bseindia.com/stock-share-price/ircon-international-ltd/IRCON/541956/",
    "a": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/848068a7-f8fe-4788-9aaa-01fbccfb2fa6.pdf"
   },
@@ -1590,7 +1590,7 @@ window.explorerData={
    "k": "IN070101001",
    "r": "Project management and construction",
    "w": "https://www.nbccindia.in/",
-   "ir": "",
+   "ir": "https://www.nbccindia.in/webHindi/HindiinvestorContacts.aspx",
    "b": "",
    "a": ""
   },
@@ -1618,7 +1618,7 @@ window.explorerData={
    "k": "IN070101001",
    "r": "Infrastructure project contracts",
    "w": "https://www.knrcl.com/",
-   "ir": "",
+   "ir": "https://www.knrcl.com/investors.html",
    "b": "https://www.bseindia.com/stock-share-price/knr-constructions-ltd/KNRCON/532942/",
    "a": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6098c704-e676-4370-b005-63d61e16d9a7.pdf"
   },
@@ -1646,7 +1646,7 @@ window.explorerData={
    "k": "IN070101001",
    "r": "Construction contracts",
    "w": "https://www.hginfra.com/",
-   "ir": "",
+   "ir": "https://www.hginfra.com/financial-results",
    "b": "https://www.bseindia.com/stock-share-price/hg-infra-engineering-ltd/HGINFRA/541019/",
    "a": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d0b13a40-41c3-44d7-b9c1-ee3795a00e8e.pdf"
   },
@@ -1688,7 +1688,7 @@ window.explorerData={
    "k": "IN070101001",
    "r": "Engineering consultancy and projects",
    "w": "https://www.engineersindia.com/",
-   "ir": "",
+   "ir": "https://www.engineersindia.com/Investor/Landing",
    "b": "https://www.bseindia.com/stock-share-price/engineers-india-ltd/ENGINERSIN/532178/",
    "a": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/b03c3406-252c-440a-b0ac-67be5f9ffb85.pdf"
   }

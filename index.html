@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="Finance portfolio of Rajesh Gautom, an International Finance MBA student. Explore FP&amp;A, DCF valuation, Wipro peer research and role-specific CVs.">
+<meta name="description" content="Finance portfolio of Rajesh Gautom, an International Finance MBA student. Explore Wipro research, DCF, FP&amp;A and the Equity Research Explorer with sector metrics and a Nifty 500 directory.">
 <link rel="canonical" href="https://goutamrajesh12345-netizen.github.io/finance-portfolio/">
 <title>RAJESH GAUTOM | Finance Analyst Portfolio</title>
 <link rel="icon" type="image/png" href="./rajesh-gautom-logo.png">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Rajesh Gautom Finance Portfolio">
 <meta property="og:title" content="RAJESH GAUTOM | Finance Analyst Portfolio">
 <meta property="og:url" content="https://goutamrajesh12345-netizen.github.io/finance-portfolio/">
-<meta property="og:description" content="Finance portfolio of Rajesh Gautom, an International Finance MBA student. Explore FP&amp;A, DCF valuation, Wipro peer research and role-specific CVs.">
+<meta property="og:description" content="Finance portfolio of Rajesh Gautom, an International Finance MBA student. Explore Wipro research, DCF, FP&amp;A and the Equity Research Explorer with sector metrics and a Nifty 500 directory.">
 <style>
   :root {
     color-scheme: light;
@@ -538,7 +538,10 @@
   .site-header .desktop-nav a { padding-inline:.42rem; }
 }
 </style>
-<link rel="stylesheet" href="explorer.css">
+<link rel="stylesheet" href="explorer.css?v=4">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://goutamrajesh12345-netizen.github.io/finance-portfolio/","mainEntity":{"@type":"Person","name":"Rajesh Gautom","knowsAbout":["Equity research","Financial modelling","FP&A"]},"hasPart":{"@type":"WebPageElement","name":"Equity Research Explorer","url":"https://goutamrajesh12345-netizen.github.io/finance-portfolio/#research-watchlist"}}
+</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -890,11 +893,11 @@
 <div class="ex-head">
 <div class="ex-label">Learning resources &nbsp; / &nbsp; India</div>
 <h2 id="ex-title">Equity Research Explorer</h2>
-<p>100 companies saved for future study. Choose a company, ask a question and check the evidence.</p>
+<p>100 saved companies for future study. Browse the Nifty 500, compare peers and test a business idea.</p>
 <div class="ex-counts"><span><b>12</b> Macro sectors</span><span><b>22</b> Sectors</span><span><b>59</b> Industries</span><span><b>197</b> Basic industries</span></div>
 </div>
 <div class="ex-tabs" aria-label="Explorer sections">
-<button data-view="watch">Watchlist</button><button data-view="sectors">Sectors</button><button data-view="progress">Progress</button><button data-view="learn">Study library</button>
+<button data-view="watch">Watchlist</button><button data-view="sectors">Sectors</button><button data-view="directory">Nifty 500</button><button data-view="peers">Compare</button><button data-view="progress">Progress</button><button data-view="learn">Study library</button>
 </div>
 <div class="ex-body">
 <div id="ex-watch">
@@ -916,11 +919,39 @@
 <div class="ex-tools" id="ex-levels"></div><div id="ex-branches"></div>
 <p class="ex-note"><a href="https://www.niftyindices.com/docs/default-source/default-document-library/industry-classification/nse-indices_industry-classification-structure-2023-07.pdf" target="_blank" rel="noopener">NSE Indices classification structure · July 2023</a> · The classification covers the wider market. Only the saved companies appear here.</p>
 </div>
+<div id="ex-directory" hidden>
+<h3>Nifty 500 directory</h3>
+<p>Browse the index separately from my 100 saved companies. Choose a name for exchange links and a comparison.</p>
+<div class="ex-pair"><label>Company, symbol or industry<input id="dir-search" type="search" placeholder="Try ITC or Banks"></label><label>Market cap<select id="dir-cap"></select></label></div>
+<div class="ex-row"><span id="dir-count" role="status"></span><button id="dir-reset">Clear</button></div>
+<div class="ex-grid"><div id="dir-results"></div><article id="dir-card"></article></div>
+<p class="ex-note">Snapshot retrieved 13 December 2026 from <a href="https://groww.in/indices/nifty-500" target="_blank" rel="noopener">Groww</a>. Its industry labels can differ from NSE classifications. Market cap categories use the January–June 2026 AMFI list matched by ISIN. Check the <a href="https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY-500" target="_blank" rel="noopener">official index</a> for changes.</p>
+</div>
+<div id="ex-peers" hidden>
+<h3>Compare two companies</h3>
+<p>Choose businesses with similar customers. The second list starts with nearby peers where available.</p>
+<div class="ex-pair"><label>Company A<select id="peer-a"></select></label><label>Company B<select id="peer-b"></select></label></div>
+<p id="peer-match" class="ex-note"></p>
+<div id="peer-cards" class="ex-pair"></div>
+<div class="ex-book"><h3>Compare reported figures</h3><p>Enter figures from the same period, in the same units and on the same reporting basis. No live prices or financial figures are prefilled.</p>
+<div class="ex-pair"><label>Metric and unit<input id="peer-unit" placeholder="Operating margin (%)"></label><label>Period<input id="peer-period" placeholder="FY 2025–26"></label>
+<label><span id="peer-name-a"></span><input type="number" step="any" id="peer-va" placeholder="Company A"></label>
+<label><span id="peer-name-b"></span><input type="number" step="any" id="peer-vb" placeholder="Company B"></label></div>
+<p id="peer-diff" role="status"></p></div></div>
 <div id="ex-progress" hidden>
 <h3>Published research progress</h3><p>Only work recorded for this watchlist counts here. My separate portfolio projects are tracked independently.</p>
 <div id="ex-totals"></div>
 <details><summary>Personal study checklist</summary><p>Practice on this device. Your ticks are local to this browser and do not change the published counts. Avoid entering private information on a shared device.</p><select id="ex-study" aria-label="Practice company"></select><p id="ex-score"></p><div id="ex-check"></div></details>
-<details><summary>Portfolio owner · Update public progress</summary>
+<details id="my-notes"><summary>Personal research notes</summary>
+<p>Notes are encrypted in this browser. They do not sync to GitHub or other devices. Keep your passphrase and export a backup before clearing browser data.</p>
+<label>Saved company<select id="note-stock"></select></label>
+<label>Passphrase<input id="note-pass" type="password" autocomplete="off" placeholder="At least 12 characters"></label>
+<div class="ex-row"><button id="note-open">Unlock notes</button><button id="note-lock">Lock</button></div>
+<div id="note-editor" hidden><label>Research notes<textarea id="note-text" rows="6" placeholder="Observation, source, period, alternative explanation and next question"></textarea></label>
+<div class="ex-row"><button id="note-save">Save encrypted note</button><button id="note-backup">Export encrypted backup</button></div></div>
+<label>Open a backup for this company<input type="file" id="note-import" accept=".json"></label>
+<p id="note-message" role="status"></p></details>
+<details><summary>Owner dashboard · GitHub publishing</summary>
 <p>Select a company and its new status. Copy the updated record, then replace the file contents in GitHub and commit. GitHub requires sign-in and repository write access. Review the record before saving. All published statuses are public.</p>
 <div class="ex-tools"><label>Company<select id="ex-owner"></select></label><label>New status<select id="ex-change"></select></label></div>
 <textarea readonly id="ex-record" aria-label="Updated progress file"></textarea>
@@ -1140,6 +1171,7 @@ for (const slider of document.querySelectorAll('.square-slider')) {
   update();
 }
 </script>
-<script src="explorer-data.js"></script>
-<script src="explorer.js"></script>
+<script src="explorer-data.js?v=4"></script>
+<script src="directory.js"></script>
+<script src="explorer.js?v=4"></script>
 </body></html>
