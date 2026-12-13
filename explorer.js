@@ -94,7 +94,7 @@
  function closeNote(){
   version++;secret=null;pass.value=body.value=file.value='';editor.hidden=true;dirty=false;
   msg.textContent='Locked. Enter your passphrase to create or read a note.';
-  try{$('note-open').textContent=localStorage.getItem(keyName())?'Unlock notes':'Create note'}catch{msg.textContent='Enable browser storage to save notes.'}
+  try{$('note-open').hidden=!localStorage.getItem(keyName());$('note-open').textContent='Unlock earlier note'}catch{msg.textContent='Enable browser storage to save notes.'}
  }
  function openNotes(symbol){
   if(dirty&&!confirm('Discard unsaved changes?'))return;
@@ -182,7 +182,7 @@
    if(!url||!url.startsWith('https://'))continue;
    const a=el('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)
   }
-  card.append(mark(x),head,el('h3',x.n),trail,el('p','Revenue model · '+x.r),el('p','Watchlist status · '+state(x)),ask,el('p',x.q),guide(x),links,btn("Compare peers",()=>compare(x.s)),btn("My notes",()=>openNotes(x.s)),btn('Study checklist →',()=>{tab('progress');study.value=x.s;practice();study.closest('details').open=true;study.focus()}));
+  card.append(mark(x),head,el('h3',x.n),trail,el('p','Revenue model · '+x.r),el('p','Watchlist status · '+state(x)),ask,el('p',x.q),guide(x),links,btn("Compare peers",()=>compare(x.s)),btn("My notes",()=>window.open("https://rajesh-gautom-research-notebook.goutamrajesh12345.chatgpt.site/?s="+encodeURIComponent(x.s),"_blank","noopener,noreferrer")),btn('Study checklist →',()=>{tab('progress');study.value=x.s;practice();study.closest('details').open=true;study.focus()}));
   if(focus&&matchMedia('(max-width:44rem)').matches){card.focus({preventScroll:true});card.scrollIntoView({block:'start'})}
  }
  function render(){
