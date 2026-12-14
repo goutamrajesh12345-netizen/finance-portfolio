@@ -21,6 +21,14 @@
   const a=el('a',s+' on NSE ↗');a.target='_blank';a.rel='noopener noreferrer';
   a.href='https://www.nseindia.com/get-quotes/equity?symbol='+encodeURIComponent(s);return a
  }
+ function filings(s){
+  const row=el('div','');row.className='ex-links';
+  for(const [label,section] of [['Quarterly results','quarters'],['Announcements','documents']]){
+   const a=el('a',label+' ↗');a.href='https://www.screener.in/company/'+encodeURIComponent(s)+'/#'+section;
+   a.target='_blank';a.rel='noopener noreferrer';a.title=label+' on Screener';row.append(a)
+  }
+  return row
+ }
  function launch(name){tab(name);root.querySelector('.ex-tabs').scrollIntoView({block:'start'})}
  const market=$('market-panel'),marketData=$('market-data');
  let marketNames=[],view='price',timer;
@@ -34,21 +42,29 @@
  function priceButton(s){const b=btn('Price & financials',()=>showMarket([s]));b.className='market-button';return b}
  function loadMarket(){
   clearInterval(timer);
-  const terms=view==='financials';
-  $('market-price').setAttribute('aria-pressed',String(!terms));
+  const terms=view==='financials',news=view==='news';
+  $('market-news').setAttribute('aria-pressed',String(news));
+  $('market-price').setAttribute('aria-pressed',String(view==='price'));
   $('market-fund').setAttribute('aria-pressed',String(terms));
-  marketData.replaceChildren();marketData.classList.toggle('dual',marketNames.length>1);
+  marketData.replaceChildren();marketData.classList.toggle('dual',marketNames.length>1&&!news);
   const now=new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(new Date());
   $('market-time').textContent='Panel requested '+now+' IST. Check the chart date for the actual trading session.';
   for(const s of marketNames){
    const v=universe.get(s),box=el('article','');
-   box.append(el('h3',v.n));marketData.append(box);
+   box.append(el('h3',v.n),filings(s));marketData.append(box);
+   if(news){
+    if(v.b!==null){
+     const link=el('a','Company news on TradingView ↗');link.target='_blank';link.rel='noopener noreferrer';
+     link.href='https://www.tradingview.com/symbols/BSE-'+s.replace(/[&-]/g,'_')+'/news/';box.append(link)
+    }else box.append(source(s));
+    continue
+   }
    if(v.b===null){
     box.append(el('p','No BSE listing in this directory. Check the NSE quote for this company.'),source(s));continue
    }
    const symbol=s.replace(/[&-]/g,'_');
    const frame=document.createElement('iframe');frame.title=s+' · BSE '+(terms?'fundamentals':'price history');
-   frame.src='market-widget.html?v=7&s='+encodeURIComponent(symbol)+'&mode='+view;
+   frame.src='market-widget.html?v=8&s='+encodeURIComponent(symbol)+'&mode='+view;
    frame.height=terms?'605':'405';frame.width='100%';
    const a=el('a',terms?'Financial statements ↗':'TradingView chart ↗');a.target='_blank';a.rel='noopener noreferrer';
    a.href='https://www.tradingview.com/symbols/BSE-'+symbol+'/'+(terms?'financials-overview/':'');
@@ -56,10 +72,16 @@
    links.append(a,source(s));
    box.append(el('p','BSE · '+symbol),frame,links)
   }
+  if(news){
+   const box=el('article',''),frame=document.createElement('iframe');
+   frame.src='market-widget.html?v=8&mode=news&s=GLOBAL';frame.title='Global market news';frame.height='605';frame.width='100%';
+   box.append(el('h3','Global market news'),el('p','These headlines cover all markets. For company updates use the links above.'),frame);marketData.append(box)
+  }
   timer=setInterval(()=>{if(!document.hidden&&!market.hidden)loadMarket()},3600000)
  }
  $('market-price').onclick=()=>{view='price';loadMarket()};
  $('market-fund').onclick=()=>{view='financials';loadMarket()};
+ $('market-news').onclick=()=>{view='news';loadMarket()};
  $('market-refresh').onclick=loadMarket;
  $('market-close').onclick=()=>{closeMarket();root.querySelector('.ex-tabs').scrollIntoView({block:'start'})};
  $('market-pair').onclick=()=>showMarket([peerA.value,peerB.value]);
@@ -78,7 +100,7 @@
    box.replaceChildren(el('h3',v.n),el('p',v.s+' · '+v.c),el('p',v.t),source(s));
    if(x)box.append(el('p',x.q),btn('Open saved profile',()=>{reset();current=x;launch('watch');render();detail(x,true)}));
    else box.append(el('p','Index directory only. This company has no saved research profile.'));
-   box.append(priceButton(s),btn('Compare peers',()=>compare(s)));
+   box.append(filings(s),priceButton(s),btn('Compare peers',()=>compare(s)));
    if(focus&&matchMedia('(max-width:44rem)').matches)box.scrollIntoView({block:'center'})
   }
   for(const [s,n] of matches){
@@ -109,7 +131,7 @@
   for(const v of [a,b]){
    const box=el('article',''),x=tracked.get(v.s);
    if(x)box.append(mark(x));
-   box.append(el('h3',v.n),el('p',v.t+' · '+v.c),source(v.s));
+   box.append(el('h3',v.n),el('p',v.t+' · '+v.c),source(v.s),filings(v.s));
    if(x)box.append(el('p',x.m+' · '+x.r),guide(x));
    else box.append(el('p','What is the main revenue driver? Check segment reporting and how sales convert to cash.'));
    pair.append(box)
@@ -135,10 +157,16 @@
  const enc=new TextEncoder(),rand=n=>crypto.getRandomValues(new Uint8Array(n));
  const pack=bytes=>btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''));
  const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ let pendingBackup='';
+ function reveal(on){
+  pass.type=on?'text':'password';
+  $('note-visible').textContent=on?'Hide passphrase':'Show passphrase';
+  $('note-visible').setAttribute('aria-pressed',String(on))
+ }
  let secret,salt,version=0,dirty=false;
  function closeNote(){
-  version++;secret=null;pass.value=body.value=file.value='';editor.hidden=true;dirty=false;
-  msg.textContent='Locked. Enter your passphrase to create or read a note.';
+  version++;pendingBackup='';reveal(false);secret=null;pass.value=body.value=file.value='';editor.hidden=true;dirty=false;
+  msg.textContent='Choose a backup or select a company with an earlier note on this browser.';
   try{$('note-open').hidden=!localStorage.getItem(keyName());$('note-open').textContent='Unlock earlier note'}catch{msg.textContent='Enable browser storage to save notes.'}
  }
  function openNotes(symbol){
@@ -152,14 +180,14 @@
   try{
    const saved=backup||localStorage.getItem(keyName()),data=saved?JSON.parse(saved):null;
    if(data&&data.symbol!==sym)throw Error();
-   const raw=enc.encode(pass.value);pass.value='';
+   const raw=enc.encode(pass.value);pass.value='';reveal(false);
    const base=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']);
    const seed=data?unpack(data.salt):rand(16);
    const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:seed,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
    const plain=data?new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(data.iv),additionalData:enc.encode(sym)},k,unpack(data.cipher))):'';
    if(token!==version)return;
    secret=k;salt=seed;body.value=plain;editor.hidden=false;dirty=Boolean(backup);msg.textContent=backup?'Backup opened. Save to replace this device’s note.':'Unlocked. Save before locking or leaving.'
-  }catch{if(token===version)msg.textContent='Check the company, passphrase and backup file.'}
+  }catch{if(token===version)msg.textContent='Could not unlock. Check capitals and spaces in the original passphrase and try again. The saved note is unchanged.'}
  }
  async function save(){
   const token=version,iv=rand(12),symbol=ns.value,plain=body.value;
@@ -167,7 +195,7 @@
    const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(symbol)},secret,enc.encode(plain));
    if(token!==version)return;
    localStorage.setItem(keyName(),JSON.stringify({symbol,salt:pack(salt),iv:pack(iv),cipher:pack(new Uint8Array(cipher))}));
-   dirty=plain!==body.value;msg.textContent=dirty?'New changes need saving.':'Encrypted note saved in this browser.'
+   pendingBackup='';$('note-open').textContent='Unlock earlier note';dirty=plain!==body.value;msg.textContent=dirty?'New changes need saving.':'Encrypted note saved in this browser.'
   }catch{msg.textContent='Could not save. Check browser storage.'}
  }
  function initNotes(){
@@ -176,14 +204,30 @@
   ns.onchange=()=>{if(dirty&&!confirm('Discard unsaved changes?')){ns.value=prev;return}prev=ns.value;closeNote()};
   body.oninput=()=>dirty=true;
   $('note-lock').onclick=()=>{if(!dirty||confirm('Discard unsaved changes?'))closeNote()};
-  $('note-open').onclick=()=>{if(!dirty||confirm('Discard unsaved changes?'))unlock()};
+  $('note-visible').onclick=()=>reveal(pass.type==='password');
+  pass.onkeydown=e=>{if(e.key==='Enter'&&!$('note-open').hidden)$('note-open').click()};
+  $('note-open').onclick=()=>{if(!dirty||confirm('Discard unsaved changes?'))unlock(pendingBackup)};
   $('note-save').onclick=save;
   $('note-backup').onclick=()=>{
    const saved=localStorage.getItem(keyName());
    if(!saved||dirty){msg.textContent='Save the note before exporting.';return}
    const a=el('a','');a.href=URL.createObjectURL(new Blob([saved],{type:'application/json'}));a.download=ns.value+'-encrypted.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
   };
-  file.onchange=async()=>{const f=file.files[0];if(!f)return;if(f.size>5000000){msg.textContent='Backup too large.';return}if(!dirty||confirm('Discard unsaved changes?'))unlock(await f.text());file.value=''};
+  file.onchange=async()=>{
+   const f=file.files[0];if(!f)return;
+   file.value='';
+   if(dirty&&!confirm('Discard unsaved changes?'))return;
+   const token=++version;
+   try{
+    if(f.size>5000000)throw Error();
+    const raw=await f.text(),d=JSON.parse(raw);
+    if(token!==version)return;
+    if(!tracked.has(d.symbol)||!['salt','iv','cipher'].every(k=>typeof d[k]==='string'&&d[k]))throw Error();
+    const phrase=pass.value;closeNote();ns.value=prev=d.symbol;pendingBackup=raw;pass.value=phrase;
+    $('note-open').hidden=false;$('note-open').textContent='Unlock backup';
+    msg.textContent=d.symbol+' backup selected. Enter the original passphrase and choose Unlock backup.';pass.focus()
+   }catch{if(token===version)msg.textContent='Invalid backup. Select the original encrypted JSON file.'}
+  };
   window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
   window.addEventListener('pagehide',closeNote)
  }
@@ -229,7 +273,7 @@
    if(!url||!url.startsWith('https://'))continue;
    const a=el('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)
   }
-  card.append(mark(x),head,el('h3',x.n),trail,el('p','Revenue model · '+x.r),el('p','Watchlist status · '+state(x)),ask,el('p',x.q),guide(x),links,priceButton(x.s),btn("Compare peers",()=>compare(x.s)),btn("My notes",()=>window.open("https://rajesh-gautom-research-notebook.goutamrajesh12345.chatgpt.site/?s="+encodeURIComponent(x.s),"_blank","noopener,noreferrer")),btn('Study checklist →',()=>{tab('progress');study.value=x.s;practice();study.closest('details').open=true;study.focus()}));
+  card.append(mark(x),head,el('h3',x.n),trail,el('p','Revenue model · '+x.r),el('p','Watchlist status · '+state(x)),ask,el('p',x.q),guide(x),links,filings(x.s),priceButton(x.s),btn("Compare peers",()=>compare(x.s)),btn("My notes",()=>window.open("https://rajesh-gautom-research-notebook.goutamrajesh12345.chatgpt.site/?s="+encodeURIComponent(x.s),"_blank","noopener,noreferrer")),btn('Study checklist →',()=>{tab('progress');study.value=x.s;practice();study.closest('details').open=true;study.focus()}));
   if(focus&&matchMedia('(max-width:44rem)').matches){card.focus({preventScroll:true});card.scrollIntoView({block:'start'})}
  }
  function render(){

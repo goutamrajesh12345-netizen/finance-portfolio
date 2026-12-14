@@ -902,8 +902,8 @@
 <div class="ex-body">
 <div id="market-panel" hidden>
 <div class="ex-row"><div class="ex-label">BSE · End-of-day data</div><button id="market-close">Close ×</button></div>
-<div class="market-actions"><button id="market-price">Price chart</button><button id="market-fund">Financials</button><button id="market-refresh">Refresh</button></div>
-<p class="ex-note">TradingView supplies closing prices and reported financials where available. Prices are not intraday. If a panel is unavailable, check the source links below it.</p>
+<div class="market-actions"><button id="market-price">Price chart</button><button id="market-fund">Financials</button><button id="market-news">Market news</button><button id="market-refresh">Refresh</button></div>
+<p class="ex-note">TradingView supplies closing prices and reported financials where available. Prices are not intraday. News coverage varies. Use Announcements for filings. If a panel is unavailable, check the source links below it.</p>
 <div id="market-data"></div>
 <p class="ex-note" id="market-time"></p>
 </div>
@@ -954,13 +954,13 @@
 <p class="ex-note">Older encrypted notes remain separate. Use the recovery section below only for old backups or browser notes.</p></article>
 <details><summary>Personal study checklist</summary><p>Practice on this device. Your ticks are local to this browser and do not change the published counts. Avoid entering private information on a shared device.</p><select id="ex-study" aria-label="Practice company"></select><p id="ex-score"></p><div id="ex-check"></div></details>
 <details id="my-notes"><summary>Earlier encrypted notes · Recovery</summary>
-<p>Select the company and enter the original passphrase. For an archived cloud note, choose the downloaded backup file below. This recovery tool runs on this device.</p>
+<p>Download the JSON file from Encrypted archive in My Notes. Choose that file here, then enter the original passphrase. Recovery runs on this device. For an earlier browser note, just select its company.</p>
 <label>Saved company<select id="note-stock"></select></label>
-<label>Passphrase<input id="note-pass" type="password" autocomplete="off" placeholder="At least 12 characters"></label>
-<div class="ex-row"><button id="note-open">Unlock notes</button><button id="note-lock">Lock</button></div>
+<label>Encrypted backup (optional)<input type="file" id="note-import" accept=".json"></label><label>Original passphrase<input id="note-pass" type="password" autocomplete="off" placeholder="At least 12 characters"></label>
+<div class="ex-row"><button id="note-open">Unlock notes</button><button id="note-visible" aria-pressed="false">Show passphrase</button><button id="note-lock">Lock</button></div>
 <div id="note-editor" hidden><label>Research notes<textarea id="note-text" rows="6" placeholder="Observation, source, period, alternative explanation and next question"></textarea></label>
 <div class="ex-row"><button id="note-save">Save encrypted note</button><button id="note-backup">Export encrypted backup</button></div></div>
-<label>Open a backup for this company<input type="file" id="note-import" accept=".json"></label>
+
 <p id="note-message" role="status"></p></details>
 <details><summary>Public progress · GitHub publishing</summary>
 <p>Select a company and its new status. Copy the updated record, then replace the file contents in GitHub and commit. GitHub requires sign-in and repository write access. Review the record before saving. All published statuses are public.</p>
@@ -1184,5 +1184,5 @@ for (const slider of document.querySelectorAll('.square-slider')) {
 </script>
 <script src="explorer-data.js?v=4"></script>
 <script src="directory.js"></script>
-<script src="explorer.js?v=7"></script>
+<script src="explorer.js?v=8"></script>
 </body></html>

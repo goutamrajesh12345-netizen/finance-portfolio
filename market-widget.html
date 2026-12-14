@@ -15,16 +15,17 @@ html,body{margin:0;padding:0;background:white;font:14px/1.4 system-ui,sans-serif
 (()=>{
  const params=new URLSearchParams(location.search),sym=params.get('s');
  if(!/^[A-Z0-9_]{1,30}$/.test(sym||''))return;
- const type=params.get('mode')==='financials'?'financials':'symbol-overview',quote=type==='symbol-overview';
+ const news=params.get('mode')==='news';
+ const type=news?'timeline':params.get('mode')==='financials'?'financials':'symbol-overview',quote=type==='symbol-overview';
  const a=document.getElementById('symbol');
- a.href='https://www.tradingview.com/symbols/BSE-'+sym+'/'+(quote?'':'financials-overview/');
- a.firstChild.textContent=sym+(quote?' stock chart':' fundamentals');
+ a.href=news?'https://www.tradingview.com/news/top-providers/tradingview/':'https://www.tradingview.com/symbols/BSE-'+sym+'/'+(news?'news/':quote?'':'financials-overview/');
+ a.firstChild.textContent=news?'Global market news':sym+(news?' news':quote?' stock chart':' fundamentals');
  const frame=document.createElement("iframe");
  const base={width:'100%',height:quote?355:550,colorTheme:'light',isTransparent:false};
- const config=quote?{...base,symbols:[['BSE:'+sym+'|1D']],chartType:'area',autosize:false,showVolume:false,showMA:false,hideDateRanges:false,hideMarketStatus:false,scalePosition:'right',lineWidth:2,lineColor:'#117269',topColor:'rgba(17,114,105,0.22)',bottomColor:'rgba(17,114,105,0.02)',dateRanges:['1m|1D','3m|1D','12m|1D','60m|1W','all|1M']}:{...base,symbol:'BSE:'+sym,displayMode:'regular'};
+ const config=news?{...base,feedMode:'all_symbols',displayMode:'regular'}:quote?{...base,symbols:[['BSE:'+sym+'|1D']],chartType:'area',autosize:false,showVolume:false,showMA:false,hideDateRanges:false,hideMarketStatus:false,scalePosition:'right',lineWidth:2,lineColor:'#117269',topColor:'rgba(17,114,105,0.22)',bottomColor:'rgba(17,114,105,0.02)',dateRanges:['1m|1D','3m|1D','12m|1D','60m|1W','all|1M']}:{...base,symbol:'BSE:'+sym,displayMode:'regular'};
  Object.assign(config,{utm_source:location.hostname,utm_medium:'widget_new',utm_campaign:type,'page-uri':location.host+location.pathname+location.search});
  frame.src='https://www.tradingview-widget.com/embed-widget/'+type+'/?locale=en#'+encodeURIComponent(JSON.stringify(config));
- frame.title=sym+' '+type;
+ frame.title=news?'Global market news':sym+' '+type;
  frame.width='100%';frame.height=base.height;frame.style.border='0';
  document.querySelector('.tradingview-widget-container__widget').append(frame);
 })();
