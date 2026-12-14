@@ -155,3 +155,27 @@ aside,#notes{z-index:6}
 .slice-face>.leaf{position:absolute;top:0;max-width:none}
 @media(max-width:899px){#short{display:none}}
 @media(max-width:365px){.bar{gap:0;padding-inline:2px}.bar button{padding-inline:5px}}
+#volume{accent-color:#eac48f;width:86px;cursor:pointer;margin-inline:0 8px}
+#volume:focus-visible{outline:2px solid #eac48f}
+@media(max-width:620px){#volume{width:clamp(44px,15vw,72px);margin:0}.bar button{padding-inline:3px}#sound{min-width:28px}}
+#paper .text article{font-family:Georgia,'Times New Roman',serif;line-height:1.54;padding:1.15em 7.5% 1.6em}
+#paper .text article h2{font:normal 1.72em/1.14 Georgia,serif;text-align:center;text-wrap:balance;margin:.24em 0 .6em}
+#paper .chapter{font:small-caps 1.03em/1.4 Georgia,serif;letter-spacing:.15em;text-align:center;color:var(--accent)}
+#paper .lesson h2:after{content:"◆";display:block;font:12px Georgia;color:var(--accent);margin:12px auto 0;background:linear-gradient(#ac885688,#ac885688) left center/38% 1px no-repeat,linear-gradient(#ac885688,#ac885688) right center/38% 1px no-repeat;width:128px}
+.passage:first-letter{float:left;font:3.35em/.82 Georgia;color:var(--accent);padding:5px 6px 0 0}
+#paper .passage,#paper .lesson>p:not(.fine),#paper .example>p{hyphens:auto;text-align:justify;text-justify:inter-word}
+#paper .passage+p{text-indent:1.4em}
+#paper .text article .case{background:none;border:solid #ae885b77;border-width:1px 0;border-radius:0;text-align:center;padding:.48em .25em;font-style:italic}
+#paper .text article .case small{font-style:normal;font-size:10px}
+#paper .text article .fine{font:italic .88em/1.45 Georgia,serif}
+#paper .text article h3{font:italic 1.16em Georgia,serif;color:var(--accent)}
+#paper .text article .case p{margin:.2em 0}
+#paper .text article #choices button,#paper .text article #review button{border:0;border-bottom:1px solid var(--edge);border-radius:0;font:1em/1.4 Georgia;text-align:left}
+#paper .titlepage .mini{float:none;display:block;width:74px;margin:0 auto 14px}
+#paper .titlepage{text-align:center}
+#paper .titlepage ul{text-align:left}
+#paper .titlepage h2+p{font-style:italic}
+#paper .selecting .passage,.selecting .passage{cursor:crosshair;outline:1px dashed var(--accent)}
+#paper .slice-face .leaf .text{scrollbar-width:thin}
+#paper .slice-face .leaf.left{border-right:0}
+@media(max-width:620px){#paper .text article{line-height:1.43;padding:1em 6%}#paper .text article h2{font-size:1.48em}.passage:first-letter{font-size:3em}}

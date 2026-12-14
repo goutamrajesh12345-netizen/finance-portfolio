@@ -2,17 +2,17 @@
  const books=window.financeGuides,host=document.getElementById('bookshelf');
  if(!host||!books)return;
  const root=host.attachShadow({mode:'open'}),$=s=>root.querySelector(s);
- root.innerHTML=`<link rel="stylesheet" href="bookshelf.css?v=3">
+ root.innerHTML=`<link rel="stylesheet" href="bookshelf.css?v=4">
  <header><div class="wrap"><nav>RAJESH GAUTOM <small>Digital Finance Library</small></nav>
  <section><div><small>8 study guides &nbsp; / &nbsp; 48 practice questions</small><h2 class="title">The Finance <em>Bookshelf</em></h2>
  <p>Four books I recommend and four to explore. Open a cover to study a concept, solve a problem and test your reasoning.</p>
  <div class="actions"><button class="gold" id="resume"></button><button id="track" aria-expanded="false">My reading journey</button></div></div><div class="art" aria-hidden="true"></div></section></div></header>
  <main><section id="journey" hidden></section>
  <div class="row"><h3>Reading list</h3><div class="tabs"><button>All 8</button><button>Recommended 4</button><button>To explore 4</button></div></div>
- <div class="grid"></div><footer>Original learning guides inspired by the books. Chapter order is our own. All case figures are hypothetical.</footer></main>
+ <div class="grid"></div><footer>Original learning guides inspired by the books. Chapter order is our own. All case figures are hypothetical. <a href="https://opengameart.org/content/book-flip-sounds" target="_blank" rel="noopener">Page sounds by Voltiment555 · CC0 ↗</a></footer></main>
  <dialog aria-label="Digital Finance Library reader">
  <div id="shell">
- <div class="bar"><button id="contents" aria-expanded="false">☰ Index</button><span id="short"></span><button id="sound"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="M16 9l6 6m0-6-6 6"/></svg></button><button id="night">Dark</button><button id="full">Full screen</button><button id="exit" aria-label="Close reader">✕</button></div>
+ <div class="bar"><button id="contents" aria-expanded="false">☰ Index</button><span id="short"></span><button id="sound"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="M16 9l6 6m0-6-6 6"/></svg></button><input type="range" id="volume" aria-label="Page sound volume" min="0" max="100" step="5"><button id="night">Dark</button><button id="full">Full screen</button><button id="exit" aria-label="Close reader">✕</button></div>
  <div id="stage"><aside hidden></aside><div id="paper"></div>
  <div id="notes" hidden><label for="memo">My page notes</label><textarea id="memo" rows="4" maxlength="4000" placeholder="My interpretation, evidence and next question"></textarea><small id="saved"></small></div></div>
  <div id="tools"><button id="bookmark"></button><button id="light">Highlight</button><button id="note">Notes</button><button id="size" aria-label="Change text size">Aa</button></div>
@@ -93,49 +93,52 @@
   speaker.querySelector('.waves').style.display=sound?'':'none';
   speaker.querySelector('.mute').style.display=sound?'none':''
  }
- function stopSound(){if(source){source.stop();source.disconnect();source=null}}
- // A paper edge lifts, brushes the stack, then settles. Generate the sound locally.
- function rustle(delay=0,cover=false){
-  if(!sound)return;
+ let level=read('volume',90),gain,sequence=0,variant=0;
+ const slider=$('#volume');
+ slider.value=level;
+ const recording=()=>fetch('page-turn.mp3').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).catch(()=>null);
+ let file=recording();
+ function stopSound(){sequence++;if(source){source.stop();source.disconnect();source=null}}
+ async function rustle(delay=0,cover=false){
+  if(!sound||!level)return;
+  stopSound();
+  const token=sequence;
   try{
-   const Context=window.AudioContext||window.webkitAudioContext;
-   if(!Context){speaker.disabled=true;return}
-   audio ||= new Context();
-   if(audio.state!=='running')audio.resume().catch(()=>{});
-   stopSound();
+   audio ||= new (window.AudioContext||window.webkitAudioContext)();
+   const start=audio.currentTime+delay/1000;
+   if(audio.state!=='running')await audio.resume();
    if(!buffer){
-    const rate=audio.sampleRate;
-    buffer=audio.createBuffer(1,Math.floor(rate*.68),rate);
-    const samples=buffer.getChannelData(0);
-    let low=0,high=0,grain=0,body=0;
-    const pulse=(t,c,w)=>Math.exp(-(((t-c)/w)**2));
-    for(let j=0;j<samples.length;j++){
-     const t=j/rate,noise=2*Math.random()-1;
-     low+=(noise-low)*.083;high+=(noise-high)*.49;body+=(low-body)*.035;
-     grain*=.989;
-     if(Math.random()<36/rate)grain=Math.random();
-     const sweep=.13*pulse(t,.066,.034)+.27*pulse(t,.277,.118)+.19*pulse(t,.478,.054);
-     const airy=(high-low)*(.58+grain+.08*Math.sin(120*t));
-     const tap=.38*pulse(t,.505,.028)*(body+.16*Math.sin(2*Math.PI*149*t));
-     samples[j]=(sweep*(airy+low*.63)+tap)*Math.min(1,t*120);
-    }
+    const bytes=await file;
+    if(!bytes){file=recording();throw Error()}
+    buffer=await audio.decodeAudioData(bytes.slice(0));
    }
-   const node=audio.createBufferSource();source=node;
-   node.buffer=buffer;node.playbackRate.value=(cover?.86:1)+Math.random()*.06;
-   node.connect(audio.destination);node.start(audio.currentTime+delay/1000)
-  }catch{sound=false;soundLabel()}
+   if(token!==sequence||!sound||!d.open)return;
+   if(!gain){gain=audio.createGain();gain.connect(audio.destination)}
+   gain.gain.value=level/100;
+   const node=audio.createBufferSource();source=node;node.buffer=buffer;
+   node.playbackRate.value=cover?1:0.94;
+   node.connect(gain);node.start(Math.max(start,audio.currentTime),variant,0.97);
+   variant=1-variant;
+  }catch{speaker.title='Audio unavailable. Tap to retry.';sound=false;soundLabel()}
  }
- speaker.onclick=()=>{sound=!sound;write('sound',sound);soundLabel();if(sound)rustle();else stopSound()};
+ function setLevel(v){
+  level=v;slider.value=v;write('volume',v);sound=v>0;write('sound',sound);
+  if(gain)gain.gain.value=v/100;
+  soundLabel();if(!sound)stopSound()
+ }
+ slider.oninput=()=>setLevel(+slider.value);
+ slider.onchange=()=>rustle();
+ speaker.onclick=()=>{if(sound){sound=false;write('sound',false);stopSound();soundLabel()}else{setLevel(level||90);rustle()}};
  soundLabel();
  // Each slice keeps its paper width. Integrate the changing tangent from the spine outward.
  function curl(front,still,back,pair){
-  const mobileBack=!pair&&back,dir=pair&&back?-1:1;
+  const dir=back?-1:1;
   const newPage=snapshot(pair&&back?spread.lastElementChild:spread.firstElementChild);
-  if(mobileBack){still=front;front=newPage}
-  const w=spread.clientWidth/(pair?2:1),count=pair?20:14,dx=w/count,duration=720;
+  if(!pair)still=front;
+  const w=spread.clientWidth/(pair?2:1),count=pair?20:16,dx=w/count,duration=1120;
   const layer=document.createElement('div');layer.className='motion curl';layer.inert=true;
-  layer.style.perspective=w*5+'px';
-  layer.style.perspectiveOrigin=pair?'50% 50%':'0% 50%';
+  layer.style.perspective=w*8+'px';
+  layer.style.perspectiveOrigin='50% 50%';
   const slices=[];
   function surface(template,offset,reverse){
    const side=document.createElement('div');side.className='slice-face'+(reverse?' reverse-face':'');
@@ -148,35 +151,39 @@
    part.style.width=(dx+.65)+'px';part.style.left=pair?'50%':'0%';
    const offset=dir>0?k*dx:w-(k+1)*dx;
    part.append(surface(front,offset,false));
-   if(pair)part.append(surface(newPage,w-offset-dx,true));
+   part.append(surface(newPage,w-offset-dx,true));
    layer.append(part);slices.push(part)
   }
   if(still){
    still.classList.add('fixed');if(pair&&back)still.classList.add('other');
-   if(!pair)still.style.width='100%';
+   if(!pair){
+    still.style.width='100%';
+    const edge=back?'0 0 0 100%':'0 100% 0 0';
+    still.animate([{clipPath:'inset('+edge+')'},{clipPath:'inset(0 0 0 0)'}],{duration,easing:'cubic-bezier(.36,.05,.64,.95)',fill:'both'})
+   }
    spread.append(still);still.querySelector('.text').scrollTop=+still.dataset.scroll;
-   if(pair)still.animate([{visibility:'visible'},{visibility:'hidden'}],{duration:1,delay:duration*.5,fill:'forwards'})
+
   }
   const shade=document.createElement('div');shade.className='motion cast';
   spread.append(shade,layer);
   for(const clone of layer.querySelectorAll('.leaf'))clone.querySelector('.text').scrollTop=+clone.dataset.scroll;
   const frames=slices.map(()=>[]),shadow=[];
   for(let step=0;step<=32;step++){
-   const f=step/32,t=mobileBack?1-f:f;
-   const angle=(pair?Math.PI:1.82)*t;
+   const t=step/32;
+   const angle=Math.PI*t;
    const bend=Math.sin(Math.PI*t);
-   let x=0,z=0;
+   let x=pair?0:w*(.5-dir*.5*Math.cos(angle)),z=-w*bend*1.04;
    for(let k=0;k<count;k++){
     const u=(k+.5)/count;
     const a=angle+bend*((u-.5)*1.38+.21*Math.sin(Math.PI*u)*Math.cos(Math.PI*t));
     const xx=x+dir*dx*Math.cos(a),zz=z+dx*Math.sin(a);
-    const y=-w*.035*bend*(k/count)**2;
-    frames[k].push({transform:'translate3d('+(dir===1?x:xx)+'px,'+y+'px,'+(dir===1?z:zz)+'px) rotateY('+(-dir*a)+'rad) skewY('+(-dir*.07*bend*u)+'rad)'});
+    const y=-w*.012*bend*(k/count)**2;
+    frames[k].push({transform:'translate3d('+(dir===1?x:xx)+'px,'+y+'px,'+(dir===1?z:zz)+'px) rotateY('+(-dir*a)+'rad) skewY('+(-dir*.024*bend*u)+'rad)'});
     x=xx;z=zz
    }
    shadow.push({opacity:.34*bend,transform:'translateX('+x+'px) scaleX('+(1+bend*2)+')'})
   }
-  const opts={duration,easing:'cubic-bezier(.35,.04,.28,1)',fill:'both'};
+  const opts={duration,easing:'cubic-bezier(.36,.05,.64,.95)',fill:'both'};
   shade.style.left=pair?'50%':'0%';shade.animate(shadow,opts);
   slices.forEach((part,k)=>{
    const a=part.animate(frames[k],opts);
@@ -187,7 +194,7 @@
  function animateTurn(front,still,back,cover){
   const pair=wide.matches;
   if(!front&&!cover)return;
-  rustle(cover&&!reduce.matches?380:0,cover);
+  rustle(reduce.matches?0:cover?380:145,cover);
   if(reduce.matches)return;
   if(!cover){curl(front,still,back,pair);return}
   const sheet=document.createElement('div');
@@ -261,11 +268,12 @@
    content=`<small>Quick revision</small><h2>What do you remember?</h2><p>${score} correct · ${Object.keys(state.answers).length} of 6 attempted. Choose a topic to retry its question.</p><div id="review"></div><div class="case"><small>Apply it to ${book.co}</small><p>${book.ask}</p></div>`;
   }else{
    const [topic,concept,key,problem,answer,question,opts,correct,why]=book.rows[j];
-   content=`<small>Chapter 0${j+1} / 06 &nbsp; · &nbsp; ${['Concept','Worked example','Practice MCQ'][type]}</small><h2>${topic}</h2>`;
-   if(type===0)content+=`<p>${concept}</p><div class="case"><small>Remember</small><p>${key}</p></div><h3>Think it through</h3><p>${problem}</p><p class="fine">Try this with a pencil or the Notes button. The next page walks through the answer.</p>`;
+   content=`<div class="chapter">${['Chapter '+['I','II','III','IV','V','VI'][j],'Worked example','Review question'][type]}</div><h2>${topic}</h2>`;
+   if(type===0)content+=`<div class="passage">${book.passages[j]}</div><p>${concept}</p><div class="case"><small>Key idea</small><p>${key}</p></div><h3>Think it through</h3><p>${problem}</p><p class="fine">Try this with a pencil or the Notes button. The next page walks through the answer.</p>`;
    if(type===1)content+=`<p>${problem}</p><small>Hypothetical example</small><div class="case"><small>Method</small><p>${key}</p></div><h3>Worked answer</h3><p>${answer}</p><p class="fine">Explain the result in your own words before the knowledge check.</p>`;
    if(type===2)content+=`<p>${question}</p><div id="choices"></div><div id="feedback" role="status"></div>`
   }
+  page.className=n===0?'titlepage':n===19?'reviewpage':['lesson','example','quiz'][type];
   page.innerHTML=content;
   if(n===19)book.rows.forEach((r,a)=>find('#review').append(control((state.answers[a]===undefined?'Untried':state.answers[a]===+r[7]?'Correct':'Revise')+' · '+r[0]+' — '+r[2],()=>turn(3+a*3))));
   if(find('#choices')){
@@ -277,7 +285,7 @@
    }
    opts.forEach((x,h)=>find('#choices').append(control('ABC'[h]+'. '+x,()=>{state.answers[j]=h;save();grade()})));grade()
   }
-  page.querySelectorAll('p,li').forEach((v,h)=>{
+  [...page.querySelectorAll('p,li'),...page.querySelectorAll('.passage')].forEach((v,h)=>{
    const key=n+'-'+h;v.classList.toggle('marked',state.lit.includes(key));
    v.onclick=()=>{if(!highlight)return;select(n);toggle(state.lit,key);v.classList.toggle('marked',state.lit.includes(key));save();tools()}
   });

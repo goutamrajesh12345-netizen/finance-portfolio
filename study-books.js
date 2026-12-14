@@ -81,6 +81,14 @@ window.financeGuides=[
     "2",
     "A lost contract affects expected billing. Estimate timing and replacement business before changing the forecast."
    ]
+  ],
+  "passages": [
+   "Picture two fund managers who bought the same share. One studied the business and wrote down a price limit. The other followed a rumour. Their account statements may look identical today. To tell them apart, read the notes they made before they knew the outcome.",
+   "Think of the first year’s interest as a second, smaller deposit. Leave it in the account and next year both deposits earn money. Withdraw it each year and the original deposit has to do all the work. The difference grows quietly at first.",
+   "Imagine having to sell part of a portfolio to pay a college fee just after a market fall. Fewer units remain to benefit if prices recover. This is why a cash requirement with a fixed date deserves its own line in a financial plan.",
+   "A parked car tells you almost nothing about its owner’s balance sheet. Even a fully paid car may have been bought by using up an emergency reserve. A useful comparison starts with everything the household owns and everything it owes.",
+   "A budget often looks comfortable because every bill arrives on time in the spreadsheet. Real life has a different calendar. A late salary and an early insurance premium can arrive in the same month. Try moving both dates before judging the cushion.",
+   "A student saving for next term and a family investing for retirement may own the same share. The student faces a deadline. The family may have time to wait for new evidence. Begin a decision by writing down whose money it is and when it will be needed."
   ]
  },
  {
@@ -165,6 +173,14 @@ window.financeGuides=[
     "2",
     "The ₹10 lakh financing inflow more than offsets the ₹6 lakh shortfall."
    ]
+  ],
+  "passages": [
+   "Imagine taking a photograph of a shop after closing time. The cash drawer, shelves and delivery van are visible. The bank loan and unpaid supplier invoices are harder to see. The balance sheet brings both sides into the same picture.",
+   "Follow a single invoice through the accounts. On delivery, the seller has earned a claim against the buyer. Later, the bank statement shows a receipt. Matching the two dates explains how a business can report a profitable month and still struggle to pay salaries.",
+   "A shop may have full shelves for two very different reasons. A festival may be approaching, or customers may have stopped buying an older design. Compare purchase dates and sales after the reporting date to find out which explanation fits.",
+   "A delivery van might serve a shop for years even though the dealer receives payment on day one. Allocating its cost across the periods that use it makes those periods easier to compare. A change in estimated life can change reported profit without changing the original cheque.",
+   "Consider a contractor that completes work in March and collects money in June. March profit includes work already done, while the March bank balance does not include the receipt. The receivable bridges those dates. Trace the collection into the following quarter before judging its quality.",
+   "Start at the bank balance and work backwards. A business can finish a difficult year with more cash because it borrowed money or sold land. Sorting the movements by activity tells you how much came from serving customers."
   ]
  },
  {
@@ -249,6 +265,14 @@ window.financeGuides=[
     "2",
     "The delay produces the larger loss under the tested changes. Actual likelihood still matters."
    ]
+  ],
+  "passages": [
+   "Suppose a customer asks to pay the same invoice one year later. The amount printed on the bill stays unchanged. What changes is the period during which the supplier must finance wages and materials. Discounting gives that wait a value in today’s money.",
+   "Imagine that a factory owns an empty warehouse. Using it appears free until a neighbour offers to rent it. Accepting the project now means giving up rent. A comparison of the two possible futures brings this hidden cost into view.",
+   "Place the initial payment at the start of a timeline. Mark each future receipt at its expected date and move it back to today using the discount rate. Only then can you add the receipts and compare them fairly with the amount paid today.",
+   "A lender has a contractual claim. A shareholder receives what remains after other claims are met. The two groups therefore ask for different returns. A project in an unfamiliar industry may need a different rate even if the same company signs the cheque.",
+   "A factory can cut overtime when orders fall, but its bank may still expect the same interest payment. Read the loan schedule alongside the income statement. A borrower that comfortably pays interest may still face a large principal payment next month.",
+   "A useful model should tell you which question to ask next. If a small construction delay destroys more value than a large change in materials cost, spend time checking approvals, handover dates and customer payment terms."
   ]
  },
  {
@@ -333,6 +357,14 @@ window.financeGuides=[
     "2",
     "A benefit half as large takes twice as long to cover the same cost."
    ]
+  ],
+  "passages": [
+   "Imagine receiving your first salary. The amount on the payslip is easy to remember. The amount still available a month later is harder to explain. A simple record of money coming in and going out tells you how much of that salary became savings.",
+   "A home can rise in value while its owner struggles with monthly payments. Start with two questions. What would remain after selling the property and settling the loan? What must the owner pay each month to keep it?",
+   "Two lenders may advertise the same instalment. One collects a fee on day one and the other asks for an extra payment at the end. Put every payment on a calendar before comparing how much each loan really costs.",
+   "A necklace in a shop window represents money the retailer expects to recover through a sale. Once a household takes it home, its purpose changes. Following that one object through both budgets shows why the intended use of a purchase matters.",
+   "Suppose a salary arrives late just as a large repair bill falls due. The household needs money it can reach today. Listing savings by the time needed to access them can be more useful than adding everything into one large number.",
+   "Before paying for a course, describe a task you expect to perform afterwards. It might be building a cash forecast or explaining a balance sheet. Look for evidence that the skill changes what work you can do, then estimate the possible financial benefit."
   ]
  },
  {
@@ -417,6 +449,14 @@ window.financeGuides=[
     "0",
     "A rival matching both outcomes removes the observed service difference."
    ]
+  ],
+  "passages": [
+   "A lower price can mean a larger opportunity or a weaker business. Write one paragraph explaining why a seller might accept today’s price. Then identify the evidence that would make that explanation more convincing than your own.",
+   "Steel prices can rise much faster than a producer’s costs during a shortage. Profits then look unusually strong. Examine what happened when new supply arrived and prices softened. That part of the cycle is often missing from a single year’s earnings figure.",
+   "Consider two firms with the same debt. One repays over ten years. The other must refinance next month. Their balance sheets may look similar at first glance. A table of payment dates reveals which business has less time to respond.",
+   "Walk through a warehouse in your imagination. Fresh stock may sell at its usual price, while damaged or obsolete goods may need a discount. Estimate what each group could actually bring in after selling costs before adding the values together.",
+   "A factory can report profit for years while spending almost every available rupee on essential repairs. Ask how much spending could be postponed without losing customers. That distinction helps separate investment for growth from the cost of staying in business.",
+   "Write down the weakest assumption in your valuation. Reduce it to a plausible downside level and calculate the value again. The gap between price and the original estimate matters less if a small change in that assumption removes the entire gap."
   ]
  },
  {
@@ -501,6 +541,14 @@ window.financeGuides=[
     "2",
     "An earnings loss makes the usual interpretation of price per unit of profit unreliable."
    ]
+  ],
+  "passages": [
+   "Break a sales forecast into its moving parts. An IT services company can grow by billing more hours, charging a higher rate or changing the mix of work. Each route has a different cost. Hiring ahead of demand can raise revenue while reducing the margin.",
+   "Follow a rupee of operating profit through the business. Some goes to tax. Some must replace equipment or finance customer credit. The remainder is available to capital providers. A fast-growing business may need to reinvest much of what it earns.",
+   "Think about who can claim the payment being valued. A rupee available before debt service belongs to a different group from a rupee left after debt service. Identify the recipients first, then choose a rate that measures their risk.",
+   "The final forecast year should look like a business ready for steady operation. If it still earns unusually high margins or spends very little on replacement equipment, revisit those assumptions before extending them far into the future.",
+   "Imagine buying a business with a bank loan attached. Part of the value of its operations supports the lender’s claim. Separately held surplus cash may belong to the buyer too. List every adjustment once and show how the amount left for shareholders is calculated.",
+   "Two businesses can earn the same profit today but require different amounts of capital to grow tomorrow. A higher multiple may reflect this difference. Compare the reinvestment needed for growth before treating the cheaper multiple as a bargain."
   ]
  },
  {
@@ -585,6 +633,14 @@ window.financeGuides=[
     "2",
     "0.8 × 1.25 = 1. The lower fee requires one quarter more transactions."
    ]
+  ],
+  "passages": [
+   "A growing industry can still be a difficult place to win customers. Start with a single buyer. What budget is available, what alternative is already in use and when can the buyer switch? Use those answers to test the market share in your forecast.",
+   "When a buyer describes a recent purchase, listen for the alternatives considered and the reason one supplier lost. A follow-up question about delivery or after-sales service often reveals more than a general satisfaction rating.",
+   "A laboratory may need years to turn an idea into a product. Compare past research programmes with later launches and the sales those launches generated. A single year’s research budget cannot tell you whether customers found the work useful.",
+   "A factory pays rent even when a production line sits idle. Each extra unit sold contributes towards that fixed bill. Once the bill is covered, an extra sale can lift profit quickly. When demand weakens, the same mechanism works in reverse.",
+   "Keep a dated record of what management expected. A promise about new stores can sound very different a year later if the company changes from reporting openings to reporting total locations. Rebuild both figures using the original definitions.",
+   "Read a contract from the customer’s side. What happens when the current term expires? A customer may want to keep the supplier but negotiate lower prices. Volume, fees and costs deserve separate lines in your renewal scenario."
   ]
  },
  {
@@ -669,6 +725,14 @@ window.financeGuides=[
     "2",
     "Updating the estimate keeps the decision tied to the evidence. The chosen discount is an assumption."
    ]
+  ],
+  "passages": [
+   "Imagine a shop with a long queue outside. A competitor sees the same queue and opens next door. The question is what keeps customers coming back to the first shop once both offer a similar product. That reason is where the analysis begins.",
+   "A customer choosing paint might pay more because the shade is available today. Another might pay for a familiar name. Ask what would happen if the rival offered the same shade immediately. The answer separates a distribution advantage from a brand preference.",
+   "A customer can dislike an existing system and still renew it. Moving years of records, testing the replacement and training staff all take time. Estimate those costs from the customer’s perspective before treating every renewal as a sign of loyalty.",
+   "Consider a marketplace with many sellers but very few buyers in one town. Adding another distant seller may have little effect on a local buyer. Measure whether each participant finds a suitable match within the market that actually matters to them.",
+   "A large factory helps only if the business can sell what it produces. Filling a warehouse with unwanted goods spreads accounting costs over more units but ties up cash. Compare units sold with units made before declaring a cost advantage.",
+   "Stand at a paint counter and imagine that a customer wants one uncommon shade before work starts tomorrow. A reliable replenishment route may let the dealer accept that order without carrying every shade. Measure the time from request to delivery across several shops."
   ]
  }
 ];
