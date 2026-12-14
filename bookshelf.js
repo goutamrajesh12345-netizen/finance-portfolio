@@ -2,7 +2,7 @@
  const books=window.financeGuides,host=document.getElementById('bookshelf');
  if(!host||!books)return;
  const root=host.attachShadow({mode:'open'}),$=s=>root.querySelector(s);
- root.innerHTML=`<link rel="stylesheet" href="bookshelf.css?v=4">
+ root.innerHTML=`<link rel="stylesheet" href="bookshelf.css?v=5">
  <header><div class="wrap"><nav>RAJESH GAUTOM <small>Digital Finance Library</small></nav>
  <section><div><small>8 study guides &nbsp; / &nbsp; 48 practice questions</small><h2 class="title">The Finance <em>Bookshelf</em></h2>
  <p>Four books I recommend and four to explore. Open a cover to study a concept, solve a problem and test your reasoning.</p>
@@ -13,11 +13,10 @@
  <dialog aria-label="Digital Finance Library reader">
  <div id="shell">
  <div class="bar"><button id="contents" aria-expanded="false">☰ Index</button><span id="short"></span><button id="sound"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="M16 9l6 6m0-6-6 6"/></svg></button><input type="range" id="volume" aria-label="Page sound volume" min="0" max="100" step="5"><button id="night">Dark</button><button id="full">Full screen</button><button id="exit" aria-label="Close reader">✕</button></div>
+ <div id="tools"><button id="bookmark"></button><button id="light">Highlight</button><button id="note">Notes</button><button id="size" aria-label="Change text size">Aa</button></div>
+ <div id="hint" role="status"></div>
  <div id="stage"><aside hidden></aside><div id="paper"></div>
  <div id="notes" hidden><label for="memo">My page notes</label><textarea id="memo" rows="4" maxlength="4000" placeholder="My interpretation, evidence and next question"></textarea><small id="saved"></small></div></div>
- <div id="tools"><button id="bookmark"></button><button id="light">Highlight</button><button id="note">Notes</button><button id="size" aria-label="Change text size">Aa</button></div>
- <div id="hint" role="status"></div><progress max="20"></progress>
- <div id="pager"><button id="prev">← Back</button><span aria-live="polite"></span><button class="forest" id="next">Next →</button></div>
  </div></dialog>`;
  const d=$('dialog'),side=$('aside'),prefix='rg-finance-reader-v1-';
  let i=0,n=0,book,state,highlight=false,filter=0,ok=true;
@@ -96,9 +95,16 @@
  let level=read('volume',90),gain,sequence=0,variant=0;
  const slider=$('#volume');
  slider.value=level;
- const recording=()=>fetch('page-turn.mp3').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).catch(()=>null);
+ const recording=()=>fetch('page-turn.mp3?v=2').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).catch(()=>null);
  let file=recording();
- function stopSound(){sequence++;if(source){source.stop();source.disconnect();source=null}}
+ function stopSound(){
+  sequence++;
+  if(!source)return;
+  const now=audio.currentTime;
+  gain.gain.cancelScheduledValues(now);
+  gain.gain.setTargetAtTime(0,now,.009);
+  source.stop(now+.045);source=null
+ }
  async function rustle(delay=0,cover=false){
   if(!sound||!level)return;
   stopSound();
@@ -113,17 +119,19 @@
     buffer=await audio.decodeAudioData(bytes.slice(0));
    }
    if(token!==sequence||!sound||!d.open)return;
-   if(!gain){gain=audio.createGain();gain.connect(audio.destination)}
+   gain=audio.createGain();gain.connect(audio.destination);
    gain.gain.value=level/100;
    const node=audio.createBufferSource();source=node;node.buffer=buffer;
-   node.playbackRate.value=cover?1:0.94;
+   const envelope=gain;
+   node.onended=()=>{node.disconnect();envelope.disconnect();if(source===node)source=null};
+   node.playbackRate.value=cover?1:0.98;
    node.connect(gain);node.start(Math.max(start,audio.currentTime),variant,0.97);
-   variant=1-variant;
+   variant=(variant+1)%3;
   }catch{speaker.title='Audio unavailable. Tap to retry.';sound=false;soundLabel()}
  }
  function setLevel(v){
   level=v;slider.value=v;write('volume',v);sound=v>0;write('sound',sound);
-  if(gain)gain.gain.value=v/100;
+  if(source)gain.gain.setTargetAtTime(v/100,audio.currentTime,.012);
   soundLabel();if(!sound)stopSound()
  }
  slider.oninput=()=>setLevel(+slider.value);
@@ -236,24 +244,33 @@
   spread.replaceChildren();
   for(let a=base;a<base+(pair?2:1);a++){
    const leaf=document.createElement('section');leaf.className='leaf '+(pair&&a===base?'left':'right');leaf.dataset.page=a;
-   leaf.innerHTML='<div class="running"><span></span><b></b></div><div class="text" tabindex="0"><article></article></div><button class="folio"></button>';
+   leaf.innerHTML='<div class="running"><span></span><b></b></div><div class="text" tabindex="0"><article></article></div><div class="folio"><span></span></div>';
    leaf.querySelector('.running span').textContent=pair&&a===base?'RAJESH GAUTOM':book.topic;
    leaf.querySelector('.running b').textContent=state.marks.includes(a)?'◆':'';
-   leaf.querySelector('.folio').textContent=(pair&&a===base?'‹   ':'')+(a+1)+(pair&&a===base?'':'   ›');
-   leaf.querySelector('.folio').setAttribute('aria-label',pair&&a===base&&base?'Previous spread':pair&&a===base?'Select first page':a===19?'Close guide':'Turn page');
-   leaf.querySelector('.folio').onclick=()=>pair&&a===base?(base?step(-1):select(0)):step(1);
+   const folio=leaf.querySelector('.folio');
+   folio.querySelector('span').textContent=(a+1)+' / 20';
+   function arrow(dir){
+    const right=dir===1,nav=control('',()=>step(dir));
+    nav.className='page-arrow '+(right?'forward':'backward');
+    nav.id=right?'next':'prev';
+    nav.title=right?'Next page':'Previous page';
+    nav.setAttribute('aria-label',nav.title);
+    nav.disabled=right?a===19:a===0;
+    nav.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    folio.append(nav)
+   }
+   if(!pair||a===base)arrow(-1);
+   if(!pair||a!==base)arrow(1);
    for(const e of ['pointerdown','focusin'])leaf.addEventListener(e,()=>select(a));
    spread.append(leaf);renderPage(a,leaf.querySelector('article'));
    if(!state.seen.includes(a))state.seen.push(a)
   }
   select(k);
-  $('#prev').disabled=!base;$('#next').textContent=base+(pair?2:1)>=20?'Close ✓':'Next →';
-  $('#pager span').textContent=(base+1)+(pair?'–'+(base+2):'')+' / 20 · '+state.seen.length*5+'% read';$('progress').value=state.seen.length;
   animateTurn(front,still,back,opening)
  }
  function step(dir){
   const dest=startPage(n)+dir*(wide.matches?2:1);
-  if(dest>=20)d.close();else if(dest>=0)turn(dest)
+  if(dest>=0&&dest<20)turn(dest)
  }
  wide.addEventListener('change',()=>{if(d.open)turn(n,false,true)});
  function renderPage(n,page){
@@ -308,13 +325,13 @@
  $('#note').onclick=()=>{menu(false);const a=$('#notes');a.hidden=!a.hidden;if(!a.hidden){$('#saved').textContent='Browser only · Avoid sensitive information.';$('#memo').focus();a.scrollIntoView({block:'nearest'})}};
  $('#memo').oninput=e=>{if(e.target.value.trim())state.notes[n]=e.target.value;else delete state.notes[n];save();tools();$('#saved').textContent=ok?'Saved in this browser only.':'Temporary note only.'};
  $('#contents').onclick=()=>menu(side.hidden);
- $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+
  $('#exit').onclick=()=>d.close();d.onclose=()=>{stopSound();clearFlip();d.classList.remove('wide');$('#full').textContent='Full screen';shelf()};
  $('#full').onclick=()=>{$('#full').textContent=d.classList.toggle('wide')?'Restore':'Full screen'};
  function theme(dark){d.classList.toggle('dark',dark);$('#night').textContent=dark?'Light':'Dark'}
  $('#night').onclick=()=>{const dark=!d.classList.contains('dark');theme(dark);write('dark',dark)};
  $('#size').onclick=()=>d.classList.toggle('big');
- d.onkeydown=e=>{if(e.target.tagName==='TEXTAREA'||!side.hidden)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};
+ d.onkeydown=e=>{if(e.target.matches('textarea,input')||!side.hidden)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};
  let start;
  $('#paper').addEventListener('touchstart',e=>{start=e.touches.length===1&&!e.target.closest('button,a,textarea')?e.touches[0]:null},{passive:true});
  $('#paper').addEventListener('touchend',e=>{if(!start||highlight||!side.hidden)return;const end=e.changedTouches[0],dx=end.clientX-start.clientX;if(Math.abs(dx)>80&&Math.abs(end.clientY-start.clientY)<45)step(dx<0?1:-1);start=null},{passive:true});
