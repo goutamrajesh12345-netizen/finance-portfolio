@@ -144,3 +144,14 @@ aside,#notes{z-index:6}
 .text{background:linear-gradient(var(--paper),var(--paper)) center bottom/100% 18px no-repeat local,linear-gradient(transparent,#a4773729) center bottom/100% 12px no-repeat scroll}
 .binding img{min-height:0}
 #paper .leaf.motion .text{overflow:hidden}
+#sound{display:grid;place-items:center;padding:6px;min-width:36px;background:transparent;color:#f3cc8c}
+#sound[aria-pressed=false]{color:#c5ceca}
+.curl,.cast,.slice,.slice-face{position:absolute;inset:0;pointer-events:none}
+.curl{z-index:4;transform-style:preserve-3d}
+.cast{z-index:3;right:auto;width:14%;margin-left:-7%;background:linear-gradient(90deg,transparent,#221904,transparent)}
+.slice{right:auto;transform-origin:left center;transform-style:preserve-3d}
+.slice-face{overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.slice-face.reverse-face{transform:rotateY(180deg)}
+.slice-face>.leaf{position:absolute;top:0;max-width:none}
+@media(max-width:899px){#short{display:none}}
+@media(max-width:365px){.bar{gap:0;padding-inline:2px}.bar button{padding-inline:5px}}
