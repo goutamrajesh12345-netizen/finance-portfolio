@@ -79,3 +79,51 @@
 #market-data iframe{border:0;display:block;width:100%;max-width:100%}
 #research-watchlist #market-pair,#research-watchlist .market-button{background:#105954;color:#fff}
 @media(max-width:55rem){#market-data.dual{grid-template-columns:minmax(0,1fr)}#market-panel{scroll-margin-top:8rem;margin-inline:-.65rem}#market-data article{padding:.35rem}#research-watchlist .market-actions button{font-size:.82rem;padding:.35rem .45rem}}
+
+/* Research desk */
+#research-watchlist{background:#faf9f5;color:#102e2d;border-color:#d6ddd7;scroll-margin-top:6rem}
+#research-watchlist .ex-head{padding:0;background:#071f21}
+.desk-brand,.desk-strip,#desk-models{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;justify-content:space-between}
+.desk-brand{padding:1.15rem 4%;border-bottom:1px solid #294846}
+.desk-brand strong{font:normal clamp(1.2rem,2vw,1.55rem) Georgia,serif;letter-spacing:.04em;color:white}
+.desk-brand span,#desk-label{color:#f3ca8e;text-transform:uppercase;letter-spacing:.12em;font:600 .76rem/1.55 system-ui}
+#desk-feature{position:relative;isolation:isolate;padding:clamp(1.45rem,3vw,2.7rem) 4%}
+#desk-feature:before{content:"";position:absolute;inset:0 0 0 43%;background:linear-gradient(90deg,#071f21,transparent 36%),url(research-wave.svg) center/100% 100% no-repeat;z-index:-1}
+#research-watchlist #ex-title{font:normal clamp(2.15rem,4.6vw,4.25rem)/1.08 Georgia,serif;letter-spacing:-.025em;margin:.7rem 0;overflow-wrap:anywhere}
+#research-watchlist #desk-question{font:normal clamp(1.12rem,1.65vw,1.52rem)/1.42 Georgia,serif;color:#f6f6ea;margin:.5rem 0 1.15rem}
+#desk-question,#ex-title{max-width:51%}
+#research-watchlist #open-study{background:#f3ca8e;color:#092729;border-color:#f3ca8e;margin:.25rem .45rem .25rem 0}
+#research-watchlist #desk-compare{background:#0e3234;color:white;border-color:#68948c}
+#research-watchlist #desk-feature button:hover{background:#fff;color:#0e3234}
+#research-watchlist .ex-tabs{background:#0c302f;border-top:1px solid #31524e}
+#research-watchlist .ex-tabs button{color:#e4f1ec;border-bottom:3px solid transparent}
+#research-watchlist .ex-tabs button:is([aria-pressed=true],:hover){color:#fbd393;background:#163f3c;border-color:#f3ca8e}
+.desk-strip{margin-bottom:1rem}
+.desk-strip span{font-size:.88rem;color:#526764}
+#research-watchlist .desk-strip h3,#research-watchlist #ex-company h3{font:normal 2rem/1.2 Georgia,serif;margin:0 0 .3rem;color:#0b302d}
+#research-watchlist #desk-models button{border:1px solid #d2dcd6;border-top:4px solid #087965;display:flex;justify-content:space-between;align-items:center;gap:.7rem;font-size:.84rem}
+#research-watchlist #desk-models button:nth-child(2){border-top-color:#62ad99}
+#research-watchlist #desk-models button:nth-child(3){border-top-color:#d1a05e}
+#research-watchlist #desk-models button:nth-child(4){border-top-color:#304960}
+#desk-models b{font-size:1.03rem}
+#research-watchlist #ex-results button{border:0;border-bottom:1px solid #dae3dc;border-radius:0;margin:0;padding:.84rem .65rem}
+#ex-results{max-height:40rem;scroll-margin-top:7rem}
+#ex-company{background:white;border-color:#dce2dc;scroll-margin-top:7rem}
+#research-watchlist .moat{margin:1rem 0;padding:1.1rem;background:#eff6f2;border-radius:.65rem;border-left:3px solid #bc9358}
+#research-watchlist .moat h4{font:normal 1.32rem/1.35 Georgia,serif;margin:.6rem 0 1rem;color:#0d3935}
+#research-watchlist .moat p{margin:.3rem 0 .8rem}
+#research-watchlist .moat details{background:white;margin:.8rem 0;padding:.65rem;border:1px solid #d4e1dc}
+#research-watchlist .moat summary{cursor:pointer;color:#12574c;font-weight:650}
+#research-watchlist .ex-daily{margin:1.25rem 0}
+@media(max-width:52rem){
+#desk-feature:before{inset:35% 0 0 25%;opacity:.36}
+#desk-question,#ex-title{max-width:100%}
+#research-watchlist #desk-models{display:grid;grid-template-columns:repeat(4,1fr);gap:.34rem;width:100%}
+#research-watchlist #desk-models button{display:grid;gap:0;justify-content:center;padding:.35rem .1rem;font-size:.78rem}
+#research-watchlist #desk-feature button{font-size:.81rem;padding:.5rem}
+.desk-brand{gap:.3rem}
+.desk-brand span{font-size:.66rem}
+#ex-results{max-height:16rem}
+#research-watchlist .ex-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.ex-tabs{scroll-margin-top:6rem}#desk-question{text-wrap:balance}#research-watchlist .ex-tabs button[aria-pressed=true]{border-bottom:3px solid #f3ca8e}

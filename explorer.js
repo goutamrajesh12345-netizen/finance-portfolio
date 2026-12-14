@@ -248,23 +248,101 @@
  function tab(name){
   closeMarket();
   for(const b of tabs){const on=b.dataset.view===name;b.setAttribute('aria-pressed',on);$('ex-'+b.dataset.view).hidden=!on}
+  $('desk-feature').hidden=name!=='watch'||card.hidden;
   root.querySelector('.ex-foot').hidden=name==='learn';
  }
- tabs.forEach(b=>b.onclick=()=>tab(b.dataset.view));
+ tabs.forEach(b=>b.onclick=()=>{tab(b.dataset.view);root.querySelector('.ex-tabs').scrollIntoView({block:'start',behavior:'instant'})});
  document.querySelectorAll('a[href="#research-watchlist"]').forEach(a=>a.addEventListener('click',()=>tab('watch')));
  const q=$('ex-query'),sector=$('ex-sector'),model=$('ex-model'),cap=$('ex-cap'),status=$('ex-status'),results=$('ex-results'),card=$('ex-company');
  options(sector,codes(6).map(k=>[k,tax[k]]),'All sectors');
  options(model,['B2B','B2C','Hybrid','B2G'],'All models');
  options(cap,['Large Cap','Mid Cap','Small Cap'],'All sizes');
  options(status,statuses,'All statuses');
+ const challenges=new Map(`Network coverage|A rival reaches the same customers at a lower cost per connection.
+Long-term contracts|Renewals come with price cuts or customers can cancel cheaply.
+Operating expertise|Plants open but operations contracts go to other firms.
+Capital allocation|New investment earns less than comparable peers over a full cycle.
+Product differentiation|Customers switch when competitors cut prices slightly.
+Freight advantage|Competitors open nearby capacity and delivered costs converge.
+Resource access|Peers secure comparable inputs at similar costs.
+Supply network|More suppliers fail to reduce shortages or inventory days.
+Service network|New service centres do not improve retention or repair times.
+Supplier qualification|A second supplier earns approval and quickly wins orders.
+Brand and distribution|Competitors match availability while spending less on dealer incentives.
+Trust|Customers leave when a competitor offers a small discount.
+Sourcing and scale|Purchasing savings disappear into higher delivery costs.
+Exclusive content|Rights fees rise faster than revenue from viewers.
+Location and approvals|A nearby competitor wins approval and attracts customers.
+Repeat demand|Repeat purchases fall when promotions end.
+Location and repeat orders|New locations attract trial visits but few returning customers.
+Network effects|Users routinely use several platforms and move to the cheapest.
+Infrastructure scale|Capacity expands while utilisation and returns decline.
+Shelf space and brand|The brand loses shelf space as soon as discounts end.
+Funding advantage|Borrowing costs converge with peers after adjusting for loan tenure.
+Deposit franchise|Low-cost deposits leave unless the bank matches higher rates.
+Regulatory expertise|New entrants secure the same approvals in less time.
+Clinical network|Patients follow individual doctors when they leave.
+Collection network|More collection centres fail to reduce cost per test.
+Research relationships|Repeat projects decline despite higher research spending.
+Execution record|Projects are delayed or receivables grow faster than sales.
+Installed base|Customers use third-party parts and maintenance providers.
+Dealer reach|Adding dealers reduces sales per outlet without lifting market share.
+Switching costs|Clients move work to other providers without major disruption.
+Process integration|A new vendor takes over at renewal without disrupting service.
+Network density|A larger network fails to improve cost per shipment.
+Route density|More routes bring lower vehicle utilisation or higher cost per delivery.
+Specialist expertise|Rivals deliver similar quality with shorter lead times.`.split('\n').map(row=>row.split('|')));
+ const spot={
+  ASIANPAINT:['Compare delivery times for the same shade at three dealers. Check stockouts and inventory days against Berger Paints.','Berger delivers just as fast with fewer stockouts and similar dealer incentives.'],
+  WABAG:['Find the operating term, payment terms and customer for two completed water projects.','The client awards operations to another firm or repeatedly delays payments.'],
+  DBL:['Check site handover dates, appointed dates and cash collections for the largest projects.','The order book rises while site handovers stall and cash collection slows.'],
+  PROTEAN:['Read tender terms and compare transaction fees before and after renewal.','A new vendor wins the tender or the fee falls enough to offset volume growth.'],
+  WIPRO:['Compare deal wins with revenue growth and client retention over four quarters. Separate renewals from new work.','Large renewals replace old contracts at lower rates while clients shift work to peers.']
+ };
+ function moat(x){
+  const [kind,question,metrics]=[8,6,4].map(n=>window.studyGuide[x.k.slice(2,2+n)]).find(Boolean);
+  const [test,against]=spot[x.s]||['Compare the last three years with a close peer. Check '+metrics.toLowerCase()+'.',challenges.get(kind)];
+  const area=el('div','');area.className='moat';
+  const label=el('div','Moat Check  /  '+kind);label.className='ex-label';
+  area.append(label,el('h4',x.q),el('strong','Evidence to look for'),el('p',test));
+  const reveal=el('details','');
+  reveal.append(el('summary','What would weaken the case?'),el('p',against));
+  area.append(reveal);
+  const copy=btn('Copy study prompt',async()=>{
+   const prompt=[x.n+' · '+kind,x.q,question,'Evidence to check: '+test,'Counterexample to test: '+against,'Source and date:','My conclusion:'].join('\n\n');
+   try{await navigator.clipboard.writeText(prompt);copy.textContent='Copied · Paste into My notes'}catch{
+    let a=area.querySelector('textarea');if(!a){a=el('textarea','');a.readOnly=true;a.setAttribute('aria-label','Study prompt');area.append(a)}
+    a.value=prompt;a.focus();a.select();copy.textContent='Select and copy the prompt'
+   }
+  });
+  area.append(copy,btn('My notes ↗',()=>window.open('https://rajesh-gautom-research-notebook.goutamrajesh12345.chatgpt.site/?s='+encodeURIComponent(x.s),'_blank','noopener,noreferrer')));
+  return area
+ }
+ function jump(){card.focus({preventScroll:true});card.scrollIntoView({block:'start'})}
+ $('open-study').onclick=jump;
+ $('desk-compare').onclick=()=>compare(current.s);
+ const mix=$('desk-models');
+ for(const m of ['B2B','B2C','Hybrid','B2G']){
+  const n=stocks.filter(x=>x.m===m).length;
+  const b=btn(m,()=>{const clear=model.value===m;reset();model.value=clear?'':m;render();results.scrollIntoView({block:'center'})});
+  b.value=m;b.append(el('b',String(n)));mix.append(b)
+ }
+
  function detail(x,focus=false){
+  for(const b of mix.children)b.setAttribute('aria-pressed',String(model.value===b.value));
+  $('desk-feature').hidden=!x||$('ex-watch').hidden;
+  if(x){
+   $('ex-title').textContent=x.n;
+   $('desk-label').textContent='Moat Check   /   '+x.s+'   ·   '+x.m;
+   $('desk-question').textContent=x.q;
+  }
   if(focus)closeMarket();
   card.replaceChildren();card.hidden=!x;
   if(!x)return;
   current=x;
   for(const b of results.children)b.setAttribute('aria-pressed',b.value===x.s);
   const head=el('div',x.s+' · '+x.m+' · '+x.c);head.className='ex-label';
-  const ask=el('div','Question to investigate');ask.className='ex-label';
+
   const trail=el('p',[6,8,11].map(n=>tax[x.k.slice(0,n)]).join(' › '));trail.className='ex-note';
   const links=el('div','');links.className='ex-links';
   const sc='https://www.screener.in/company/'+x.s+'/';
@@ -273,7 +351,7 @@
    if(!url||!url.startsWith('https://'))continue;
    const a=el('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)
   }
-  card.append(mark(x),head,el('h3',x.n),trail,el('p','Revenue model · '+x.r),el('p','Watchlist status · '+state(x)),ask,el('p',x.q),guide(x),links,filings(x.s),priceButton(x.s),btn("Compare peers",()=>compare(x.s)),btn("My notes",()=>window.open("https://rajesh-gautom-research-notebook.goutamrajesh12345.chatgpt.site/?s="+encodeURIComponent(x.s),"_blank","noopener,noreferrer")),btn('Study checklist →',()=>{tab('progress');study.value=x.s;practice();study.closest('details').open=true;study.focus()}));
+  card.append(mark(x),head,el('h3',x.n),trail,priceButton(x.s),btn('Compare peers',()=>compare(x.s)),moat(x),el('p','Revenue model · '+x.r),el('p','Watchlist status · '+state(x)),guide(x),links,filings(x.s),btn('Study checklist →',()=>{tab('progress');study.value=x.s;practice();study.closest('details').open=true;study.focus()}));
   if(focus&&matchMedia('(max-width:44rem)').matches){card.focus({preventScroll:true});card.scrollIntoView({block:'start'})}
  }
  function render(){
@@ -287,7 +365,7 @@
   }
   if(!rows.length)results.append(el('p','No saved company matches. Reset filters to see all 100.'));
   detail(rows.includes(current)?current:rows[0]);
-  if(current&&rows.includes(current)&&rows.indexOf(current)>3)results.scrollTop=Math.max(0,results.children[rows.indexOf(current)].offsetTop-results.firstChild.offsetTop-55)
+  if(current&&rows.includes(current)&&rows.indexOf(current)>3)results.scrollTop=Math.max(0,results.children[rows.indexOf(current)].offsetTop-results.firstChild.offsetTop)
  }
  function reset(){branch='';for(const f of [sector,cap,status,model,q])f.value=''}
  $('ex-clear').onclick=()=>{reset();current=stocks[0];render()};

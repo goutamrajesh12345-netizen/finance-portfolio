@@ -538,7 +538,7 @@
   .site-header .desktop-nav a { padding-inline:.42rem; }
 }
 </style>
-<link rel="stylesheet" href="explorer.css?v=6">
+<link rel="stylesheet" href="explorer.css?v=9">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","url":"https://goutamrajesh12345-netizen.github.io/finance-portfolio/","mainEntity":{"@type":"Person","name":"Rajesh Gautom","knowsAbout":["Equity research","Financial modelling","FP&A"]},"hasPart":{"@type":"WebPageElement","name":"Equity Research Explorer","url":"https://goutamrajesh12345-netizen.github.io/finance-portfolio/#research-watchlist"}}
 </script>
@@ -889,13 +889,15 @@
 </article>
 </div>
 </section>
-<section class="wrap" id="research-watchlist" aria-labelledby="ex-title">
+<section class="wrap" id="research-watchlist" aria-label="Equity Research Explorer">
 <div class="ex-head">
-<div class="ex-label">Learning resources &nbsp; / &nbsp; India</div>
-<h2 id="ex-title">Equity Research Explorer</h2>
-<p>Browse 100 saved companies and the Nifty 500. Select Price &amp; financials to view BSE closing prices and company reports.</p>
-<div class="ex-counts"><span><b>12</b> Macro sectors</span><span><b>22</b> Sectors</span><span><b>59</b> Industries</span><span><b>197</b> Basic industries</span></div>
-</div>
+<div class="desk-brand"><strong>RAJESH GAUTOM</strong><span>Equity Research Explorer</span></div>
+<div id="desk-feature">
+<div class="ex-label" id="desk-label">Moat Check</div>
+<h2 id="ex-title">Asian Paints</h2>
+<p id="desk-question"></p>
+<button id="open-study">Explore the evidence →</button><button id="desk-compare">Compare peers</button>
+</div></div>
 <div class="ex-tabs" aria-label="Explorer sections">
 <button data-view="watch">Watchlist</button><button data-view="sectors">Sectors</button><button data-view="directory">Nifty 500</button><button data-view="peers">Compare</button><button data-view="progress">Progress</button><button data-view="learn">Study library</button>
 </div>
@@ -908,7 +910,7 @@
 <p class="ex-note" id="market-time"></p>
 </div>
 <div id="ex-watch">
-<div class="ex-daily"><div><div class="ex-label" id="daily-label">Question of the day</div><p id="daily-question"></p></div><button id="ex-random">Random company</button></div>
+<div class="desk-strip"><div><h3>Watchlist</h3><span>100 saved companies · 17 sectors</span></div><div id="desk-models" aria-label="Filter watchlist by business model"></div></div>
 <div class="ex-tools">
 <label>Find a company<input type="search" id="ex-query" placeholder="Name, NSE symbol or product"></label>
 <label>Sector<select id="ex-sector"></select></label>
@@ -918,10 +920,11 @@
 </div>
 <div class="ex-row"><span id="ex-summary" role="status"></span><button id="ex-clear">Reset filters</button></div>
 <div class="ex-grid"><div id="ex-results" tabindex="0" aria-label="Matching companies"></div><article id="ex-company" tabindex="-1"></article></div>
+<div class="ex-daily"><div><div class="ex-label" id="daily-label">Question of the day</div><p id="daily-question"></p></div><button id="ex-random">Random company</button></div>
 <p class="ex-note">Business models describe the study focus. Sector matches are study labels. Market caps use <a href="https://www.amfiindia.com/otherdata/categorisation-of-stocks" target="_blank" rel="noopener">AMFI, January–June 2026</a>. “Find” links open a search. No investment recommendations.</p>
 </div>
 <div id="ex-sectors" hidden>
-<h3>Explore the NSE classification</h3>
+<h3>Explore the NSE classification</h3><div class="ex-counts"><span><b>12</b> Macro sectors</span><span><b>22</b> Sectors</span><span><b>59</b> Industries</span><span><b>197</b> Basic industries</span></div>
 <p>Numbers beside sectors count saved companies. A zero means this watchlist has no example yet.</p>
 <div class="ex-tools" id="ex-levels"></div><div id="ex-branches"></div>
 <p class="ex-note"><a href="https://www.niftyindices.com/docs/default-source/default-document-library/industry-classification/nse-indices_industry-classification-structure-2023-07.pdf" target="_blank" rel="noopener">NSE Indices classification structure · July 2023</a> · The classification covers the wider market. Only the saved companies appear here.</p>
@@ -1184,5 +1187,5 @@ for (const slider of document.querySelectorAll('.square-slider')) {
 </script>
 <script src="explorer-data.js?v=4"></script>
 <script src="directory.js"></script>
-<script src="explorer.js?v=8"></script>
+<script src="explorer.js?v=9"></script>
 </body></html>
