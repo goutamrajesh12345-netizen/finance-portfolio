@@ -182,3 +182,8 @@ aside,#notes{z-index:6}
 .backward svg{transform:rotate(180deg)}
 .forward{right:0}
 @media(max-height:500px){.folio{height:32px}.page-arrow{height:32px}}
+#paper,#paper .text{touch-action:pan-y pinch-zoom}
+#paper .page-arrow,#paper .folio{touch-action:none;user-select:none;-webkit-user-select:none}
+#paper .page-arrow:enabled{cursor:grab}
+#paper.dragging,#paper.dragging *{cursor:grabbing;user-select:none;-webkit-user-select:none}
+#paper .text img{-webkit-user-drag:none}
