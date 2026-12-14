@@ -48,8 +48,7 @@
    }
    const symbol=s.replace(/[&-]/g,'_');
    const frame=document.createElement('iframe');frame.title=s+' · BSE '+(terms?'fundamentals':'price history');
-   frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
-   frame.src='market-widget.html?s='+encodeURIComponent(symbol)+'&mode='+view;
+   frame.src='market-widget.html?v=7&s='+encodeURIComponent(symbol)+'&mode='+view;
    frame.height=terms?'605':'405';frame.width='100%';
    const a=el('a',terms?'Financial statements ↗':'TradingView chart ↗');a.target='_blank';a.rel='noopener noreferrer';
    a.href='https://www.tradingview.com/symbols/BSE-'+symbol+'/'+(terms?'financials-overview/':'');
