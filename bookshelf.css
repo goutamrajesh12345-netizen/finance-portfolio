@@ -93,3 +93,54 @@ dialog{height:96dvh;width:98vw}dialog button{font-size:12px;min-height:43px;padd
 #paper{overflow-x:hidden}
 article{transform-origin:left center}
 article h2{overflow-wrap:anywhere}
+/* Bound study guides */
+dialog{width:min(1190px,97vw);height:min(970px,97dvh);--desk:#123632;--paper:#fffaf0}
+dialog.dark{--desk:#051615}
+#stage{background:radial-gradient(ellipse at center,#ffffff0e,transparent),var(--desk);padding:18px 24px 24px;overflow:hidden}
+#paper{position:relative;display:flex;overflow:visible;border-radius:6px;box-shadow:0 1px #dbcfb9,0 3px #9e8c70,0 5px #ecdfc8,0 7px #9c8970,0 9px #543522,0 10px 0 3px #744828,0 13px 0 4px #281b10,0 17px 20px #0007}
+.leaf,.binding{border-radius:3px 8px 8px 3px;background-color:var(--paper);position:relative;display:flex;flex-direction:column;min-width:0;flex:1;height:100%;overflow:hidden;isolation:isolate}
+.leaf{background-image:linear-gradient(90deg,#4e321532,transparent 7%,transparent 98%,#855d2410),repeating-linear-gradient(0deg,transparent,transparent 3px,#895e1803 4px)}
+.leaf.left{border-radius:8px 3px 3px 8px;background-image:linear-gradient(270deg,#492e1847,transparent 9%,transparent 98%,#855d2410),repeating-linear-gradient(0deg,transparent,transparent 3px,#895e1803 4px);border-right:1px solid #422e1e40}
+.running{display:flex;justify-content:space-between;align-items:center;min-height:36px;border-bottom:1px solid #a68b5a66;margin:0 7%;color:var(--accent);text-transform:uppercase;font:600 10px system-ui;letter-spacing:.16em}
+.running b{color:#a34025;font-size:16px}
+.text{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:#9981526b transparent}
+.text article{padding:1em 7%;font:17px/1.49 Georgia,serif}
+.big .text article{font-size:21px}
+.text h2{font-size:1.65em}
+.text .mini{width:72px}
+.text p,.text li{margin:.5em 0}
+.text ul{padding-left:1.2em}
+.text .case{padding:.65em .9em;margin:12px 0}
+.folio{height:36px;padding:0;font:italic 16px Georgia;color:var(--sub);margin:0 7%;border-radius:0;border-top:1px solid #a68b5a55}
+.active .folio{color:var(--accent);font-weight:bold;border-top-color:#be905a}
+.leaf:after{content:'';position:absolute;bottom:0;right:0;width:24px;height:24px;background:linear-gradient(135deg,transparent 48%,#92784a80 50%,#e9dbc0 65%,#fff6de 95%);pointer-events:none}
+.left:after{right:auto;left:0;transform:scaleX(-1)}
+.sheet,.fixed{position:absolute;top:0;bottom:0;width:50%;z-index:3;left:50%;transform-origin:left center;transform-style:preserve-3d;pointer-events:none}
+.fixed{left:0;z-index:2}
+.fixed.other{left:50%}
+.blank{background:var(--desk)}
+.sheet.reverse{left:0;transform-origin:right center}
+.sheet .face{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;box-shadow:0 3px 28px #140c0055}
+.verso{transform:rotateY(180deg)}
+.binding{background:linear-gradient(100deg,#2d2018,#523425);border:3px solid #6f4a2b;box-shadow:inset 0 0 0 1px #c59a60}
+.binding img{width:100%;height:100%;object-fit:contain}
+.binding:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0008,transparent 3%,#fff3 4%,#0003 5%,transparent 7%,transparent 99%,#fff3)}
+aside,#notes{z-index:6}
+#notes{position:absolute;inset:auto 0 0;background:var(--paper);padding:14px 24px;box-shadow:0 -5px 24px #0003;max-height:100%;overflow:auto}
+#notes label{display:block;margin-bottom:5px}
+@media(max-width:899px){
+#stage{padding:9px 10px 19px}
+.sheet,.sheet.reverse{width:100%;left:0}
+.sheet .verso{display:none}
+.text article{font-size:17px;padding:.8em 6%}
+.running{min-height:30px}
+.folio{height:32px}
+#tools button{padding-inline:4px}
+}
+@media(max-height:500px){.running,.folio{display:none}.bar,#tools,#pager{padding-block:0}dialog button{min-height:30px;padding-block:5px}}
+.leaf:after{pointer-events:none}
+.folio{margin:0;padding-inline:7%;border-top:none;background:linear-gradient(#a68b5a55,#a68b5a55) center top/86% 1px no-repeat}
+.active .folio{background-image:linear-gradient(#be905a,#be905a)}
+.text{background:linear-gradient(var(--paper),var(--paper)) center bottom/100% 18px no-repeat local,linear-gradient(transparent,#a4773729) center bottom/100% 12px no-repeat scroll}
+.binding img{min-height:0}
+#paper .leaf.motion .text{overflow:hidden}
