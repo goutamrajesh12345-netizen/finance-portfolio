@@ -70,3 +70,12 @@
 #research-watchlist #note-save,#research-watchlist #note-open{background:#105954;color:white}
 @media(max-width:52rem){#research-watchlist .ex-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.ex-tabs{scroll-margin-top:10rem}}
 @media(max-width:44rem){#dir-results{max-height:12rem}#research-watchlist .ex-tabs button{font-size:.81rem;padding:.55rem .15rem}#dir-card{scroll-margin-top:5rem}.ex-pair{grid-template-columns:1fr}.ex-tabs{scroll-margin-top:6rem}#research-watchlist .ex-grid{grid-template-columns:minmax(0,1fr)}}
+#market-panel{scroll-margin-top:10rem;background:#f1f7f7;border:1px solid #b6d5d4;border-radius:1rem;padding:clamp(.5rem,2vw,1.2rem);margin-bottom:1rem}
+#market-panel .ex-row{margin:0 0 .45rem}
+.market-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+#market-data{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
+#market-data.dual{grid-template-columns:repeat(2,minmax(0,1fr))}
+#market-data article{padding:.65rem;border:1px solid #d1dfe3;border-radius:.7rem;background:white;min-width:0}
+#market-data iframe{border:0;display:block;width:100%;max-width:100%}
+#research-watchlist #market-pair,#research-watchlist .market-button{background:#105954;color:#fff}
+@media(max-width:55rem){#market-data.dual{grid-template-columns:minmax(0,1fr)}#market-panel{scroll-margin-top:8rem;margin-inline:-.65rem}#market-data article{padding:.35rem}#research-watchlist .market-actions button{font-size:.82rem;padding:.35rem .45rem}}

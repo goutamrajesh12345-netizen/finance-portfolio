@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSE market information · TradingView</title>
+<style>
+html,body{margin:0;padding:0;background:white;font:14px/1.4 system-ui,sans-serif;color:#254457}
+.tradingview-widget-copyright{text-align:center;min-height:24px}a{color:#1755ac}
+</style></head>
+<body><div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<div class="tradingview-widget-copyright"><a target="_blank" rel="noopener nofollow" id="symbol"><span class="blue-text"></span></a><span class="trademark"> by TradingView</span></div>
+</div>
+<script>
+(()=>{
+ const params=new URLSearchParams(location.search),sym=params.get('s');
+ if(!/^[A-Z0-9_]{1,30}$/.test(sym||''))return;
+ const type=params.get('mode')==='financials'?'financials':'symbol-overview',quote=type==='symbol-overview';
+ const a=document.getElementById('symbol');
+ a.href='https://www.tradingview.com/symbols/BSE-'+sym+'/'+(quote?'':'financials-overview/');
+ a.firstChild.textContent=sym+(quote?' stock chart':' fundamentals');
+ const script=document.createElement('script');
+ script.async=true;
+ script.src='https://s3.tradingview.com/external-embedding/embed-widget-'+type+'.js';
+ const base={locale:'en',width:'100%',height:quote?355:550,colorTheme:'light',isTransparent:false};
+ script.textContent=JSON.stringify(quote?{...base,symbols:[['BSE:'+sym+'|1D']],chartType:'area',autosize:false,showVolume:false,showMA:false,hideDateRanges:false,hideMarketStatus:false,scalePosition:'right',lineWidth:2,lineColor:'#117269',topColor:'rgba(17,114,105,0.22)',bottomColor:'rgba(17,114,105,0.02)',dateRanges:['1m|1D','3m|1D','12m|1D','60m|1W','all|1M']}:{...base,symbol:'BSE:'+sym,displayMode:'regular'});
+ const warn=()=>{document.querySelector('.tradingview-widget-container__widget').textContent='Market data could not load. Use the source link below.'};
+ script.onerror=warn;
+ document.querySelector('.tradingview-widget-container').append(script);
+})();
+</script></body></html>

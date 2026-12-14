@@ -538,7 +538,7 @@
   .site-header .desktop-nav a { padding-inline:.42rem; }
 }
 </style>
-<link rel="stylesheet" href="explorer.css?v=4">
+<link rel="stylesheet" href="explorer.css?v=6">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","url":"https://goutamrajesh12345-netizen.github.io/finance-portfolio/","mainEntity":{"@type":"Person","name":"Rajesh Gautom","knowsAbout":["Equity research","Financial modelling","FP&A"]},"hasPart":{"@type":"WebPageElement","name":"Equity Research Explorer","url":"https://goutamrajesh12345-netizen.github.io/finance-portfolio/#research-watchlist"}}
 </script>
@@ -893,13 +893,20 @@
 <div class="ex-head">
 <div class="ex-label">Learning resources &nbsp; / &nbsp; India</div>
 <h2 id="ex-title">Equity Research Explorer</h2>
-<p>100 saved companies for future study. Browse the Nifty 500, compare peers and test a business idea.</p>
+<p>Browse 100 saved companies and the Nifty 500. Select Price &amp; financials to view BSE closing prices and company reports.</p>
 <div class="ex-counts"><span><b>12</b> Macro sectors</span><span><b>22</b> Sectors</span><span><b>59</b> Industries</span><span><b>197</b> Basic industries</span></div>
 </div>
 <div class="ex-tabs" aria-label="Explorer sections">
 <button data-view="watch">Watchlist</button><button data-view="sectors">Sectors</button><button data-view="directory">Nifty 500</button><button data-view="peers">Compare</button><button data-view="progress">Progress</button><button data-view="learn">Study library</button>
 </div>
 <div class="ex-body">
+<div id="market-panel" hidden>
+<div class="ex-row"><div class="ex-label">BSE · End-of-day data</div><button id="market-close">Close ×</button></div>
+<div class="market-actions"><button id="market-price">Price chart</button><button id="market-fund">Financials</button><button id="market-refresh">Refresh</button></div>
+<p class="ex-note">TradingView supplies closing prices and reported financials where available. Prices are not intraday. If a panel is unavailable, check the source links below it.</p>
+<div id="market-data"></div>
+<p class="ex-note" id="market-time"></p>
+</div>
 <div id="ex-watch">
 <div class="ex-daily"><div><div class="ex-label" id="daily-label">Question of the day</div><p id="daily-question"></p></div><button id="ex-random">Random company</button></div>
 <div class="ex-tools">
@@ -932,8 +939,8 @@
 <p>Choose businesses with similar customers. The second list starts with nearby peers where available.</p>
 <div class="ex-pair"><label>Company A<select id="peer-a"></select></label><label>Company B<select id="peer-b"></select></label></div>
 <p id="peer-match" class="ex-note"></p>
-<div id="peer-cards" class="ex-pair"></div>
-<div class="ex-book"><h3>Compare reported figures</h3><p>Enter figures from the same period, in the same units and on the same reporting basis. No live prices or financial figures are prefilled.</p>
+<button id="market-pair">Compare prices &amp; financials</button><div id="peer-cards" class="ex-pair"></div>
+<div class="ex-book"><h3>Compare reported figures</h3><p>Enter figures from the same period, in the same units and on the same reporting basis. The calculator uses your entries. Check the same reporting period in both financial panels.</p>
 <div class="ex-pair"><label>Metric and unit<input id="peer-unit" placeholder="Operating margin (%)"></label><label>Period<input id="peer-period" placeholder="FY 2025–26"></label>
 <label><span id="peer-name-a"></span><input type="number" step="any" id="peer-va" placeholder="Company A"></label>
 <label><span id="peer-name-b"></span><input type="number" step="any" id="peer-vb" placeholder="Company B"></label></div>
@@ -1177,5 +1184,5 @@ for (const slider of document.querySelectorAll('.square-slider')) {
 </script>
 <script src="explorer-data.js?v=4"></script>
 <script src="directory.js"></script>
-<script src="explorer.js?v=5"></script>
+<script src="explorer.js?v=6"></script>
 </body></html>

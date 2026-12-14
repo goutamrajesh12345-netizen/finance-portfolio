@@ -22,19 +22,64 @@
   a.href='https://www.nseindia.com/get-quotes/equity?symbol='+encodeURIComponent(s);return a
  }
  function launch(name){tab(name);root.querySelector('.ex-tabs').scrollIntoView({block:'start'})}
+ const market=$('market-panel'),marketData=$('market-data');
+ let marketNames=[],view='price',timer;
+ function closeMarket(){
+  clearInterval(timer);marketData.replaceChildren();market.hidden=true;marketNames=[]
+ }
+ function showMarket(symbols){
+  marketNames=symbols;view='price';market.hidden=false;loadMarket();
+  market.scrollIntoView({block:'start',behavior:'instant'})
+ }
+ function priceButton(s){const b=btn('Price & financials',()=>showMarket([s]));b.className='market-button';return b}
+ function loadMarket(){
+  clearInterval(timer);
+  const terms=view==='financials';
+  $('market-price').setAttribute('aria-pressed',String(!terms));
+  $('market-fund').setAttribute('aria-pressed',String(terms));
+  marketData.replaceChildren();marketData.classList.toggle('dual',marketNames.length>1);
+  const now=new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(new Date());
+  $('market-time').textContent='Panel requested '+now+' IST. Check the chart date for the actual trading session.';
+  for(const s of marketNames){
+   const v=universe.get(s),box=el('article','');
+   box.append(el('h3',v.n));marketData.append(box);
+   if(v.b===null){
+    box.append(el('p','No BSE listing in this directory. Check the NSE quote for this company.'),source(s));continue
+   }
+   const symbol=s.replace(/[&-]/g,'_');
+   const frame=document.createElement('iframe');frame.title=s+' · BSE '+(terms?'fundamentals':'price history');
+   frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
+   frame.src='market-widget.html?s='+encodeURIComponent(symbol)+'&mode='+view;
+   frame.height=terms?'605':'405';frame.width='100%';
+   const a=el('a',terms?'Financial statements ↗':'TradingView chart ↗');a.target='_blank';a.rel='noopener noreferrer';
+   a.href='https://www.tradingview.com/symbols/BSE-'+symbol+'/'+(terms?'financials-overview/':'');
+   const links=el('div','');links.className='ex-links';
+   links.append(a,source(s));
+   box.append(el('p','BSE · '+symbol),frame,links)
+  }
+  timer=setInterval(()=>{if(!document.hidden&&!market.hidden)loadMarket()},3600000)
+ }
+ $('market-price').onclick=()=>{view='price';loadMarket()};
+ $('market-fund').onclick=()=>{view='financials';loadMarket()};
+ $('market-refresh').onclick=loadMarket;
+ $('market-close').onclick=()=>{closeMarket();root.querySelector('.ex-tabs').scrollIntoView({block:'start'})};
+ $('market-pair').onclick=()=>showMarket([peerA.value,peerB.value]);
+
  function browse(){
+  if(!market.hidden)closeMarket();
   const q=$('dir-search').value.trim().toLowerCase(),size=$('dir-cap').value;
   const matches=directory.filter(([s,n,t,c])=>(!size||size===c)&&[s,n,t].join(' ').toLowerCase().includes(q));
   const out=$('dir-results'),box=$('dir-card');
   $('dir-count').textContent=matches.length+' of 500 companies';
   out.replaceChildren();box.replaceChildren();out.scrollTop=0;
   function pick(s,focus){
+   if(focus)closeMarket();
    const v=universe.get(s),x=tracked.get(s);
    for(const b of out.children)b.setAttribute('aria-pressed',b.value===s);
    box.replaceChildren(el('h3',v.n),el('p',v.s+' · '+v.c),el('p',v.t),source(s));
    if(x)box.append(el('p',x.q),btn('Open saved profile',()=>{reset();current=x;launch('watch');render();detail(x,true)}));
    else box.append(el('p','Index directory only. This company has no saved research profile.'));
-   box.append(btn('Compare peers',()=>compare(s)));
+   box.append(priceButton(s),btn('Compare peers',()=>compare(s)));
    if(focus&&matchMedia('(max-width:44rem)').matches)box.scrollIntoView({block:'center'})
   }
   for(const [s,n] of matches){
@@ -58,6 +103,7 @@
   options(peerB,other.map(option));renderPair()
  }
  function renderPair(){
+  if(!market.hidden)closeMarket();
   const a=universe.get(peerA.value),b=universe.get(peerB.value);
   $('peer-match').textContent=['Different activities. Treat this as a cross-sector comparison.','Same broad sector. Check whether the products are comparable.','Same directory industry. Check business mix before comparing.','Same saved basic industry. Check reporting periods and segments.'][related(a,b)];
   const pair=$('peer-cards');pair.replaceChildren();
@@ -157,6 +203,7 @@
  let progress={},current=stocks[60],branch='',daily=stocks[Math.floor((Date.now()+19800000)/86400000)%stocks.length];
  const state=x=>statuses.includes(progress[x.s])?progress[x.s]:statuses[0];
  function tab(name){
+  closeMarket();
   for(const b of tabs){const on=b.dataset.view===name;b.setAttribute('aria-pressed',on);$('ex-'+b.dataset.view).hidden=!on}
   root.querySelector('.ex-foot').hidden=name==='learn';
  }
@@ -168,6 +215,7 @@
  options(cap,['Large Cap','Mid Cap','Small Cap'],'All sizes');
  options(status,statuses,'All statuses');
  function detail(x,focus=false){
+  if(focus)closeMarket();
   card.replaceChildren();card.hidden=!x;
   if(!x)return;
   current=x;
@@ -182,10 +230,11 @@
    if(!url||!url.startsWith('https://'))continue;
    const a=el('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)
   }
-  card.append(mark(x),head,el('h3',x.n),trail,el('p','Revenue model · '+x.r),el('p','Watchlist status · '+state(x)),ask,el('p',x.q),guide(x),links,btn("Compare peers",()=>compare(x.s)),btn("My notes",()=>window.open("https://rajesh-gautom-research-notebook.goutamrajesh12345.chatgpt.site/?s="+encodeURIComponent(x.s),"_blank","noopener,noreferrer")),btn('Study checklist →',()=>{tab('progress');study.value=x.s;practice();study.closest('details').open=true;study.focus()}));
+  card.append(mark(x),head,el('h3',x.n),trail,el('p','Revenue model · '+x.r),el('p','Watchlist status · '+state(x)),ask,el('p',x.q),guide(x),links,priceButton(x.s),btn("Compare peers",()=>compare(x.s)),btn("My notes",()=>window.open("https://rajesh-gautom-research-notebook.goutamrajesh12345.chatgpt.site/?s="+encodeURIComponent(x.s),"_blank","noopener,noreferrer")),btn('Study checklist →',()=>{tab('progress');study.value=x.s;practice();study.closest('details').open=true;study.focus()}));
   if(focus&&matchMedia('(max-width:44rem)').matches){card.focus({preventScroll:true});card.scrollIntoView({block:'start'})}
  }
  function render(){
+  if(!market.hidden&&marketNames.length===1&&marketNames[0]!==current?.s)closeMarket();
   const term=q.value.toLowerCase().trim(),rows=stocks.filter(x=>
    [x.n,x.s,x.t,x.r,tax[x.k]].join(' ').toLowerCase().includes(term)&&x.k.startsWith(branch||sector.value)&&(!model.value||model.value===x.m)&&(!cap.value||cap.value===x.c)&&(!status.value||state(x)===status.value));
   $('ex-summary').textContent=rows.length+' of 100 companies'+(branch?' · '+tax[branch]:'');
